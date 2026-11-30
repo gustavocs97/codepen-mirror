@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultoria Imobiliária</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="bg-dark text-white py-3 shadow">
+        <div class="container d-flex justify-content-between align-items-center">
+            <h1 class="logo">Consultoria Imobiliária</h1>
+            <nav>
+                <ul class="nav">
+                    <li class="nav-item"><a href="#hero" class="nav-link text-white">Início</a></li>
+                    <li class="nav-item"><a href="#servicos" class="nav-link text-white">Serviços</a></li>
+                    <li class="nav-item"><a href="#sobre" class="nav-link text-white">Sobre</a></li>
+                    <li class="nav-item"><a href="#contactos" class="nav-link text-white">Contactos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="bg-primary text-white text-center py-5">
+        <div class="container">
+            <h2 class="display-4 fw-bold">Transforme seu Futuro Imobiliário</h2>
+            <p class="lead my-3">Consultoria personalizada para profissionais do mercado imobiliário em Portugal.</p>
+            <div class="mt-4">
+                <a href="#contactos" class="btn btn-light btn-lg me-3">Entre em Contato</a>
+                <a href="#servicos" class="btn btn-outline-light btn-lg">Saiba Mais</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços Section -->
+    <section id="servicos" class="py-5">
+        <div class="container text-center">
+            <h2 class="display-6 fw-bold mb-5">Nossos Serviços</h2>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <i class="fas fa-laptop-code fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Sites Profissionais</h5>
+                            <p class="card-text">Desenvolvemos sites modernos e responsivos para o mercado imobiliário.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <i class="fas fa-bullhorn fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Anúncios Online</h5>
+                            <p class="card-text">Campanhas no Google Ads e redes sociais para atrair leads.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <i class="fas fa-envelope fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">E-mail Marketing</h5>
+                            <p class="card-text">Envios segmentados para promover imóveis e engajar clientes.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <i class="fas fa-share-alt fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Redes Sociais</h5>
+                            <p class="card-text">Gestão de conteúdo para perfis no Instagram, Facebook e LinkedIn.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Nós Section -->
+    <section id="sobre" class="bg-light py-5">
+        <div class="container text-center">
+            <h2 class="display-6 fw-bold mb-4">Sobre Nós</h2>
+            <p class="lead">Somos uma empresa dedicada a ajudar consultores imobiliários a alcançarem resultados excepcionais através de estratégias digitais inovadoras.</p>
+        </div>
+    </section>
+
+    <!-- Contactos Section -->
+    <section id="contactos" class="py-5">
+        <div class="container">
+            <h2 class="text-center display-6 fw-bold mb-4">Entre em Contato</h2>
+            <form id="contactForm" class="w-50 mx-auto shadow p-4 bg-light rounded">
+                <div class="mb-3">
+                    <label for="nome" class="form-label">Nome</label>
+                    <input type="text" class="form-control" id="nome" required>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" required>
+                </div>
+                <div class="mb-3">
+                    <label for="mensagem" class="form-label">Mensagem</label>
+                    <textarea id="mensagem" class="form-control" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Enviar</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-3 text-center">
+        <p>&copy; 2025 Consultoria Imobiliária. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
