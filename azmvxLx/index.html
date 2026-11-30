@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <html lang="pt-br" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitStar Pro | Analytics Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.6.2/fuse.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#0b0e14] text-slate-200 antialiased">
+
+    <div id="upload-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md">
+        <div class="max-w-xl w-full p-8 bg-[#161b22] border border-slate-700 rounded-2xl text-center shadow-2xl">
+            <div class="inline-flex p-4 bg-blue-500/10 rounded-full mb-6 text-blue-500">
+                <i data-lucide="layout-dashboard" class="w-12 h-12"></i>
+            </div>
+            <h1 class="text-3xl font-bold mb-2">GitStar Pro Explorer</h1>
+            <p class="text-slate-400 mb-8">Solte seu arquivo <code class="text-blue-400">all_stars_compiled.json</code> para começar a análise de 4.1k+ repositórios.</p>
+            
+            <label class="group relative flex flex-col items-center justify-center w-full h-40 border-2 border-dashed border-slate-700 rounded-xl cursor-pointer hover:border-blue-500 hover:bg-blue-500/5 transition-all">
+                <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                    <i data-lucide="upload-cloud" class="w-10 h-10 mb-3 text-slate-500 group-hover:text-blue-500"></i>
+                    <p class="text-sm text-slate-400">Clique para selecionar ou arraste o arquivo</p>
+                </div>
+                <input type="file" id="file-input" class="hidden" accept=".json" />
+            </label>
+        </div>
+    </div>
+
+    <div id="dashboard" class="hidden flex h-screen overflow-hidden">
+        
+        <aside class="w-80 bg-[#0d1117] border-r border-slate-800 flex flex-col p-6 overflow-y-auto">
+            <div class="flex items-center gap-3 mb-10">
+                <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center">
+                    <i data-lucide="star" class="w-5 h-5 text-white fill-current"></i>
+                </div>
+                <span class="text-xl font-bold tracking-tight">GitStar Analytics</span>
+            </div>
+
+            <div class="space-y-8">
+                <div>
+                    <label class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3 block">Busca Inteligente</label>
+                    <div class="relative">
+                        <i data-lucide="search" class="absolute left-3 top-3 w-4 h-4 text-slate-500"></i>
+                        <input type="text" id="search-input" class="w-full bg-[#161b22] border border-slate-700 rounded-lg py-2.5 pl-10 pr-4 focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="Nome, descrição ou autor...">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3 block">Filtrar Linguagem</label>
+                    <div id="lang-tags" class="flex flex-wrap gap-2 max-h-48 overflow-y-auto pr-2 custom-scrollbar">
+                        </div>
+                </div>
+
+                <div>
+                    <label class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3 block">Mínimo de Stars (Repo)</label>
+                    <input type="range" id="star-range" class="w-full accent-blue-500" min="0" max="100000" step="1000" value="0">
+                    <div class="flex justify-between text-xs text-slate-500 mt-2">
+                        <span>0</span>
+                        <span id="star-val">Qualquer</span>
+                        <span>100k+</span>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t border-slate-800">
+                    <button id="export-btn" class="w-full flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 py-3 rounded-lg font-medium transition-all">
+                        <i data-lucide="download" class="w-4 h-4"></i> Exportar Dados
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+            
+
+        <main class="flex-1 overflow-y-auto bg-[#0b0e14] relative custom-scrollbar">
+            <div class="p-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-[#161b22] p-6 rounded-2xl border border-slate-800 shadow-sm">
+                        <p class="text-slate-500 text-sm font-medium">Total de Favoritos</p>
+                        <h2 id="stat-total" class="text-3xl font-bold mt-1">0</h2>
+                    </div>
+                    <div class="bg-[#161b22] p-6 rounded-2xl border border-slate-800 shadow-sm">
+                        <p class="text-slate-500 text-sm font-medium">Linguagens Únicas</p>
+                        <h2 id="stat-langs" class="text-3xl font-bold mt-1">0</h2>
+                    </div>
+                    <div class="bg-[#161b22] p-6 rounded-2xl border border-slate-800 shadow-sm">
+                        <p class="text-slate-500 text-sm font-medium">Stars Acumuladas</p>
+                        <h2 id="stat-stars-sum" class="text-3xl font-bold mt-1 text-yellow-500">0</h2>
+                    </div>
+                    <div class="bg-[#161b22] p-6 rounded-2xl border border-slate-800 shadow-sm">
+                        <p class="text-slate-500 text-sm font-medium">Dias de Atividade</p>
+                        <h2 id="stat-days" class="text-3xl font-bold mt-1 text-blue-500">0</h2>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <div class="bg-[#161b22] p-6 rounded-2xl border border-slate-800 h-96">
+                        <h3 class="font-bold mb-4 flex items-center gap-2"><i data-lucide="bar-chart-3" class="w-4 h-4"></i> Top 10 Linguagens</h3>
+                        <div id="chart-languages" class="h-64"></div>
+                    </div>
+                    <div class="bg-[#161b22] p-6 rounded-2xl border border-slate-800 h-96">
+                        <h3 class="font-bold mb-4 flex items-center gap-2"><i data-lucide="history" class="w-4 h-4"></i> Crescimento de Stars</h3>
+                        <div id="chart-timeline" class="h-64"></div>
+                    </div>
+                </div>
+
+                <div class="bg-[#161b22] rounded-2xl border border-slate-800">
+                    <div class="p-6 border-b border-slate-800 flex justify-between items-center">
+                        <h3 class="font-bold">Repositórios Filtrados</h3>
+                        <span id="results-count" class="text-xs bg-blue-500/20 text-blue-400 px-3 py-1 rounded-full font-bold">4109 itens</span>
+                    </div>
+                    <div id="repo-list" class="divide-y divide-slate-800">
+                        </div>
+                    <div id="load-more-container" class="p-6 text-center">
+                        <button id="load-more-btn" class="text-sm font-semibold text-blue-500 hover:text-blue-400 transition-colors">Carregar mais repositórios...</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
