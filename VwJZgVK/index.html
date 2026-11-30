@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carousel 3D Infinito com Autoplay</title>
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+  <style>
+    .swiper-container {
+      width: 80%;
+      height: 400px;
+      margin: 0 auto;
+    }
+  .swiper-slide {
+    background-size: cover;
+    background-position: center;
+    width: 300px;
+    height: 100%;
+    transition: transform .3s, box-shadow .3s;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
+  }
+  .swiper-slide:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+  }
+  </style>
+</head>
+<body>
+
+<div class="swiper-container">
+  <div class="swiper-wrapper">
+    <div class="swiper-slide" style="background-image:url('https://via.placeholder.com/600x400/ff0000/ffffff');"></div>
+    <div class="swiper-slide" style="background-image:url('https://via.placeholder.com/600x400/00ff00/ffffff');"></div>
+    <div class="swiper-slide" style="background-image:url('https://via.placeholder.com/600x400/0000ff/ffffff');"></div>
+    <!-- Adicione mais slides conforme necessário -->
+  </div>
+  <!-- Adicione a paginação e os botões de navegação -->
+  <div class="swiper-pagination"></div>
+  <div class="swiper-button-prev"></div>
+  <div class="swiper-button-next"></div>
+</div>
+
+<script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+<script>
+  var swiper = new Swiper('.swiper-container', {
+    loop: true, // Carrossel infinito
+    effect: 'coverflow', // Efeito 3D de coverflow
+    grabCursor: true, // Mostra um cursor de mão ao passar sobre os slides
+    centeredSlides: true, // Centraliza o slide ativo
+    slidesPerView: 'auto', // Quantos slides são visíveis ao mesmo tempo
+    coverflowEffect: {
+      rotate: 40, // Ângulo de rotação
+      stretch: 40, // Espaço entre os slides
+      depth: 100, // Profundidade do efeito (z-index)
+      modifier: 1, // Multiplicador de zoom
+      slideShadows: true, // Ativar sombras nos slides
+    },
+    autoplay: {
+      delay: 3000, // Tempo de cada slide em milissegundos (3 segundos)
+      disableOnInteraction: false, // Continua o autoplay mesmo se o usuário interagir manualmente
+    },
+    pagination: {
+      el: '.swiper-pagination',
+    },
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+  });
+</script>
+
+</body>
+</html>
+<style>
+  .swiper-slide {
+    background-size: cover;
+    background-position: center;
+    width: 300px;
+    height: 100%;
+    transition: transform .3s, border .3s;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid transparent;
+  }
+  .swiper-slide:hover {
+    transform: scale(1.05);
+    border-color: #3498db;
+    cursor: pointer;
+  }
+</style>
+<style>
+  .swiper-slide {
+    background-size: cover;
+    background-position: center;
+    width: 300px;
+    height: 100%;
+    transition: transform .3s, box-shadow .3s;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
+  }
+  .swiper-slide:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+  }
+</style>
+<style>
+  .swiper-slide {
+    background-size: cover;
+    background-position: center;
+    width: 300px;
+    height: 100%;
+    transition: transform .3s, border .3s;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid transparent;
+  }
+  .swiper-slide:hover {
+    transform: scale(1.05);
+    border-color: #3498db;
+    cursor: pointer;
+  }
+</style>
+<style>
+  .swiper-slide {
+    background-size: cover;
+    background-position: center;
+    width: 300px;
+    height: 100%;
+    transition: opacity .3s;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+</style>
+
+</body>
+
+</html>
