@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Comando grep</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+        }
+        label {
+            font-weight: bold;
+        }
+        ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        button {
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        textarea {
+            width: 100%;
+            height: 150px;
+            margin-top: 10px;
+            resize: none;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Gerador de Comando grep</h2>
+        <label for="basePath">Caminho Base:</label>
+        <input type="text" id="basePath" value="/home">
+
+        <label for="searchPattern">Texto para Procurar:</label>
+        <input type="text" id="searchPattern" value="22">
+
+        <label for="fileType">Adicionar Tipo de Arquivo para Excluir (ex: *.svg):</label>
+        <input type="text" id="fileType" placeholder="*.svg">
+        <button id="addFileType">Adicionar Tipo</button>
+        <ul id="fileTypeList"></ul>
+
+        <label for="excludePath">Adicionar Caminho para Excluir:</label>
+        <input type="text" id="excludePath" placeholder="Exemplo: /home/ubuntu/...">
+        <button id="addExcludePath">Adicionar Caminho</button>
+        <ul id="excludePathList">
+            <li>/home/ubuntu/ <button onclick="this.parentElement.remove()">Remover</button></li>
+            <li>/home/ubuntu/ <button onclick="this.parentElement.remove()">Remover</button></li>
+        </ul>
+
+        <button id="generateCommand">Gerar Comando</button>
+        <textarea id="generatedCommand" readonly placeholder="O comando será exibido aqui..."></textarea>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
