@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <div class="container">
+  <header>
+    <h1>Filenamify Online</h1>
+    <p>Converta textos ou URLs em nomes de arquivos seguros</p>
+  </header>
+  
+  <div class="card">
+    <div class="input-group">
+      <label for="input-text">Entrada (Texto ou URL)</label>
+      <textarea id="input-text" placeholder="Ex: https://meusite.com/Fotos de Verão 2024!!!.jpg"></textarea>
+    </div>
+
+    <div class="output-group">
+      <label for="output-text">Nome de Arquivo Sanitizado</label>
+      <div class="input-wrapper">
+        <input type="text" id="output-text" readonly placeholder="O resultado aparecerá aqui...">
+      </div>
+      <div class="actions">
+        <button id="copy-btn" class="btn-primary">Copiar Resultado</button>
+        <button id="clear-btn" class="btn-secondary">Limpar</button>
+      </div>
+    </div>
+  </div>
+  
+  <footer>
+    <small>Baseado nas libs de Sindre Sorhus: filenamify & filenamify-url</small>
+  </footer>
+</div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/slugify/1.6.6/slugify.min.js"></script>
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
