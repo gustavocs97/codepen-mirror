@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizador de Formatos WhatsApp</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f0f2f5;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #128C7E;
+            text-align: center;
+        }
+        
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            resize: vertical;
+        }
+        
+        .formats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .format-box {
+            background-color: #dcf8c6;
+            border-radius: 8px;
+            padding: 15px;
+            position: relative;
+        }
+        
+        .format-title {
+            margin-top: 0;
+            font-size: 16px;
+            color: #075E54;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #128C7E;
+            padding-bottom: 5px;
+        }
+        
+        .format-preview {
+            background-color: white;
+            border-radius: 5px;
+            padding: 10px;
+            min-height: 30px;
+            word-wrap: break-word;
+        }
+        
+        .format-code {
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            padding: 5px;
+            margin-top: 10px;
+            font-family: monospace;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .copy-btn {
+            background-color: #128C7E;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-top: 10px;
+            display: block;
+            width: 100%;
+        }
+        
+        .copy-btn:hover {
+            background-color: #075E54;
+        }
+        
+        .copy-feedback {
+            position: absolute;
+            background-color: #075E54;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            top: 15px;
+            right: 15px;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 600px) {
+            .formats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Visualizador de Formatos WhatsApp</h1>
+        
+        <textarea id="inputText" placeholder="Digite seu texto aqui para ver em todos os formatos do WhatsApp..."></textarea>
+        
+        <div class="formats-container">
+            <div class="format-box">
+                <h3 class="format-title">Negrito</h3>
+                <div id="boldPreview" class="format-preview"></div>
+                <div class="format-code">*seu texto*</div>
+                <button class="copy-btn" data-format="bold">Copiar formato negrito</button>
+                <div class="copy-feedback">Copiado!</div>
+            </div>
+            
+            <div class="format-box">
+                <h3 class="format-title">Itálico</h3>
+                <div id="italicPreview" class="format-preview"></div>
+                <div class="format-code">_seu texto_</div>
+                <button class="copy-btn" data-format="italic">Copiar formato itálico</button>
+                <div class="copy-feedback">Copiado!</div>
+            </div>
+            
+            <div class="format-box">
+                <h3 class="format-title">Tachado</h3>
+                <div id="strikethroughPreview" class="format-preview"></div>
+                <div class="format-code">~seu texto~</div>
+                <button class="copy-btn" data-format="strikethrough">Copiar formato tachado</button>
+                <div class="copy-feedback">Copiado!</div>
+            </div>
+            
+            <div class="format-box">
+                <h3 class="format-title">Monoespaçado</h3>
+                <div id="monospacePreview" class="format-preview"></div>
+                <div class="format-code">```seu texto```</div>
+                <button class="copy-btn" data-format="monospace">Copiar formato monoespaçado</button>
+                <div class="copy-feedback">Copiado!</div>
+            </div>
+            
+            <div class="format-box">
+                <h3 class="format-title">Citação</h3>
+                <div id="quotePreview" class="format-preview"></div>
+                <div class="format-code">&gt; seu texto</div>
+                <button class="copy-btn" data-format="quote">Copiar formato citação</button>
+                <div class="copy-feedback">Copiado!</div>
+            </div>
+            
+            <div class="format-box">
+                <h3 class="format-title">Linha de Código</h3>
+                <div id="inlineCodePreview" class="format-preview"></div>
+                <div class="format-code">`seu texto`</div>
+                <button class="copy-btn" data-format="inlineCode">Copiar formato linha de código</button>
+                <div class="copy-feedback">Copiado!</div>
+            </div>
+            
+            <div class="format-box">
+                <h3 class="format-title">Lista com Marcadores</h3>
+                <div id="bulletedListPreview" class="format-preview"></div>
+                <div class="format-code">* linha 1<br>* linha 2</div>
+                <button class="copy-btn" data-format="bulletedList">Copiar formato lista com marcadores</button>
+                <div class="copy-feedback">Copiado!</div>
+            </div>
+            
+            <div class="format-box">
+                <h3 class="format-title">Lista Numerada</h3>
+                <div id="numberedListPreview" class="format-preview"></div>
+                <div class="format-code">1. linha 1<br>2. linha 2</div>
+                <button class="copy-btn" data-format="numberedList">Copiar formato lista numerada</button>
+                <div class="copy-feedback">Copiado!</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            Criado para visualizar formatações do WhatsApp
+        </div>
+    </div>
+
+    <script>
+        const inputText = document.getElementById('inputText');
+        
+        function updatePreviews() {
+            const text = inputText.value;
+            
+            // Negrito
+            document.getElementById('boldPreview').innerHTML = text ? `<strong>${text}</strong>` : '';
+            
+            // Itálico
+            document.getElementById('italicPreview').innerHTML = text ? `<em>${text}</em>` : '';
+            
+            // Tachado
+            document.getElementById('strikethroughPreview').innerHTML = text ? `<del>${text}</del>` : '';
+            
+            // Monoespaçado
+            document.getElementById('monospacePreview').innerHTML = text ? 
+                `<code style="font-family: monospace; display: block;">${text}</code>` : '';
+            
+            // Citação
+            document.getElementById('quotePreview').innerHTML = text ? 
+                `<blockquote style="border-left: 4px solid #128C7E; padding-left: 10px; margin-left: 0;">${text}</blockquote>` : '';
+            
+            // Linha de Código
+            document.getElementById('inlineCodePreview').innerHTML = text ? 
+                `<code style="background-color: #f0f0f0; padding: 2px 4px; border-radius: 3px;">${text}</code>` : '';
+            
+            // Lista com Marcadores
+            const bulletedHTML = text ? text.split('\n')
+                .map(line => line.trim() ? `<li>${line}</li>` : '')
+                .join('') : '';
+            document.getElementById('bulletedListPreview').innerHTML = bulletedHTML ? 
+                `<ul style="margin: 0; padding-left: 20px;">${bulletedHTML}</ul>` : '';
+            
+            // Lista Numerada
+            const numberedHTML = text ? text.split('\n')
+                .map(line => line.trim() ? `<li>${line}</li>` : '')
+                .join('') : '';
+            document.getElementById('numberedListPreview').innerHTML = numberedHTML ? 
+                `<ol style="margin: 0; padding-left: 20px;">${numberedHTML}</ol>` : '';
+        }
+        
+        function formatTextForWhatsApp(format, text) {
+            if (!text) return '';
+            
+            switch (format) {
+                case 'bold':
+                    return `*${text}*`;
+                case 'italic':
+                    return `_${text}_`;
+                case 'strikethrough':
+                    return `~${text}~`;
+                case 'monospace':
+                    return `\`\`\`${text}\`\`\``;
+                case 'quote':
+                    return `> ${text}`;
+                case 'inlineCode':
+                    return `\`${text}\``;
+                case 'bulletedList':
+                    return text.split('\n')
+                        .map(line => line.trim() ? `* ${line}` : '')
+                        .join('\n');
+                case 'numberedList':
+                    return text.split('\n')
+                        .map((line, index) => line.trim() ? `${index + 1}. ${line}` : '')
+                        .join('\n');
+                default:
+                    return text;
+            }
+        }
+        
+        // Configurar botões de cópia
+        document.querySelectorAll('.copy-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const format = this.getAttribute('data-format');
+                const text = inputText.value;
+                const formattedText = formatTextForWhatsApp(format, text);
+                
+                // Copiar para a área de transferência
+                navigator.clipboard.writeText(formattedText).then(() => {
+                    // Mostrar feedback
+                    const feedback = this.nextElementSibling;
+                    feedback.style.opacity = '1';
+                    setTimeout(() => {
+                        feedback.style.opacity = '0';
+                    }, 2000);
+                });
+            });
+        });
+        
+        inputText.addEventListener('input', updatePreviews);
+    </script>
+</body>
+</html>
+</body>
+
+</html>
