@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carousel 3D com Swiper.js e Efeito Flip</title>
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+  <style>
+    .swiper-container {
+      width: 80%;
+      height: 400px;
+      margin: 0 auto;
+    }
+    .swiper-slide {
+      background-size: cover;
+      background-position: center;
+      width: 300px;
+      height: 100%;
+      border-radius: 10px;
+      transition: transform .5s;
+      box-shadow: 0px 10px 20px rgba(0,0,0,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .swiper-slide:hover {
+      transform: scale(1.1);
+      cursor: pointer;
+    }
+    .swiper-slide .slide-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      text-align: center;
+      width: 100%;
+      z-index: 1;
+    }
+    .swiper-slide .slide-content h2 {
+      font-size: 24px;
+    }
+    .swiper-slide .slide-content p {
+      font-size: 14px;
+    }
+    .swiper-slide .slide-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .swiper-slide:hover .slide-overlay {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+<div class="swiper-container">
+  <div class="swiper-wrapper">
+    <div class="swiper-slide" style="background-image:url('https://via.placeholder.com/600x400/ff0000/ffffff');">
+      <div class="slide-content">
+        <h2>Slide 1</h2>
+        <p>Descrição do slide 1</p>
+      </div>
+      <div class="slide-overlay"></div>
+    </div>
+    <div class="swiper-slide" style="background-image:url('https://via.placeholder.com/600x400/00ff00/ffffff');">
+      <div class="slide-content">
+        <h2>Slide 2</h2>
+        <p>Descrição do slide 2</p>
+      </div>
+      <div class="slide-overlay"></div>
+    </div>
+    <div class="swiper-slide" style="background-image:url('https://via.placeholder.com/600x400/0000ff/ffffff');">
+      <div class="slide-content">
+        <h2>Slide 3</h2>
+        <p>Descrição do slide 3</p>
+      </div>
+      <div class="slide-overlay"></div>
+    </div>
+    <div class="swiper-slide" style="background-image:url('https://via.placeholder.com/600x400/ffff00/ffffff');">
+      <div class="slide-content">
+        <h2>Slide 4</h2>
+        <p>Descrição do slide 4</p>
+      </div>
+      <div class="slide-overlay"></div>
+    </div>
+    <!-- Adicione mais slides conforme necessário -->
+  </div>
+  <!-- Adicione a paginação e os botões de navegação -->
+  <div class="swiper-pagination"></div>
+  <div class="swiper-button-prev"></div>
+  <div class="swiper-button-next"></div>
+</div>
+
+<script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+<script>
+  var swiper = new Swiper('.swiper-container', {
+    loop: true,
+    effect: 'flip',
+    grabCursor: true,
+    flipEffect: {
+      slideShadows: true,
+      limitRotation: true,
+    },
+    autoplay: {
+      delay: 3000,
+      disableOnInteraction: false,
+    },
+    pagination: {
+      el: '.swiper-pagination',
+    },
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+  });
+</script>
+
+</body>
+</html>
+
+</body>
+
+</html>
