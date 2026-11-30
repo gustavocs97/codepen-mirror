@@ -1,0 +1,93 @@
+/* Estilização básica para a página de merge */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f0f0f0;
+  color: #333;
+}
+
+.container {
+  max-width: 800px;
+  margin: 3rem auto;
+  background: #fff;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+  color: #333;
+}
+
+p {
+  margin-bottom: 1.5rem;
+  line-height: 1.4;
+  color: #666;
+}
+
+label {
+  display: block;
+  margin: 1rem 0 0.5rem;
+  font-weight: 600;
+}
+
+.code-input,
+.code-output {
+  width: 100%;
+  border: 1px solid #ccc;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  padding: 1rem;
+  border-radius: 6px;
+  resize: vertical;
+  line-height: 1.4;
+}
+
+.code-input:focus,
+.code-output:focus {
+  outline: 2px solid #007BFF;
+  outline-offset: -1px;
+}
+
+.option {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.option label {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+button#generate-btn {
+  margin-top: 1rem;
+  padding: 0.8rem 1.2rem;
+  cursor: pointer;
+  font-size: 1rem;
+  background-color: #007BFF;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  transition: background-color 0.3s;
+}
+
+button#generate-btn:hover {
+  background-color: #0056b3;
+}
+
+h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.4rem;
+  color: #333;
+}
