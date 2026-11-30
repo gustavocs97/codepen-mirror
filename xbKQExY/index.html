@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Imobiliário - Consultoria Estratégica</title>
+
+    <!-- Tailwind CSS for utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP for Advanced Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+    
+    <!-- Three.js for 3D Effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="custom-cursor"></div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="fixed inset-0 z-50 bg-black flex items-center justify-center">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Background Canvas for 3D Effects -->
+    <canvas id="background-canvas" class="fixed inset-0 z-0"></canvas>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-40 text-white p-6">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="text-3xl font-bold tracking-wider">NEXUS</div>
+            <div class="space-x-6">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#services" class="nav-link">Serviços</a>
+                <a href="#about" class="nav-link">Sobre</a>
+                <a href="#contact" class="nav-link contact-btn">Contato</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main>
+        <section id="home" class="min-h-screen flex items-center justify-center relative">
+            <div class="text-center text-white z-10">
+                <h1 class="text-6xl font-bold mb-6 hero-title">Transforme sua Estratégia Imobiliária</h1>
+                <p class="text-2xl mb-12 hero-subtitle">Consultoria digital de ponta para profissionais</p>
+                <div class="hero-cta">
+                    <a href="#contact" class="px-8 py-4 bg-neon-blue text-black rounded-full mr-4 hover-scale">Agendar Consulta</a>
+                    <a href="#services" class="px-8 py-4 border-2 border-white rounded-full hover-scale">Nossos Serviços</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="min-h-screen py-24 relative">
+            <div class="container mx-auto">
+                <h2 class="text-5xl text-center mb-16 text-white services-title">Nossos Serviços</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 services-grid">
+                    <!-- Dynamic Service Cards -->
+                    <div class="service-card bg-dark-neon p-8 rounded-3xl text-center transform transition-all hover:scale-105">
+                        <div class="service-icon mb-6">🏘️</div>
+                        <h3 class="text-2xl mb-4 text-neon-blue">Análise de Mercado</h3>
+                        <p class="text-gray-300">Insights precisos e estratégicos para seu negócio imobiliário.</p>
+                    </div>
+                    <div class="service-card bg-dark-neon p-8 rounded-3xl text-center transform transition-all hover:scale-105">
+                        <div class="service-icon mb-6">📊</div>
+                        <h3 class="text-2xl mb-4 text-neon-blue">Consultoria Financeira</h3>
+                        <p class="text-gray-300">Estratégias financeiras personalizadas.</p>
+                    </div>
+                    <div class="service-card bg-dark-neon p-8 rounded-3xl text-center transform transition-all hover:scale-105">
+                        <div class="service-icon mb-6">🏢</div>
+                        <h3 class="text-2xl mb-4 text-neon-blue">Gestão de Propriedades</h3>
+                        <p class="text-gray-300">Maximização de rendimentos de propriedades.</p>
+                    </div>
+                    <div class="service-card bg-dark-neon p-8 rounded-3xl text-center transform transition-all hover:scale-105">
+                        <div class="service-icon mb-6">🌍</div>
+                        <h3 class="text-2xl mb-4 text-neon-blue">Marketing Digital</h3>
+                        <p class="text-gray-300">Aumente a visibilidade online.</p>
+                    </div>
+                    <div class="service-card bg-dark-neon p-8 rounded-3xl text-center transform transition-all hover:scale-105">
+                        <div class="service-icon mb-6">💼</div>
+                        <h3 class="text-2xl mb-4 text-neon-blue">Estratégias de Investimento</h3>
+                        <p class="text-gray-300">Portfólio estratégico para investidores.</p>
+                    </div>
+                    <div class="service-card bg-dark-neon p-8 rounded-3xl text-center transform transition-all hover:scale-105">
+                        <div class="service-icon mb-6">📋</div>
+                        <h3 class="text-2xl mb-4 text-neon-blue">Planejamento Legal</h3>
+                        <p class="text-gray-300">Consultoria jurídica imobiliária.</p>
+                    </div>
+                    <div class="service-card bg-dark-neon p-8 rounded-3xl text-center transform transition-all hover:scale-105">
+                        <div class="service-icon mb-6">🔑</div>
+                        <h3 class="text-2xl mb-4 text-neon-blue">Assessoria na Compra</h3>
+                        <p class="text-gray-300">Negociações seguras e otimizadas.</p>
+                    </div>
+                    <div class="service-card bg-dark-neon p-8 rounded-3xl text-center transform transition-all hover:scale-105">
+                        <div class="service-icon mb-6">🛠️</div>
+                        <h3 class="text-2xl mb-4 text-neon-blue">Renovação de Propriedades</h3>
+                        <p class="text-gray-300">Design e execução de reformas.</p>
+                    </div>
+                    <div class="service-card bg-dark-neon p-8 rounded-3xl text-center transform transition-all hover:scale-105">
+                        <div class="service-icon mb-6">📞</div>
+                        <h3 class="text-2xl mb-4 text-neon-blue">Suporte Contínuo</h3>
+                        <p class="text-gray-300">Atendimento pós-negócio.</p>
+                    </div>
+                    <div class="service-card bg-dark-neon p-8 rounded-3xl text-center transform transition-all hover:scale-105">
+                        <div class="service-icon mb-6">🔍</div>
+                        <h3 class="text-2xl mb-4 text-neon-blue">Auditorias Imobiliárias</h3>
+                        <p class="text-gray-300">Auditorias para minimizar riscos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="min-h-screen flex items-center justify-center">
+            <div class="w-full max-w-lg bg-dark-neon p-12 rounded-3xl contact-form">
+                <h2 class="text-4xl text-center mb-12 text-white">Contato</h2>
+                <form id="contactForm" class="space-y-6">
+                    <input type="text" placeholder="Nome" class="w-full p-4 bg-black/30 text-white rounded-xl" required>
+                    <input type="email" placeholder="Email" class="w-full p-4 bg-black/30 text-white rounded-xl" required>
+                    <textarea placeholder="Sua Mensagem" class="w-full p-4 bg-black/30 text-white rounded-xl" rows="5" required></textarea>
+                    <button type="submit" class="w-full p-4 bg-neon-blue text-black rounded-xl hover:bg-neon-purple transition-all">
+                        Enviar Mensagem
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Custom Scripts -->
+    <script src="cursor.js"></script>
+    <script src="animations.js"></script>
+    <script src="3d-background.js"></script>
+</body>
+</html>
+
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
