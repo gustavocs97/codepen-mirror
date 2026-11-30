@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N8N Flow Analyzer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .upload-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .upload-section h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .json-input {
+            width: 100%;
+            height: 200px;
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        .json-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .analyze-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 15px;
+        }
+
+        .analyze-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .results {
+            display: none;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            background: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .tab.active {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .metric-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+            transition: transform 0.2s;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .metric-card h3 {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .metric-card .value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .metric-card .subtitle {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .issues-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .issue-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #f59e0b;
+        }
+
+        .issue-card.warning {
+            border-left-color: #f59e0b;
+        }
+
+        .issue-card.error {
+            border-left-color: #ef4444;
+        }
+
+        .issue-card.success {
+            border-left-color: #10b981;
+        }
+
+        .issue-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .issue-header h3 {
+            color: #333;
+            font-size: 16px;
+        }
+
+        .issue-count {
+            background: #f59e0b;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .issue-count.error {
+            background: #ef4444;
+        }
+
+        .issue-count.success {
+            background: #10b981;
+        }
+
+        .issue-list {
+            list-style: none;
+        }
+
+        .issue-list li {
+            padding: 5px 0;
+            border-bottom: 1px solid #f0f0f0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .issue-list li:last-child {
+            border-bottom: none;
+        }
+
+        .node-types {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .node-type {
+            background: #f8fafc;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+        }
+
+        .success-message {
+            color: #10b981;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 N8N Flow Analyzer</h1>
+            <p>Analise fluxos do n8n e receba insights automáticos para debugging e otimização</p>
+        </div>
+
+        <div class="upload-section">
+            <h2>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7,10 12,15 17,10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Cole o JSON do seu fluxo N8N
+            </h2>
+            <textarea 
+                id="jsonInput" 
+                class="json-input" 
+                placeholder="Cole aqui o JSON exportado do n8n..."
+            ></textarea>
+            <button class="analyze-btn" onclick="analyzeFlow()">
+                🚀 Analisar Fluxo
+            </button>
+        </div>
+
+        <div class="results" id="results">
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('overview')">📊 Visão Geral</button>
+                <button class="tab" onclick="showTab('issues')">⚠️ Problemas</button>
+                <button class="tab" onclick="showTab('suggestions')">💡 Sugestões</button>
+                <button class="tab" onclick="showTab('nodes')">🔧 Detalhes dos Nós</button>
+            </div>
+
+            <div id="overview" class="tab-content active">
+                <div class="metrics-grid" id="metricsGrid">
+                    <!-- Métricas serão inseridas aqui -->
+                </div>
+            </div>
+
+            <div id="issues" class="tab-content">
+                <div class="issues-grid" id="issuesGrid">
+                    <!-- Issues serão inseridas aqui -->
+                </div>
+            </div>
+
+            <div id="suggestions" class="tab-content">
+                <div class="issues-grid" id="suggestionsGrid">
+                    <!-- Sugestões serão inseridas aqui -->
+                </div>
+            </div>
+
+            <div id="nodes" class="tab-content">
+                <div class="issues-grid" id="nodesGrid">
+                    <!-- Detalhes dos nós serão inseridos aqui -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentFlowData = null;
+
+        function showTab(tabName) {
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+            
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        function analyzeFlow() {
+            const jsonInput = document.getElementById('jsonInput').value.trim();
+            
+            if (!jsonInput) {
+                alert('Por favor, cole o JSON do fluxo');
+                return;
+            }
+
+            try {
+                const flowData = JSON.parse(jsonInput);
+                currentFlowData = flowData;
+                
+                if (!flowData.nodes || !Array.isArray(flowData.nodes)) {
+                    alert('JSON inválido: não contém array de nós');
+                    return;
+                }
+
+                const analysis = analyzeFlowData(flowData);
+                displayResults(analysis);
+                
+            } catch (error) {
+                alert('Erro ao analisar JSON: ' + error.message);
+            }
+        }
+
+        function analyzeFlowData(flowData) {
+            const nodes = flowData.nodes || [];
+            const connections = flowData.connections || {};
+            
+            // Análise básica
+            const totalNodes = nodes.length;
+            const disabledNodes = nodes.filter(n => n.disabled).length;
+            const enabledNodes = totalNodes - disabledNodes;
+            
+            // Tipos de nós
+            const nodeTypes = nodes.reduce((acc, node) => {
+                const type = node.type || 'unknown';
+                acc[type] = (acc[type] || 0) + 1;
+                return acc;
+            }, {});
+
+            // Sticky notes
+            const stickyNotes = nodes.filter(n => n.type === 'n8n-nodes-base.stickyNote');
+            const doubtNotes = stickyNotes.filter(n => {
+                const content = n.parameters?.content || '';
+                return content.toLowerCase().includes('duvida') || 
+                       content.toLowerCase().includes('dúvida') ||
+                       content.toLowerCase().includes('doubt');
+            });
+
+            // Nós com nomes genéricos
+            const genericNames = nodes.filter(n => {
+                const name = n.name || '';
+                return name.match(/^(Action|Node|Step) #\d+$/) ||
+                       name.match(/^[A-Z][a-z]+ \d+$/) ||
+                       name.match(/^[A-Z][a-z]+ \d+$/);
+            });
+
+            // Nós órfãos (sem conexões de entrada, exceto start)
+            const connectedNodeIds = new Set();
+            Object.values(connections).forEach(nodeConnections => {
+                Object.values(nodeConnections).forEach(outputs => {
+                    outputs.forEach(output => {
+                        output.forEach(conn => {
+                            connectedNodeIds.add(conn.node);
+                        });
+                    });
+                });
+            });
+            
+            const orphanNodes = nodes.filter(n => 
+                !connectedNodeIds.has(n.id) && 
+                n.type !== 'n8n-nodes-base.stickyNote' &&
+                n.type !== 'n8n-nodes-base.start'
+            );
+
+            // Nós com JavaScript
+            const jsNodes = nodes.filter(n => 
+                n.type === 'n8n-nodes-base.code' ||
+                n.type === 'n8n-nodes-base.functionItem'
+            );
+            
+            const emptyJsNodes = jsNodes.filter(n => {
+                const code = n.parameters?.jsCode || '';
+                return code.trim() === '' || 
+                       code.trim() === 'return $input.all();' ||
+                       code.trim() === 'return items;';
+            });
+
+            // Nós com tratamento de erro
+            const errorHandledNodes = nodes.filter(n => 
+                n.onError === 'continueErrorOutput' ||
+                n.continueOnFail === true
+            );
+
+            // Nós com credenciais
+            const credentialNodes = nodes.filter(n => 
+                n.credentials && Object.keys(n.credentials).length > 0
+            );
+
+            // Nós Switch/IF sem fallback
+            const switchNodes = nodes.filter(n => 
+                n.type === 'n8n-nodes-base.switch' ||
+                n.type === 'n8n-nodes-base.if'
+            );
+
+            return {
+                totalNodes,
+                enabledNodes,
+                disabledNodes,
+                nodeTypes,
+                stickyNotes,
+                doubtNotes,
+                genericNames,
+                orphanNodes,
+                jsNodes,
+                emptyJsNodes,
+                errorHandledNodes,
+                credentialNodes,
+                switchNodes,
+                errorHandlePercentage: totalNodes > 0 ? Math.round((errorHandledNodes.length / totalNodes) * 100) : 0
+            };
+        }
+
+        function displayResults(analysis) {
+            document.getElementById('results').style.display = 'block';
+            
+            // Métricas gerais
+            const metricsGrid = document.getElementById('metricsGrid');
+            metricsGrid.innerHTML = `
+                <div class="metric-card">
+                    <h3>Total de Nós</h3>
+                    <div class="value">${analysis.totalNodes}</div>
+                    <div class="subtitle">Nós no fluxo</div>
+                </div>
+                
+                <div class="metric-card">
+                    <h3>Nós Ativos</h3>
+                    <div class="value">${analysis.enabledNodes}</div>
+                    <div class="subtitle">${analysis.disabledNodes} desabilitados</div>
+                </div>
+                
+                <div class="metric-card">
+                    <h3>Tipos de Nós</h3>
+                    <div class="value">${Object.keys(analysis.nodeTypes).length}</div>
+                    <div class="subtitle">Tipos diferentes</div>
+                </div>
+                
+                <div class="metric-card">
+                    <h3>Tratamento de Erro</h3>
+                    <div class="value">${analysis.errorHandlePercentage}%</div>
+                    <div class="subtitle">${analysis.errorHandledNodes.length} nós com tratamento</div>
+                </div>
+            `;
+
+            // Problemas
+            const issuesGrid = document.getElementById('issuesGrid');
+            issuesGrid.innerHTML = `
+                <div class="issue-card warning">
+                    <div class="issue-header">
+                        <h3>⚠️ Nós com Nomes Genéricos</h3>
+                        <span class="issue-count">${analysis.genericNames.length}</span>
+                    </div>
+                    ${analysis.genericNames.length > 0 ? 
+                        `<ul class="issue-list">
+                            ${analysis.genericNames.slice(0, 5).map(n => `<li>${n.name} (${n.type})</li>`).join('')}
+                            ${analysis.genericNames.length > 5 ? `<li>... e mais ${analysis.genericNames.length - 5} nós</li>` : ''}
+                        </ul>` : 
+                        '<div class="success-message">✅ Todos os nós têm nomes descritivos</div>'
+                    }
+                </div>
+                
+                <div class="issue-card error">
+                    <div class="issue-header">
+                        <h3>🔌 Nós Órfãos</h3>
+                        <span class="issue-count error">${analysis.orphanNodes.length}</span>
+                    </div>
+                    ${analysis.orphanNodes.length > 0 ? 
+                        `<ul class="issue-list">
+                            ${analysis.orphanNodes.slice(0, 5).map(n => `<li>${n.name} (${n.type})</li>`).join('')}
+                            ${analysis.orphanNodes.length > 5 ? `<li>... e mais ${analysis.orphanNodes.length - 5} nós</li>` : ''}
+                        </ul>` : 
+                        '<div class="success-message">✅ Todos os nós estão conectados</div>'
+                    }
+                </div>
+                
+                <div class="issue-card warning">
+                    <div class="issue-header">
+                        <h3>❓ Notas com Dúvidas</h3>
+                        <span class="issue-count">${analysis.doubtNotes.length}</span>
+                    </div>
+                    ${analysis.doubtNotes.length > 0 ? 
+                        `<ul class="issue-list">
+                            ${analysis.doubtNotes.slice(0, 3).map(n => `<li>${(n.parameters?.content || '').substring(0, 50)}...</li>`).join('')}
+                            ${analysis.doubtNotes.length > 3 ? `<li>... e mais ${analysis.doubtNotes.length - 3} notas</li>` : ''}
+                        </ul>` : 
+                        '<div class="success-message">✅ Nenhuma dúvida pendente</div>'
+                    }
+                </div>
+                
+                <div class="issue-card warning">
+                    <div class="issue-header">
+                        <h3>💻 JavaScript Vazio</h3>
+                        <span class="issue-count">${analysis.emptyJsNodes.length}</span>
+                    </div>
+                    ${analysis.emptyJsNodes.length > 0 ? 
+                        `<ul class="issue-list">
+                            ${analysis.emptyJsNodes.slice(0, 5).map(n => `<li>${n.name}</li>`).join('')}
+                            ${analysis.emptyJsNodes.length > 5 ? `<li>... e mais ${analysis.emptyJsNodes.length - 5} nós</li>` : ''}
+                        </ul>` : 
+                        '<div class="success-message">✅ Nenhum código JavaScript vazio</div>'
+                    }
+                </div>
+            `;
+
+            // Sugestões
+            const suggestionsGrid = document.getElementById('suggestionsGrid');
+            suggestionsGrid.innerHTML = `
+                <div class="issue-card">
+                    <div class="issue-header">
+                        <h3>🏷️ Renomear Nós</h3>
+                        <span class="issue-count">${analysis.genericNames.length}</span>
+                    </div>
+                    <p>Renomeie nós com nomes genéricos para facilitar a manutenção e debugging.</p>
+                </div>
+                
+                <div class="issue-card">
+                    <div class="issue-header">
+                        <h3>🛡️ Adicionar Tratamento de Erro</h3>
+                        <span class="issue-count">${analysis.totalNodes - analysis.errorHandledNodes.length}</span>
+                    </div>
+                    <p>Configure "Continue on Fail" nos nós críticos para tornar o fluxo mais robusto.</p>
+                </div>
+                
+                <div class="issue-card">
+                    <div class="issue-header">
+                        <h3>📝 Limpar Notas</h3>
+                        <span class="issue-count">${analysis.doubtNotes.length}</span>
+                    </div>
+                    <p>Resolva as dúvidas pendentes e remova sticky notes desnecessários.</p>
+                </div>
+                
+                <div class="issue-card">
+                    <div class="issue-header">
+                        <h3>🧹 Remover Nós Órfãos</h3>
+                        <span class="issue-count">${analysis.orphanNodes.length}</span>
+                    </div>
+                    <p>Remova ou conecte nós que não estão sendo utilizados no fluxo.</p>
+                </div>
+            `;
+
+            // Detalhes dos nós
+            const nodesGrid = document.getElementById('nodesGrid');
+            nodesGrid.innerHTML = `
+                <div class="issue-card">
+                    <div class="issue-header">
+                        <h3>📊 Tipos de Nós</h3>
+                        <span class="issue-count">${Object.keys(analysis.nodeTypes).length}</span>
+                    </div>
+                    <div class="node-types">
+                        ${Object.entries(analysis.nodeTypes).map(([type, count]) => 
+                            `<div class="node-type">${type.replace('n8n-nodes-base.', '')}: ${count}</div>`
+                        ).join('')}
+                    </div>
+                </div>
+                
+                <div class="issue-card">
+                    <div class="issue-header">
+                        <h3>🔑 Nós com Credenciais</h3>
+                        <span class="issue-count">${analysis.credentialNodes.length}</span>
+                    </div>
+                    ${analysis.credentialNodes.length > 0 ? 
+                        `<ul class="issue-list">
+                            ${analysis.credentialNodes.slice(0, 5).map(n => `<li>${n.name} (${Object.keys(n.credentials).join(', ')})</li>`).join('')}
+                            ${analysis.credentialNodes.length > 5 ? `<li>... e mais ${analysis.credentialNodes.length - 5} nós</li>` : ''}
+                        </ul>` : 
+                        '<div class="success-message">✅ Nenhum nó com credenciais</div>'
+                    }
+                </div>
+                
+                <div class="issue-card">
+                    <div class="issue-header">
+                        <h3>📝 Sticky Notes</h3>
+                        <span class="issue-count">${analysis.stickyNotes.length}</span>
+                    </div>
+                    <p>Total de ${analysis.stickyNotes.length} notas no fluxo, sendo ${analysis.doubtNotes.length} com dúvidas.</p>
+                </div>
+                
+                <div class="issue-card">
+                    <div class="issue-header">
+                        <h3>🔀 Nós de Decisão</h3>
+                        <span class="issue-count">${analysis.switchNodes.length}</span>
+                    </div>
+                    <p>Verifique se todos os nós Switch/IF têm fallback configurado.</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
+</body>
+
+</html>
