@@ -1,0 +1,25 @@
+{
+  "id": "VwOxmKX",
+  "title": "2.0 Animated handwriting with DrawSVG ",
+  "description": "Showing how to create a nice handwriting effect with GreenSock's DrawSVG plugin.\n\nPlease see my blog posts about the creation process.\n\n[Part 1: creating the open  paths from a cursive font](http://codepen.io/PointC/post/animated-handwriting-effect-part-1)\n\n[Part 2: animating the strokes and adding a hand icon](http://codepen.io/PointC/post/animated-handwriting-effect-part-2)",
+  "tags": [
+    "handwriting",
+    "svg",
+    "drawing",
+    "drawsvg",
+    "greensock"
+  ],
+  "editor": "Classic",
+  "access": "Public",
+  "created_at": "2024-06-23T04:00:43.58187Z",
+  "updated_at": "2024-06-23T04:02:35.104996Z",
+  "url": "https://codepen.io/gustavocs97/pen/VwOxmKX",
+  "preview": "https://cdpn.io/username/fullcpgrid/VwOxmKX/",
+  "screenshot": "https://shots.codepen.io/username/pen/VwOxmKX-800.jpg?version=1719115355",
+  "files": [
+    "index.html",
+    "style.css",
+    "script.js"
+  ],
+  "skipped_binary": []
+}
