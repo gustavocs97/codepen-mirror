@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabulator/6.3.1/css/tabulator.min.css">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Extrator de Bookmarks Robusto (V4.0)</title> 
+    
+    <link rel="stylesheet" href="styles.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script> 
+</head>
+<body>
+    
+    <div class="top-navbar">
+        <button class="top-tab-button active" data-tab="parser">⚙️ Parser</button>
+        <button class="top-tab-button" data-tab="timeline">🕰️ Timeline</button>
+        <button class="top-tab-button" data-tab="table" data-key="tableTab">📊 Tabela</button>
+    </div>
+
+    <div class="container">
+        
+        <div id="parserTabContent">
+            
+            <div class="header-main">
+                <h1 id="mainHeader">Extrator e Visualizador de Bookmarks (for Chrome Export) 📂</h1>
+                
+                <div class="header-controls">
+                    <select id="languageSelector" class="btn small toggle-mode-btn">
+                        <option value="pt-BR">🇧🇷 PT-BR</option>
+                        <option value="en">🇺🇸 EN</option>
+                    </select>
+                    <button id="darkModeToggle" class="btn small toggle-mode-btn" data-key="darkModeToggle">Modo Escuro</button>
+                </div>
+            </div>
+            
+            <div class="main-content">
+                
+                <div class="column input-column">
+                    <h2 id="inputHeader">1. HTML Original (Input) <span class="input-count" id="inputCount">0 total (HREF="*")</span></h2>
+                    <textarea id="inputHtml" placeholder="Cole aqui o conteúdo do arquivo bookmarks.html..."></textarea>
+                </div>
+
+                <div class="column control-column">
+                    <h2 id="controlsHeader">2. Controles</h2>
+                    
+                    <div class="control-box">
+                        <p data-key="loadFileInputLabel">Carregar Arquivo (.html):</p>
+                        <input type="file" id="fileInput" accept=".html" class="file-input">
+                        
+                        <p class="divider"></p>
+                        
+                        <div class="options-group">
+                            <label for="folderSeparator" data-key="folderSeparatorLabel">Separador de Pastas:</label>
+                            <input type="text" id="folderSeparator" value="_" maxlength="5" class="separator-input">
+                            <p class="small-info" data-key="folderSeparatorInfo">Padrão: "_". Use "-", "/" etc.</p>
+                        </div>
+                        
+                        <div class="options-group filter-group">
+                            <input type="checkbox" id="keepFullPath" checked>
+                            <label for="keepFullPath" class="checkbox-label" data-key="keepFullPathLabel">Manter caminho completo para pastas</label>
+                        </div>
+
+                        <p class="divider-small" data-key="sanitizationHeader">Filtros e Sanitização (Marcado = Ação Ativa):</p>
+
+                        <div class="options-group filter-group">
+                            <input type="checkbox" id="filterBookmarklets" checked>
+                            <label for="filterBookmarklets" class="checkbox-label" data-key="filterBookmarkletsLabel">Ocultar Bookmarklets (`javascript:`) do Output</label>
+                        </div>
+
+                        <div class="options-group filter-group">
+                            <input type="checkbox" id="removeEmojis" checked>
+                            <label for="removeEmojis" class="checkbox-label" data-key="removeEmojisLabel">Remover Emojis (e.g. 😃) do Título</label>
+                        </div>
+
+                        <div class="options-group filter-group">
+                            <input type="checkbox" id="removeCommas" checked>
+                            <label for="removeCommas" class="checkbox-label" data-key="removeCommasLabel">Sanitizar Vírgulas (`,` -> `;`) do Título</label>
+                        </div>
+
+                        <div class="options-group filter-group">
+                            <input type="checkbox" id="escapeQuotes" checked>
+                            <label for="escapeQuotes" class="checkbox-label" data-key="escapeQuotesLabel">Escapar Aspas Duplas (`"`) do Título</label>
+                        </div>
+
+                        <p class="divider"></p>
+                        
+                        <div class="actions">
+                            <button id="btnProcess" class="btn primary" data-key="btnProcess">PROCESSAR E GERAR LISTA</button>
+                            <button id="btnClear" class="btn secondary" data-key="btnClear">Limpar Tudo</button>
+                        </div>
+                    </div>
+                    
+                    <p class="info-text" data-key="infoText">
+                        O conteúdo do arquivo carregado preencherá o painel à esquerda. O resultado final aparecerá no painel à direita.
+                    </p>
+                </div>
+
+                <div class="column output-column">
+                    <h2 id="outputHeader">3. Resultado Processado (<span id="count">0</span> links)</h2>
+                    
+                    <div class="tabs-container">
+                        <button class="tab-button active" data-format="txt">TXT</button>
+                        <button class="tab-button" data-format="csv">CSV</button>
+                        <button class="tab-button" data-format="xlsx" data-key="xlsxTab">XLSX (Nativo)</button>
+                        <button class="tab-button" data-format="bookmarklets" data-key="bookmarkletsTab">BOOKMARKLETS JS (Special)</button> 
+                    </div>
+
+                    <div class="header-output">
+                        <button id="btnCopyAction" class="btn small" data-key="copyButton">Copiar</button>
+                        <button id="btnDownloadAction" class="btn small" data-key="downloadButton">Download</button>
+                    </div>
+                    
+                    <textarea id="resultText" readonly placeholder="O resultado aparecerá aqui..."></textarea>
+                    
+                    <textarea id="csvContent" style="display:none;"></textarea>
+                    <textarea id="bookmarkletsContent" style="display:none;"></textarea> 
+                    
+                </div>
+            </div>
+        </div>
+        
+        <div id="timelineTabContent" class="timeline-container" style="display:none;">
+            
+            <h2 id="timelineHeader">Timeline de Bookmarks</h2>
+            <p id="timelineCount">0 links exibidos.</p>
+            <ul id="timelineList" class="timeline-list">
+                <li id="timelinePlaceholder" class="timeline-item-placeholder" data-key="timelinePlaceholder">Cole e processe o HTML na aba "Parser" para gerar a Timeline.</li>
+            </ul>
+        </div>
+        
+        <div id="tableTabContent" class="timeline-container" style="display:none;">
+            <h2 id="tableHeader" data-key="tableHeader">Tabela de Dados Processados (Com Filtros e Ordenação)</h2>
+
+            <div class="timeline-filters">
+                <div class="filter-group">
+                    <label for="folderFilter" id="folderFilterLabel">Filtrar por Pasta:</label>
+                    <select id="folderFilter" class="filter-select" multiple size="5">
+                        <option value="">Todas as Pastas</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="hostnameFilter" id="hostnameFilterLabel">Host Puro (Domínio/Subdomínio):</label>
+                    <select id="hostnameFilter" class="filter-select" multiple size="5">
+                        <option value="">Todos os Hosts</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="categoryFilter" id="categoryFilterLabel">Esquemas Especiais (non-web):</label>
+                    <select id="categoryFilter" class="filter-select" multiple size="5">
+                        <option value="">Todas as Categorias</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="titleSearchFilter" id="titleSearchLabel">Pesquisa por Título (Palavras-chave):</label>
+                    <input type="text" id="titleSearchFilter" placeholder="ex: python" class="filter-input">
+                </div>
+                
+                <div class="filter-group">
+                    <label for="urlSearchFilter" id="urlSearchLabel">Pesquisa por URL (Texto):</label>
+                    <input type="text" id="urlSearchFilter" placeholder="ex: github.com/user" class="filter-input">
+                </div>
+
+                <div class="filter-group">
+                    <label for="regexSearchFilter" id="regexSearchLabel">Pesquisa por Regex (Padrão):</label>
+                    <input type="text" id="regexSearchFilter" placeholder="ex: /(js|css)\/v\d+/i" class="filter-input">
+                </div>
+                
+                <button id="clearTimelineFilters" class="btn secondary small" data-key="clearTimelineFilters">Limpar Filtros</button>
+            </div>
+            <p id="tableCount">0 links.</p>
+            <div id="dataTable">
+                </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.mini.min.js"></script>
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
