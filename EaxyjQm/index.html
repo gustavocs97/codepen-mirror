@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>🔗 Conversor de URL MediaFire 🔥</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🔗 Conversor de URL MediaFire 🔥</h1><br><br>
+      
+        <p>👀 Este conversor permite visualizar informações sobre arquivos hospedados no MediaFire sem iniciar o download.<br>Use-o para obter detalhes como nome, tamanho e proprietário do arquivo.</p><br><br>
+        
+        <div class="instructions">
+            <p><strong>🔗 URL Funcional Padrão:</strong> Se a URL padrão não for funcional, faça o upload de um arquivo qualquer em sua conta do MediaFire e use a URL de visualização.</p>
+            <input type="text" id="inputFunctionalURL" placeholder="🌐 Ex: https://www.mediafire.com/view/jsawrvzsbasgsds/up.png/file" class="input-field">
+        </div>
+        
+        <div class="instructions">
+            <p><strong>❗ URL com Erro:</strong> Insira a URL que resultou em erro. Essa é a URL diretamente do navegador que falhou ao tentar o download.</p>
+            <input type="text" id="inputErrorURL" placeholder="🚨 Ex: https://www.mediafire.com/error.php?errno=323&quickkey=abcd123456&origin=download" class="input-field">
+        </div>
+        
+        <button onclick="transformURL()" class="button">Transformar URL</button>
+        <div id="outputURL" class="output"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
