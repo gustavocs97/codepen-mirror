@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Honeycomb Distribution Pro</title>
+    <link rel="stylesheet" href="styles.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" crossorigin=""/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" crossorigin=""/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="map"></div>
+
+    <div id="overlay-text">
+        <h1>Honeycomb Distribution</h1>
+        <p>Algorithm to deploy<br>and distribute<br>efficiently the towers</p>
+    </div>
+
+    <div id="bottom-bar">
+        
+        <div class="bar-section settings">
+            <h4>Hexagonal Grid Settings</h4>
+            <div class="input-row">
+                <label for="hexSize">Hex Size (km):</label>
+                <input type="number" id="hexSize" step="0.1" value="0.7"/>
+            </div>
+            <div class="input-row">
+                <label for="gridMode">Fill Mode:</label>
+                <select id="gridMode">
+                    <option value="intersect">1. Intersect (Default)</option>
+                    <option value="bbox">2. Bounding Box (Fill All)</option>
+                    <option value="clip">3. Clipped (Exact Borders)</option>
+<option value="gapfill">4. Gap Fill (Custom Border Shape)</option>  
+<option value="onlygap">5. Only Gaps (Custom Border Shape)</option>                  
+                </select>
+            </div>
+            <div class="btn-row">
+                <button id="generateGridBtn">Generate</button>
+                <button id="clearGridBtn">Clear</button>
+            </div>
+            <div class="btn-row export-row">
+                <button id="exportGeoJsonBtn" title="Export to QGIS/Google Earth">📥 GeoJSON</button>
+                <button id="exportCsvBtn" title="Export Centroids to Excel">📥 CSV</button>
+            </div>
+        </div>
+
+        <div class="bar-section repo">
+            <button class="repo-btn">
+                Repository URL <span class="arrow-circle">&gt;</span>
+            </button>
+            <span class="repo-url">https://codepen.io/gustavocs97/pen/ByBKjmL</span>
+        </div>
+
+        <div class="bar-section status">
+            <div class="status-item">
+                <span class="label">Area Status:</span>
+                <span class="active-text">ACTIVE</span>
+            </div>
+            <div class="status-item">
+                <span class="label">Total Cells:</span>
+                <span class="value" id="totalCells">0</span>
+            </div>
+            <div class="status-item">
+                <span class="label">Coverage Area:</span>
+                <span class="value"><span id="totalArea">0.00</span> km²</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js" crossorigin=""></script>
+    <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js" crossorigin=""></script>
+    <script src="https://unpkg.com/leaflet-pip@1.1.0/leaflet-pip.js" crossorigin=""></script>
+    <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
