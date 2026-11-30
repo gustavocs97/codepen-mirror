@@ -1,0 +1,73 @@
+:root {
+  --bg-1: #1e1e2e;
+  --bg-2: #313244;
+  --fg-1: #cdd6f4;
+  --accent: #89b4fa;
+  --accent-hover: #739bd5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-1);
+  color: var(--fg-1);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+  width: 640px;
+  max-width: 90vw;
+  padding: 24px;
+  background: var(--bg-2);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.35);
+  text-align: center;
+}
+
+h1 { margin: 0 0 20px; font-size: 1.7rem; }
+
+.block { display: block; margin-bottom: 14px; }
+
+select, textarea, button {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #585b70;
+  background: var(--bg-1);
+  color: var(--fg-1);
+  font-size: 0.95rem;
+}
+
+textarea {
+  height: 110px;
+  resize: vertical;
+  margin-bottom: 16px;
+}
+
+button {
+  background: var(--accent);
+  border: none;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+
+button:hover { background: var(--accent-hover); }
+
+pre {
+  margin-top: 18px;
+  max-height: 320px;
+  overflow-x: auto;
+  text-align: left;
+  padding: 12px;
+  background: var(--bg-1);
+  border-radius: 6px;
+  font-family: "Courier New", Consolas, monospace;
+  font-size: 0.75rem;
+  line-height: 1.15rem;
+  white-space: pre;
+}
