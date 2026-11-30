@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de Mesas POS 80</title>
+<style>
+/* Conceito: um talão de papel térmico em escala real no centro, ferramentas à volta.
+   O que se vê na folha é exatamente o que sai na impressora. */
+:root{
+  --desk:#e8eaed; --stage:#d7dbe0; --panel:#f7f8f9; --bg-in:#fff;
+  --ink:#15181d; --muted:#5b6470; --line:#cdd2d8;
+  --accent:#0f766e; --accent-ink:#fff; --danger:#b42318;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --desk:#14181c; --stage:#0d1013; --panel:#1b2025; --bg-in:#12161a;
+    --ink:#e8ebee; --muted:#9aa3ad; --line:#2d353d;
+    --accent:#2fb59f; --accent-ink:#06201b; --danger:#ff8a7a;
+    color-scheme: dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{max-width:1120px;margin:0 auto;padding:16px}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:21px;margin:0;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:13px}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer;min-height:36px}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700;padding:7px 18px}
+.btn.danger{color:var(--danger)}
+.btn.small{min-height:32px;padding:4px 10px}
+input[type=text],input[type=number],select{font:inherit;color:var(--ink);background:var(--bg-in);border:1px solid var(--line);border-radius:6px;padding:5px 8px;min-height:34px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tool{display:flex;align-items:center;gap:8px;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;min-height:38px;cursor:pointer}
+.tool svg{flex:none}
+.tool[aria-pressed="true"]{background:var(--ink);color:var(--desk);border-color:var(--ink)}
+.status{color:var(--muted);font-size:13px;min-height:20px;margin-bottom:10px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:start}
+@media (max-width:840px){.main{grid-template-columns:minmax(0,1fr)}}
+.stagewrap{min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tab{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 14px;min-height:32px;cursor:pointer}
+.tab[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
+.tab.add{color:var(--muted);border-style:dashed}
+.stage{display:flex;justify-content:center;align-items:flex-start;padding:20px 8px;background:var(--stage);border-radius:12px;overflow:auto;min-height:300px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.panel h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 8px;font-weight:700}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.row input[type=text],.row select,.row input[type=number]{width:150px;min-width:0}
+.step{display:flex;align-items:center;gap:4px}
+.step .btn{width:34px;padding:0;font-size:18px;line-height:1}
+.step output{min-width:30px;text-align:center;font-variant-numeric:tabular-nums;font-weight:700}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;color:var(--ink);background:var(--bg-in);border:0;padding:6px 10px;min-height:34px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--desk)}
+.chk{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.chk input{width:18px;height:18px;accent-color:var(--accent)}
+.hint{color:var(--muted);font-size:13px;margin:0 0 8px}
+.btns{display:flex;gap:6px;flex-wrap:wrap}
+details summary{cursor:pointer;color:var(--muted);font-size:13px}
+details ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:13px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--desk);padding:8px 16px;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:50}
+.toast.on{opacity:1}
+.sr{position:absolute;left:-9999px}
+
+/* ---------- Folha (partilhada entre editor e impressão) ---------- */
+.sheet{
+  --sel:#0f766e; --grid:#d6dae0;
+  --cell:calc(var(--cmm) * var(--mm));
+  position:relative; flex:none;
+  width:calc(var(--pmm) * var(--mm));
+  background:#fff; color:#000;
+  font-family:Arial,Helvetica,sans-serif;
+  display:flex; flex-direction:column; align-items:center;
+  padding:calc(3 * var(--mm)) 0 calc(13 * var(--mm));
+}
+.sheet.edit{box-shadow:0 6px 24px rgba(0,0,0,.28)}
+.sheet.edit::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:7px;
+  background:linear-gradient(135deg,#fff 50%,transparent 50%) 0 0/10px 7px,linear-gradient(225deg,#fff 50%,transparent 50%) 0 0/10px 7px}
+.sh-name,.sh-zone,.sh-date,.sh-foot{width:calc(var(--wmm) * var(--mm));display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;white-space:nowrap}
+.sh-name{height:calc(7 * var(--mm));font-weight:900;text-transform:uppercase}
+.sh-zone{height:calc(6.5 * var(--mm));margin-top:calc(1 * var(--mm));background:#000;color:#fff;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.sh-date{height:calc(4.5 * var(--mm));font-size:calc(2.8 * var(--mm));font-weight:700}
+.plan{position:relative;margin-top:calc(2.5 * var(--mm));flex:none}
+.plan.frame{outline:calc(.5 * var(--mm)) solid #000;outline-offset:calc(.9 * var(--mm))}
+.sh-foot{height:calc(6 * var(--mm));margin-top:calc(2.5 * var(--mm));font-size:calc(3 * var(--mm));font-weight:800;border-top:calc(.4 * var(--mm)) dashed #000}
+.it{position:absolute}
+.ib{position:absolute;inset:calc(.4 * var(--mm));border:calc(.6 * var(--mm)) solid #000;background:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;line-height:1}
+.ib.round{border-radius:50%}
+.ib.square{border-radius:calc(.8 * var(--mm))}
+.ib .n{font-weight:900}
+.ib .s{font-size:calc(var(--cell) * .27);font-weight:700;margin-top:calc(var(--cell) * .05)}
+.ib.lb span{font-weight:900;text-transform:uppercase;white-space:nowrap;letter-spacing:.02em}
+.ib.lb.solid{background:#000;color:#fff}
+.ib.lb.plain{border-color:transparent;background:transparent}
+.ib.wall{border:0;border-radius:0;background:#000}
+.it.ghost .ib{opacity:.45}
+.sheet.edit .plan{touch-action:none;background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),linear-gradient(to bottom,var(--grid) 1px,transparent 1px);background-size:var(--cell) var(--cell)}
+.sheet.edit .it{cursor:grab}
+.sheet.edit.placing .plan,.sheet.edit.placing .plan .it{cursor:crosshair}
+.sheet.edit .it.sel{outline:2px solid var(--sel);outline-offset:-1px;z-index:2}
+.rh{position:absolute;right:-6px;bottom:-6px;width:13px;height:13px;background:var(--sel);border:2px solid #fff;border-radius:3px;cursor:nwse-resize;z-index:3}
+
+/* ---------- Impressão ---------- */
+#print{display:none}
+@media print{
+  html,body{background:#fff !important;margin:0;padding:0}
+  .app,.toast{display:none !important}
+  #print{display:block}
+  .psheet{break-after:page;page-break-after:always;overflow:hidden}
+  .psheet:last-child{break-after:auto;page-break-after:auto}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div>
+      <h1>Mapa de mesas</h1>
+      <div class="sub">Folha em escala real para impressora POS de 80 mm</div>
+    </div>
+    <div class="actions">
+      <label class="sr" for="scope">O que imprimir</label>
+      <select id="scope">
+        <option value="one">Só esta sala</option>
+        <option value="all">Todas as salas</option>
+      </select>
+      <button class="btn primary" id="printBtn" type="button">Imprimir</button>
+    </div>
+  </header>
+
+  <div class="tools" id="tools" role="toolbar" aria-label="Ferramentas">
+    <button class="tool" type="button" data-tool="select" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l11 8-5 1.2L12 17l-2.4 1-2-5.7L4 16z" fill="currentColor"/></svg>Selecionar</button>
+    <button class="tool" type="button" data-tool="round" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2"/></svg>Mesa redonda</button>
+    <button class="tool" type="button" data-tool="square" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>Mesa quadrada</button>
+    <button class="tool" type="button" data-tool="label" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h12M10 4v13" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>Texto</button>
+    <button class="tool" type="button" data-tool="wall" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16" fill="none" stroke="currentColor" stroke-width="4"/></svg>Parede</button>
+  </div>
+  <div class="status" id="status" aria-live="polite"></div>
+
+  <div class="main">
+    <div class="stagewrap">
+      <div class="tabs" id="tabs"></div>
+      <div class="stage" id="stage"></div>
+    </div>
+    <aside class="panel" id="panel" aria-label="Propriedades"></aside>
+  </div>
+</div>
+<div id="print"></div>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+
+<script>
+(function(){
+'use strict';
+var LS='mesas-pos80-v1';
+var uid=function(){return Math.random().toString(36).slice(2,9)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+
+/* ---------- Estado ---------- */
+function demo(){
+  var T=function(shape,n,x,y,w,h,seats){return {id:uid(),type:'table',shape:shape,n:String(n),x:x,y:y,w:w,h:h,seats:seats}};
+  var L=function(text,x,y,w,h,style){return {id:uid(),type:'label',text:text,x:x,y:y,w:w,h:h,style:style}};
+  var z={id:uid(),name:'Sala',rows:12,items:[
+    L('Bar',0,0,3,1,'solid'), L('Cozinha',5,0,3,1,'box'),
+    T('round',1,0,2,2,2,2), T('round',2,3,2,2,2,2), T('round',3,6,2,2,2,2),
+    T('square',4,0,5,2,2,4), T('square',5,3,5,2,2,4), T('square',6,6,5,2,2,4),
+    T('square',7,0,8,3,2,6), T('square',8,5,8,3,2,6),
+    L('Entrada',2,11,4,1,'solid')
+  ]};
+  return {name:'Restaurante',cols:8,paper:80,printMm:72,frame:true,seats:true,date:true,scope:'one',zones:[z],active:z.id};
+}
+function load(){
+  try{
+    var j=JSON.parse(localStorage.getItem(LS));
+    if(j&&Array.isArray(j.zones)&&j.zones.length) return j;
+  }catch(e){}
+  return null;
+}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function normalize(j){
+  var d=demo(); var o={};
+  Object.keys(d).forEach(function(k){o[k]=(j&&j[k]!==undefined)?j[k]:d[k]});
+  o.zones.forEach(function(z){z.id=z.id||uid();z.items=z.items||[];z.rows=z.rows||12;z.items.forEach(function(i){i.id=i.id||uid()})});
+  if(!o.zones.some(function(z){return z.id===o.active})) o.active=o.zones[0].id;
+  return o;
+}
+var S=normalize(load());
+var tool='select', sel=null, ghost=null, scale=4.5;
+var STATUS={
+  select:'Toque num elemento para o editar. Arraste para mover e use o canto para redimensionar.',
+  round:'Mesa redonda: toque numa célula da folha para a colocar.',
+  square:'Mesa quadrada: toque numa célula da folha para a colocar.',
+  label:'Texto: toque numa célula para colocar (Bar, Entrada, WC...).',
+  wall:'Parede: arraste na folha para desenhar uma linha horizontal ou vertical.'
+};
+var DEF={
+  round:{type:'table',shape:'round',w:2,h:2,seats:4},
+  square:{type:'table',shape:'square',w:2,h:2,seats:4},
+  label:{type:'label',text:'Texto',w:3,h:1,style:'box'}
+};
+
+/* ---------- Auxiliares ---------- */
+function zone(){return S.zones.filter(function(z){return z.id===S.active})[0]||S.zones[0]}
+function getSel(){var z=zone();return z.items.filter(function(i){return i.id===sel})[0]||null}
+function cmm(){return S.printMm/S.cols}
+function overlap(a,b){return a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h}
+function free(z,it,ignore){return z.items.every(function(o){return o.id===ignore||!overlap(it,o)})}
+function inb(z,it){return it.x>=0&&it.y>=0&&it.w>=1&&it.h>=1&&it.x+it.w<=S.cols&&it.y+it.h<=z.rows}
+function nextNum(){var m=0;S.zones.forEach(function(z){z.items.forEach(function(i){if(i.type==='table'&&/^\d+$/.test(i.n||''))m=Math.max(m,+i.n)})});return m+1}
+function heightMm(z){return 3+7+1+6.5+(S.date?4.5:0)+2.5+z.rows*cmm()+2.5+6+13}
+function fit(t,w,max,k){return Math.min(max,w/(Math.max(1,String(t||'').length)*k)).toFixed(2)}
+var toastT;
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},2200)}
+
+/* ---------- Desenho da folha ---------- */
+function itemHTML(it,edit,isGhost){
+  var pos='left:calc(var(--cell)*'+it.x+');top:calc(var(--cell)*'+it.y+');width:calc(var(--cell)*'+it.w+');height:calc(var(--cell)*'+it.h+')';
+  var inner='';
+  if(it.type==='table'){
+    var showS=S.seats&&it.seats>0&&Math.min(it.w,it.h)>=2;
+    var n=String(it.n||''), len=Math.max(1,n.length);
+    var base=Math.min(it.w,it.h)*(showS?0.38:0.5);
+    var k=Math.min(base,(it.w*0.8)/(len*0.62));
+    inner='<div class="ib '+(it.shape==='round'?'round':'square')+'"><span class="n" style="font-size:calc(var(--cell)*'+k.toFixed(3)+')">'+esc(n)+'</span>'+(showS?'<span class="s">'+it.seats+' lug.</span>':'')+'</div>';
+  }else if(it.type==='label'){
+    var t=it.text||'', l2=Math.max(1,t.length);
+    var kk=Math.min(it.h*0.55,(it.w*0.9)/(l2*0.62));
+    inner='<div class="ib lb '+esc(it.style||'box')+'"><span style="font-size:calc(var(--cell)*'+kk.toFixed(3)+')">'+esc(t)+'</span></div>';
+  }else{
+    var th=1.4, vert=it.h>it.w;
+    var inset=vert?'0 calc((var(--cell)*'+it.w+' - '+th+'*var(--mm))/2)':'calc((var(--cell)*'+it.h+' - '+th+'*var(--mm))/2) 0';
+    inner='<div class="ib wall" style="inset:'+inset+'"></div>';
+  }
+  var cls='it'+(isGhost?' ghost':'')+(edit&&!isGhost&&sel===it.id?' sel':'');
+  var handle=(edit&&!isGhost&&sel===it.id)?'<i class="rh"></i>':'';
+  return '<div class="'+cls+'" '+(isGhost?'':'data-id="'+it.id+'" ')+'style="'+pos+'">'+inner+handle+'</div>';
+}
+function sheetHTML(z,edit,page){
+  var c=cmm(), w=S.printMm;
+  var tabs=z.items.filter(function(i){return i.type==='table'});
+  var seats=tabs.reduce(function(a,i){return a+(+i.seats||0)},0);
+  var items=z.items.map(function(i){return itemHTML(i,edit,false)}).join('');
+  if(edit&&ghost) items+=itemHTML({x:ghost.x,y:ghost.y,w:ghost.w,h:ghost.h,type:'wall'},true,true);
+  var date=new Date().toLocaleString('pt-PT',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  var style=edit?('--mm:'+scale+'px;'):('--mm:1mm;page:p'+page+';height:'+Math.ceil(heightMm(z))+'mm;');
+  return '<div class="sheet '+(edit?'edit'+(tool!=='select'?' placing':''):'psheet')+'" style="'+style+'--cmm:'+c+';--wmm:'+w+';--pmm:'+S.paper+'">'+
+    '<div class="sh-name" style="font-size:calc('+fit(S.name,w,5.4,.66)+'*var(--mm))">'+esc(S.name)+'</div>'+
+    '<div class="sh-zone" style="font-size:calc('+fit(z.name,w-4,4.2,.7)+'*var(--mm))">'+esc(z.name)+'</div>'+
+    (S.date?'<div class="sh-date">'+date+'</div>':'')+
+    '<div class="plan'+(S.frame?' frame':'')+'" style="width:calc(var(--cell)*'+S.cols+');height:calc(var(--cell)*'+z.rows+')">'+items+'</div>'+
+    '<div class="sh-foot">'+tabs.length+(tabs.length===1?' mesa':' mesas')+' · '+seats+' lugares</div>'+
+  '</div>';
+}
+
+/* ---------- Renders ---------- */
+var stage=document.getElementById('stage'), panel=document.getElementById('panel'), tabsEl=document.getElementById('tabs');
+function renderStage(){
+  scale=Math.max(2.4,Math.min(5.2,(stage.clientWidth-24)/S.paper));
+  stage.innerHTML=sheetHTML(zone(),true,0);
+}
+function renderTabs(){
+  tabsEl.innerHTML=S.zones.map(function(z){return '<button class="tab" type="button" data-zone="'+z.id+'" aria-pressed="'+(z.id===S.active)+'">'+esc(z.name||'Sala')+'</button>'}).join('')+'<button class="tab add" type="button" data-addzone>+ Sala</button>';
+}
+function renderTools(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tool]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.tool===tool))});
+  document.getElementById('status').textContent=STATUS[tool];
+}
+function stepper(k,v){return '<div class="step"><button class="btn" type="button" data-step="'+k+':-1" aria-label="Diminuir">−</button><output>'+v+'</output><button class="btn" type="button" data-step="'+k+':1" aria-label="Aumentar">+</button></div>'}
+function chk(id,g,label,on){return '<label class="chk" for="'+id+'"><input type="checkbox" id="'+id+'" data-g="'+g+'"'+(on?' checked':'')+'>'+label+'</label>'}
+function renderPanel(){
+  var z=zone(), it=getSel(), h='';
+  var title=!it?'Elemento':(it.type==='table'?'Mesa selecionada':it.type==='label'?'Texto selecionado':'Parede selecionada');
+  h+='<section><h2>'+title+'</h2>';
+  if(!it){
+    h+='<p class="hint">Nada selecionado. Escolha uma ferramenta acima e toque na folha, ou toque num elemento para o editar.</p>';
+  }else{
+    if(it.type==='table'){
+      h+='<div class="row"><label for="f-n">Número</label><input id="f-n" type="text" maxlength="4" data-f="n" value="'+esc(it.n)+'"></div>';
+      h+='<div class="row"><span>Lugares</span>'+stepper('seats',it.seats)+'</div>';
+      h+='<div class="row"><span>Forma</span><div class="seg"><button type="button" data-shape="round" aria-pressed="'+(it.shape==='round')+'">Redonda</button><button type="button" data-shape="square" aria-pressed="'+(it.shape!=='round')+'">Quadrada</button></div></div>';
+    }
+    if(it.type==='label'){
+      h+='<div class="row"><label for="f-t">Texto</label><input id="f-t" type="text" maxlength="24" data-f="text" value="'+esc(it.text)+'"></div>';
+      h+='<div class="row"><label for="f-s">Estilo</label><select id="f-s" data-fs="style"><option value="box"'+(it.style==='box'?' selected':'')+'>Com caixa</option><option value="solid"'+(it.style==='solid'?' selected':'')+'>Preenchido</option><option value="plain"'+(it.style==='plain'?' selected':'')+'>Só texto</option></select></div>';
+    }
+    h+='<div class="row"><span>Largura (células)</span>'+stepper('w',it.w)+'</div>';
+    h+='<div class="row"><span>Altura (células)</span>'+stepper('h',it.h)+'</div>';
+    h+='<button class="btn danger small" type="button" data-act="del">Remover</button>';
+  }
+  h+='</section>';
+
+  h+='<section><h2>Folha</h2>'+
+    '<div class="row"><label for="f-zn">Nome da sala</label><input id="f-zn" type="text" maxlength="24" data-g="zname" value="'+esc(z.name)+'"></div>'+
+    '<div class="row"><span>Linhas</span>'+stepper('rows',z.rows)+'</div>'+
+    '<div class="row"><label for="f-cols">Colunas</label><select id="f-cols" data-gs="cols">'+[6,7,8,9,10,11,12].map(function(n){return '<option'+(n===S.cols?' selected':'')+'>'+n+'</option>'}).join('')+'</select></div>'+
+    '<p class="hint">Cada célula mede '+cmm().toFixed(1)+' mm no papel.</p>'+
+    chk('c-frame','frame','Moldura à volta da sala',S.frame)+
+    chk('c-seats','seats','Mostrar lugares nas mesas',S.seats)+
+    chk('c-date','date','Mostrar data e hora',S.date)+
+    '<div class="btns" style="margin-top:8px"><button class="btn danger small" type="button" data-act="delzone">Apagar esta sala</button></div>'+
+  '</section>';
+
+  h+='<section><h2>Restaurante e papel</h2>'+
+    '<div class="row"><label for="f-name">Nome no topo</label><input id="f-name" type="text" maxlength="28" data-g="name" value="'+esc(S.name)+'"></div>'+
+    '<div class="row"><label for="f-paper">Papel</label><select id="f-paper" data-gs="paper"><option value="80"'+(S.paper===80?' selected':'')+'>80 mm</option><option value="58"'+(S.paper===58?' selected':'')+'>58 mm</option></select></div>'+
+    '<div class="row"><label for="f-pm">Área impressa (mm)</label><input id="f-pm" type="number" min="30" max="'+S.paper+'" step="1" data-g="printMm" value="'+S.printMm+'"></div>'+
+    '<p class="hint">Papel de 80 mm costuma imprimir 72 mm úteis. Se o talão sair cortado dos lados, diminua este valor.</p>'+
+  '</section>';
+
+  h+='<section><h2>Cópia de segurança</h2><div class="btns"><button class="btn small" type="button" data-act="export">Guardar ficheiro</button><button class="btn small" type="button" data-act="import">Abrir ficheiro</button></div>'+
+    '<p class="hint" style="margin-top:8px">As alterações ficam guardadas neste navegador. Use o ficheiro para levar o mapa para outro computador.</p></section>';
+
+  h+='<section><details><summary>Dicas de impressão</summary><ul>'+
+    '<li>Escolha a impressora POS e o papel de '+S.paper+' mm.</li>'+
+    '<li>Margens: nenhumas. Escala: 100%.</li>'+
+    '<li>Desligue cabeçalhos e rodapés do navegador.</li>'+
+    '<li>Se o driver cortar a folha a meio, defina o papel como rolo contínuo.</li></ul></details></section>';
+  panel.innerHTML=h;
+}
+function renderAll(){renderTabs();renderTools();renderStage();renderPanel()}
+
+/* ---------- Ferramentas ---------- */
+function setTool(t){tool=t;if(t!=='select')sel=null;ghost=null;renderTools();renderStage();renderPanel()}
+document.getElementById('tools').addEventListener('click',function(e){var b=e.target.closest('[data-tool]');if(b)setTool(b.dataset.tool)});
+
+/* ---------- Interação na folha ---------- */
+stage.addEventListener('pointerdown',function(e){
+  var plan=e.target.closest('.plan');
+  if(!plan||(e.pointerType==='mouse'&&e.button!==0))return;
+  e.preventDefault();
+  var z=zone(), rect=plan.getBoundingClientRect(), cp=rect.width/S.cols;
+  var cell=function(ev){return {
+    x:Math.max(0,Math.min(S.cols-1,Math.floor((ev.clientX-rect.left)/cp))),
+    y:Math.max(0,Math.min(z.rows-1,Math.floor((ev.clientY-rect.top)/cp)))};};
+  var c0=cell(e), itEl=e.target.closest('.it'), isHandle=!!e.target.closest('.rh');
+  var it=itEl?z.items.filter(function(i){return i.id===itEl.dataset.id})[0]:null;
+
+  function track(move,up){
+    var m=function(ev){move(ev)}, u=function(ev){window.removeEventListener('pointermove',m);window.removeEventListener('pointerup',u);window.removeEventListener('pointercancel',u);up(ev)};
+    window.addEventListener('pointermove',m);window.addEventListener('pointerup',u);window.addEventListener('pointercancel',u);
+  }
+
+  if(it&&isHandle){
+    var changed=false;
+    track(function(ev){
+      var c=cell(ev);
+      var n={id:it.id,x:it.x,y:it.y,w:Math.max(1,c.x-it.x+1),h:Math.max(1,c.y-it.y+1)};
+      if((n.w!==it.w||n.h!==it.h)&&inb(z,n)&&free(z,n,it.id)){it.w=n.w;it.h=n.h;changed=true;renderStage()}
+    },function(){if(changed){save();renderPanel()}});
+    return;
+  }
+  if(it){
+    var wasSel=sel===it.id;
+    sel=it.id;
+    if(!wasSel){renderStage();renderPanel()}
+    var off={x:c0.x-it.x,y:c0.y-it.y}, moved=false;
+    track(function(ev){
+      var c=cell(ev);
+      var nx=Math.max(0,Math.min(S.cols-it.w,c.x-off.x)), ny=Math.max(0,Math.min(z.rows-it.h,c.y-off.y));
+      if((nx!==it.x||ny!==it.y)&&free(z,{x:nx,y:ny,w:it.w,h:it.h},it.id)){it.x=nx;it.y=ny;moved=true;renderStage()}
+    },function(){if(moved)save()});
+    return;
+  }
+  if(tool==='select'){sel=null;renderStage();renderPanel();return}
+  if(tool==='wall'){
+    ghost={x:c0.x,y:c0.y,w:1,h:1};renderStage();
+    track(function(ev){
+      var c=cell(ev), dx=c.x-c0.x, dy=c.y-c0.y;
+      ghost=Math.abs(dx)>=Math.abs(dy)?{x:Math.min(c0.x,c.x),y:c0.y,w:Math.abs(dx)+1,h:1}:{x:c0.x,y:Math.min(c0.y,c.y),w:1,h:Math.abs(dy)+1};
+      renderStage();
+    },function(){
+      var g=ghost;ghost=null;
+      if(g&&inb(z,g)&&free(z,g)){
+        var w={id:uid(),type:'wall',x:g.x,y:g.y,w:g.w,h:g.h};
+        z.items.push(w);sel=w.id;save();
+      }else toast('Esse espaço está ocupado.');
+      renderStage();renderPanel();
+    });
+    return;
+  }
+  var d=DEF[tool]; if(!d)return;
+  var n=Object.assign({id:uid()},d);
+  n.w=Math.min(n.w,S.cols);n.h=Math.min(n.h,z.rows);
+  n.x=Math.min(c0.x,S.cols-n.w);n.y=Math.min(c0.y,z.rows-n.h);
+  if(n.type==='table')n.n=String(nextNum());
+  if(!free(z,n)){toast('Esse espaço está ocupado.');return}
+  z.items.push(n);sel=n.id;save();renderStage();renderPanel();
+});
+
+/* ---------- Painel ---------- */
+function removeSel(){var z=zone();z.items=z.items.filter(function(i){return i.id!==sel});sel=null;save();renderStage();renderPanel()}
+function stepVal(k,d){
+  var z=zone();
+  if(k==='rows'){
+    var r=Math.max(4,Math.min(80,z.rows+d));
+    if(z.items.some(function(i){return i.y+i.h>r})){toast('Há elementos nas últimas linhas. Mova-os primeiro.');return}
+    z.rows=r;save();renderStage();renderPanel();return;
+  }
+  var it=getSel();if(!it)return;
+  var n={id:it.id,x:it.x,y:it.y,w:it.w,h:it.h};
+  if(k==='seats'){it.seats=Math.max(0,Math.min(99,(+it.seats||0)+d));save();renderStage();renderPanel();return}
+  n[k]=Math.max(1,it[k]+d);
+  if(!inb(z,n)||!free(z,n,it.id)){toast('Não cabe aí.');return}
+  it[k]=n[k];save();renderStage();renderPanel();
+}
+panel.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.step){var p=b.dataset.step.split(':');stepVal(p[0],+p[1]);return}
+  if(b.dataset.shape){var it=getSel();if(it){it.shape=b.dataset.shape;save();renderStage();renderPanel()}return}
+  var a=b.dataset.act;
+  if(a==='del')removeSel();
+  else if(a==='delzone'){
+    if(S.zones.length<2){toast('É preciso ter pelo menos uma sala.');return}
+    if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='Toque outra vez para apagar';setTimeout(function(){if(b.isConnected){b.dataset.armed='';b.textContent='Apagar esta sala'}},3000);return}
+    var id=S.active;S.zones=S.zones.filter(function(z){return z.id!==id});S.active=S.zones[0].id;sel=null;save();renderAll();
+  }
+  else if(a==='export'){
+    var blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+    var l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download='mapa-mesas.json';document.body.appendChild(l);l.click();l.remove();
+    setTimeout(function(){URL.revokeObjectURL(l.href)},1000);
+  }
+  else if(a==='import')document.getElementById('importFile').click();
+});
+panel.addEventListener('input',function(e){
+  var t=e.target, it;
+  if(t.dataset.f){it=getSel();if(!it)return;it[t.dataset.f]=t.value;save();renderStage();return}
+  var g=t.dataset.g;if(!g||t.type==='checkbox')return;
+  if(g==='zname'){zone().name=t.value;renderTabs()}
+  else if(g==='name')S.name=t.value;
+  else if(g==='printMm'){var v=+t.value;if(v>=30&&v<=S.paper)S.printMm=v;else return}
+  save();renderStage();
+});
+panel.addEventListener('change',function(e){
+  var t=e.target, it;
+  if(t.dataset.fs){it=getSel();if(it){it[t.dataset.fs]=t.value;save();renderStage()}return}
+  if(t.dataset.g&&t.type==='checkbox'){S[t.dataset.g]=t.checked;save();renderStage();return}
+  if(t.dataset.gs==='cols'){
+    var c=+t.value;
+    var bad=S.zones.some(function(z){return z.items.some(function(i){return i.x+i.w>c})});
+    if(bad){toast('Há elementos fora das colunas. Mova-os primeiro.');renderPanel();return}
+    S.cols=c;save();renderStage();renderPanel();return;
+  }
+  if(t.dataset.gs==='paper'){S.paper=+t.value;S.printMm=S.paper===80?72:48;save();renderStage();renderPanel();return}
+  if(t.dataset.g==='printMm'){renderPanel()}
+});
+document.getElementById('importFile').addEventListener('change',function(e){
+  var f=e.target.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{var j=JSON.parse(r.result);if(!j||!Array.isArray(j.zones)||!j.zones.length)throw 0;S=normalize(j);sel=null;save();renderAll();document.getElementById('scope').value=S.scope;toast('Mapa carregado.')}
+    catch(err){toast('Ficheiro inválido.')}
+  };
+  r.readAsText(f);e.target.value='';
+});
+
+/* ---------- Salas ---------- */
+tabsEl.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-addzone')){
+    var z={id:uid(),name:'Sala '+(S.zones.length+1),rows:12,items:[]};
+    S.zones.push(z);S.active=z.id;sel=null;save();renderAll();return;
+  }
+  if(b.dataset.zone){S.active=b.dataset.zone;sel=null;save();renderAll()}
+});
+
+/* ---------- Teclado ---------- */
+window.addEventListener('keydown',function(e){
+  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName||''))return;
+  if(e.key==='Escape'){setTool('select');sel=null;renderStage();renderPanel();return}
+  var it=getSel();if(!it)return;
+  if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();removeSel();return}
+  var dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(dir){
+    e.preventDefault();
+    var z=zone(), n={x:it.x+dir[0],y:it.y+dir[1],w:it.w,h:it.h};
+    if(inb(z,n)&&free(z,n,it.id)){it.x=n.x;it.y=n.y;save();renderStage()}
+  }
+});
+
+/* ---------- Impressão ---------- */
+var pageStyle=document.createElement('style');document.head.appendChild(pageStyle);
+function preparePrint(){
+  var zs=S.scope==='all'?S.zones:[zone()];
+  var maxH=Math.ceil(Math.max.apply(null,zs.map(heightMm)));
+  var css='@page{size:'+S.paper+'mm '+maxH+'mm;margin:0}';
+  var html='';
+  zs.forEach(function(z,i){
+    css+='@page p'+i+'{size:'+S.paper+'mm '+Math.ceil(heightMm(z))+'mm;margin:0}';
+    html+=sheetHTML(z,false,i);
+  });
+  pageStyle.textContent=css;
+  document.getElementById('print').innerHTML=html;
+}
+window.addEventListener('beforeprint',preparePrint);
+document.getElementById('printBtn').addEventListener('click',function(){preparePrint();window.print()});
+document.getElementById('scope').addEventListener('change',function(e){S.scope=e.target.value;save()});
+document.getElementById('scope').value=S.scope;
+
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(renderStage,120)});
+renderAll();
+})();
+</script>
+</body>
+</html>
