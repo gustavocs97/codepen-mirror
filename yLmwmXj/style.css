@@ -1,0 +1,323 @@
+/* ======================= */
+/* Variáveis de Cores e Gradientes */
+:root {
+  --night: #0E0E0E; /* Preto - usado para textos e fundos escuros */
+  --seasalt: #F6F6F6; /* Branco - usado para fundos claros */
+  --argentinian-blue: #5CB1FD; /* Azul claro - para destaques */
+  --azure: #0086ff; /* Azul mais escuro - usado em botões e links */
+  --denim: #305EBC; /* Azul escuro - usado em bordas e cabeçalhos */
+  --gradient-top: linear-gradient(0deg, #0E0E0E, #F6F6F6, #5CB1FD, #0086ff, #305EBC); /* Gradiente de cima para baixo */
+  --gradient-right: linear-gradient(90deg, #0E0E0E, #F6F6F6, #5CB1FD, #0086ff, #305EBC); /* Gradiente da esquerda para a direita */
+}
+
+/* ======================= */
+/* Reset de Estilos Globais */
+* {
+  margin: 0; /* Remove margens padrão */
+  padding: 0; /* Remove espaçamento padrão */
+  box-sizing: border-box; /* Inclui bordas e padding no tamanho total */
+}
+
+/* ======================= */
+/* Estilo Geral do Corpo */
+body {
+  font-family: 'Arial', sans-serif; /* Define a fonte geral */
+  background-color: var(--seasalt); /* Fundo branco */
+  color: var(--night); /* Texto preto */
+  padding: 20px; /* Espaçamento interno */
+}
+
+/* ======================= */
+/* Cabeçalho e Rodapé */
+header {
+  display: flex; /* Layout flexível para alinhar elementos */
+  justify-content: space-between; /* Espaço entre os elementos */
+  align-items: center; /* Alinha verticalmente os itens */
+  background-color: var(--night); /* Fundo preto */
+  padding: 10px 20px; /* Espaçamento interno */
+  color: var(--seasalt); /* Texto branco */
+}
+
+header .logo {
+  font-size: 2em; /* Tamanho do texto do logotipo */
+  font-weight: bold; /* Negrito */
+}
+
+footer {
+  background-color: var(--night); /* Fundo preto */
+  color: var(--seasalt); /* Texto branco */
+  text-align: center; /* Centraliza o texto */
+  padding: 10px; /* Espaçamento interno */
+  margin-top: 40px; /* Espaço antes do rodapé */
+}
+
+/* ======================= */
+/* Navegação */
+nav ul {
+  list-style-type: none; /* Remove os marcadores */
+  display: flex; /* Exibe os itens em linha */
+}
+
+nav ul li {
+  margin: 0 10px; /* Espaçamento entre os links */
+}
+
+nav ul li a {
+  text-decoration: none; /* Remove o sublinhado */
+  color: var(--seasalt); /* Texto branco */
+}
+
+nav ul li a:hover {
+  color: var(--argentinian-blue); /* Texto azul claro ao passar o mouse */
+}
+
+/* ======================= */
+/* Estrutura de Seções */
+section {
+  margin-bottom: 40px; /* Espaço entre as seções */
+}
+
+/* ======================= */
+/* Títulos */
+h1, h2, h3 {
+  font-weight: bold; /* Negrito */
+}
+
+/* ======================= */
+/* Cores em Destaque */
+.cores {
+  display: flex; /* Exibe os elementos lado a lado */
+  gap: 10px; /* Espaçamento entre os elementos */
+  margin-bottom: 20px; /* Espaço inferior */
+}
+
+.cor {
+  flex: 1; /* Distribui o espaço igualmente */
+  padding: 30px; /* Espaçamento interno */
+  color: var(--seasalt); /* Texto branco */
+  text-align: center; /* Centraliza o texto */
+  font-weight: bold; /* Negrito */
+  font-size: 1.2em; /* Tamanho do texto */
+}
+
+.cortextopreto {
+  flex: 1; /* Mesmas regras do `.cor` */
+  padding: 30px;
+  background-color: var(--seasalt); /* Fundo branco */
+  color: var(--night); /* Texto preto */
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.2em;
+}
+
+.exemplo-cor {
+  display: flex; /* Layout flexível para cores */
+  gap: 20px; /* Espaço entre elementos */
+}
+
+/* ======================= */
+/* Botões */
+button {
+  background-color: var(--argentinian-blue); /* Fundo azul claro */
+  color: var(--seasalt); /* Texto branco */
+  padding: 15px 30px; /* Espaçamento interno */
+  border: none; /* Remove borda */
+  cursor: pointer; /* Mostra o cursor de clique */
+}
+
+button:hover {
+  background-color: var(--azure); /* Fundo azul escuro ao passar o mouse */
+}
+
+/* ======================= */
+/* Gradientes */
+.gradiente-exemplo {
+  height: 100px; /* Altura fixa */
+  color: var(--seasalt); /* Texto branco */
+  text-align: center; /* Centraliza texto */
+  padding: 35px; /* Espaçamento interno */
+  margin-bottom: 20px; /* Espaço inferior */
+  font-size: 1.5em; /* Tamanho do texto */
+}
+
+/* ======================= */
+/* Tipografia */
+.tipografia-exemplo h3 {
+  font-size: 24px; /* Tamanho do título */
+}
+
+.texto-pequeno {
+  font-size: 12px; /* Tamanho do texto pequeno */
+  color: var(--denim); /* Azul escuro */
+}
+
+/* ======================= */
+/* Ícones */
+.icon {
+  width: 24px; /* Largura do ícone */
+  height: 24px; /* Altura do ícone */
+  fill: var(--night); /* Cor do ícone */
+}
+
+/* ======================= */
+/* Elementos Gráficos */
+.elemento-grafico {
+  background: url('padrão-geométrico.svg') repeat; /* Fundo com padrão geométrico */
+  padding: 20px; /* Espaçamento interno */
+}
+
+/* ======================= */
+/* Banner */
+.banner-exemplo {
+  background: var(--gradient-right); /* Fundo com gradiente horizontal */
+  color: var(--seasalt); /* Texto branco */
+  padding: 20px; /* Espaçamento interno */
+  text-align: center; /* Centraliza o texto */
+  border-radius: 10px; /* Bordas arredondadas */
+}
+
+/* ======================= */
+/* Formulários */
+form {
+  display: flex; /* Exibe elementos em coluna */
+  flex-direction: column; /* Ordena na vertical */
+  gap: 15px; /* Espaçamento entre os campos */
+}
+
+label {
+  font-weight: bold; /* Texto em negrito */
+  color: var(--night); /* Texto preto */
+}
+
+input, textarea {
+  padding: 10px; /* Espaçamento interno */
+  border: 1px solid var(--denim); /* Borda azul escuro */
+  border-radius: 4px; /* Bordas arredondadas */
+}
+
+input:focus, textarea:focus {
+  outline: none; /* Remove o contorno padrão */
+  border-color: var(--azure); /* Borda azul claro ao focar */
+}
+
+/* ======================= */
+/* Animações */
+.animacao {
+  background-color: var(--argentinian-blue); /* Fundo azul claro */
+  color: var(--seasalt); /* Texto branco */
+  padding: 15px 30px; /* Espaçamento interno */
+  border: none; /* Remove borda */
+  cursor: pointer; /* Mostra o cursor de clique */
+  transition: transform 0.3s ease, background-color 0.3s ease; /* Animação de escala e cor */
+}
+
+.animacao:hover {
+  transform: scale(1.1); /* Aumenta o botão ao passar o mouse */
+  background-color: var(--azure); /* Fundo azul escuro */
+}
+
+/* ======================= */
+/* Tabelas */
+.webex-tabela-padrao {
+  width: 100%; /* Largura total */
+  border-collapse: collapse; /* Remove espaçamento das bordas */
+  text-align: left; /* Alinha o texto à esquerda */
+}
+
+.webex-tabela-padrao th, .webex-tabela-padrao td {
+  padding: 10px; /* Espaçamento interno */
+  border: 1px solid var(--denim); /* Borda azul escuro */
+}
+
+.webex-tabela-padrao thead {
+  background-color: var(--denim); /* Fundo azul escuro */
+  color: var(--seasalt); /* Texto branco */
+}
+
+.webex-tabela-padrao tbody tr:nth-child(odd) {
+  background-color: var(--seasalt); /* Fundo branco nas linhas ímpares */
+}
+
+/* ======================= */
+/* Cards */
+.webex-card {
+  background-color: var(--seasalt); /* Fundo branco */
+  border: 1px solid var(--denim); /* Borda azul escuro */
+  border-radius: 8px; /* Bordas arredondadas */
+  padding: 20px; /* Espaçamento interno */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra suave */
+}
+
+.webex-card h3 {
+  margin-bottom: 10px; /* Espaçamento inferior */
+  font-size: 1.5em; /* Tamanho do texto */
+  color: var(--night); /* Texto preto */
+}
+
+.webex-card-link {
+  text-decoration: none; /* Remove sublinhado */
+  color: var(--argentinian-blue); /* Texto azul claro */
+  font-weight: bold; /* Negrito */
+}
+
+.webex-card-link:hover {
+  color: var(--azure); /* Texto azul escuro ao passar o mouse */
+}
+
+/* ======================= */
+/* Alertas */
+.webex-alert {
+  padding: 15px 20px; /* Espaçamento interno */
+  border-radius: 5px; /* Bordas arredondadas */
+  margin-bottom: 15px; /* Espaço inferior */
+  font-weight: bold; /* Negrito */
+  color: var(--seasalt); /* Texto branco */
+}
+
+.webex-alert-sucesso {
+  background-color: var(--azure); /* Fundo azul escuro */
+}
+
+.webex-alert-erro {
+  background-color: var(--denim); /* Fundo azul escuro mais claro */
+}
+
+.webex-alert-info {
+  background-color: var(--argentinian-blue); /* Fundo azul claro */
+}
+
+/* ======================= */
+/* Grid Responsivo */
+.webex-grid-container {
+  display: grid; /* Exibe elementos em grade */
+  gap: 20px; /* Espaçamento entre os itens */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Colunas flexíveis */
+}
+
+.webex-grid-item {
+  background-color: var(--seasalt); /* Fundo branco */
+  padding: 20px; /* Espaçamento interno */
+  text-align: center; /* Centraliza o texto */
+  border: 1px solid var(--denim); /* Borda azul escuro */
+  border-radius: 5px; /* Bordas arredondadas */
+}
+
+/* ======================= */
+/* Loader (Indicador de Carregamento) */
+.webex-loader {
+  border: 6px solid var(--seasalt); /* Borda branca */
+  border-top: 6px solid var(--argentinian-blue); /* Parte superior azul claro */
+  border-radius: 50%; /* Formato circular */
+  width: 40px; /* Largura */
+  height: 40px; /* Altura */
+  animation: webex-spin 1s linear infinite; /* Animação de rotação */
+}
+
+@keyframes webex-spin {
+  from {
+    transform: rotate(0deg); /* Rotação inicial */
+  }
+  to {
+    transform: rotate(360deg); /* Rotação final */
+  }
+}
