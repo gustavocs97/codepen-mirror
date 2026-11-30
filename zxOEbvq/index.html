@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gustavo Carvalho - CV</title>
+  <!-- Fontes e libs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <!-- Three.js e GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <!-- Seu CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Cursor customizado -->
+  <div class="cursor"></div>
+
+  <!-- Loader -->
+  <div class="loader">
+    <div class="loader-text">Carregando...</div>
+  </div>
+
+  <!-- Canvas de fundo que ocupará a tela inteira -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Menu de navegação -->
+  <nav class="nav">
+    <div class="nav-links">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#sobre" class="nav-link">Sobre</a>
+      <a href="#experiencia" class="nav-link">Experiência</a>
+      <a href="#educacao" class="nav-link">Educação</a>
+      <a href="#habilidades" class="nav-link">Habilidades</a>
+      <a href="#contato" class="nav-link">Contato</a>
+    </div>
+  </nav>
+
+  <!-- Conteúdo principal -->
+  <main class="content">
+    <!-- Seção Hero -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1 class="glitch" data-text="GUSTAVO CARVALHO">GUSTAVO CARVALHO</h1>
+        <div class="typewriter">
+          <span id="typed-text"></span>
+          <span class="cursor-blink">|</span>
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <span>Scroll para explorar</span>
+        <div class="mouse"></div>
+      </div>
+    </section>
+
+    <!-- Seção Sobre Mim -->
+    <section id="sobre" class="section-container">
+      <div class="section-content reveal">
+        <h2>Sobre Mim</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>Estou em busca de novas oportunidades na área de Marketing/Gestão, onde eu possa aplicar minhas habilidades e, ao mesmo tempo, adquirir experiência prática. Valorizo o aprendizado contínuo e sou autodidata, com habilidade para identificar causas, efeitos e soluções para resolver problemas.</p>
+            <p>Sou formado em Marketing e Gestão, e além disto, desenvolvi conhecimento prático em áreas técnicas como Linux, Docker, Nginx/Apache, Python, proxies reversos como Traefik e configuração de DNS. Tenho habilidades em HTML, CSS, JavaScript, além de experiência em desenvolvimento para lojas Shopify (Liquid) e serviços básicos de TI, como formatação e manutenção de sistemas.</p>
+          </div>
+          <div class="about-stats">
+            <div class="stat-item" data-value="5">
+              <span class="stat-number">0</span>
+              <span class="stat-label">Anos de Experiência</span>
+            </div>
+            <div class="stat-item" data-value="20">
+              <span class="stat-number">0</span>
+              <span class="stat-label">Projetos Concluídos</span>
+            </div>
+            <div class="stat-item" data-value="3">
+              <span class="stat-number">0</span>
+              <span class="stat-label">Graduações</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Experiência -->
+    <section id="experiencia" class="section-container">
+      <div class="section-content reveal">
+        <h2>Experiência Profissional</h2>
+        <div class="timeline">
+          <!-- Timeline Item 1 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2023</div>
+            <div class="timeline-content">
+              <h3>Vendas</h3>
+              <h4>Rdtel Telecomunicações | Porto</h4>
+              <p>Função por digitalizar e automatizar os processos de vendas, utilizando Python, realizando o trabalho manual de meses em alguns minutos. Implementei um sistema automatizado para o controle de colaboradores e suas atividades.</p>
+            </div>
+          </div>
+          <!-- Timeline Item 2 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2022</div>
+            <div class="timeline-content">
+              <h3>Recrutamento e Marketing</h3>
+              <h4>ERA Imobiliária | Espinho</h4>
+              <p>Fui responsável por atrair talentos, criar estratégias de divulgação de vagas e gerenciar as redes sociais das franquias. Colaborei diretamente com o RH para identificar e suprir as necessidades de contratação.</p>
+            </div>
+          </div>
+          <!-- Timeline Item 3 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2021</div>
+            <div class="timeline-content">
+              <h3>Gestor de Redes Sociais e Website</h3>
+              <h4>Avós & Netos | Porto</h4>
+              <p>Realizei a gestão das redes sociais da Avós & Netos, criando conteúdos estratégicos e realizando trabalhos de design e identidade visual. Também fui responsável pela gestão do website, garantindo uma comunicação coerente entre os meios digitais.</p>
+            </div>
+          </div>
+          <!-- Timeline Item 4 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2020</div>
+            <div class="timeline-content">
+              <h3>Consultor Imobiliário</h3>
+              <h4>ERA Imobiliária | Vila Nova de Gaia</h4>
+              <p>Atuei na captação de imóveis e no contato direto com clientes, buscando identificar oportunidades de compra e venda. Fiz um mapeamento digital de locais de interesse, de uma forma mais eficiente.</p>
+            </div>
+          </div>
+          <!-- Timeline Item 5 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2017</div>
+            <div class="timeline-content">
+              <h3>Gestor de Eventos</h3>
+              <h4>ALIVE BH | Belo Horizonte</h4>
+              <p>Coordenei três edições de eventos próprios temáticos com mais de 500 convidados, gerenciando logística, controle de acesso, entretenimento, open bar e atrações musicais.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Educação (com a mesma estrutura timeline) -->
+    <section id="educacao" class="section-container">
+      <div class="section-content reveal">
+        <h2>Educação</h2>
+        <div class="timeline">
+          <!-- Timeline Item 1 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2021 - 2023</div>
+            <div class="timeline-content">
+              <h3>Licenciatura em Marketing & Publicidade</h3>
+              <h4>Universidade ISCET | Porto - Portugal</h4>
+              <p>Foco no desenvolvimento de estratégias de marketing e publicidade, com base em análise de mercado e comportamento do consumidor.</p>
+            </div>
+          </div>
+          <!-- Timeline Item 2 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2019 - 2021</div>
+            <div class="timeline-content">
+              <h3>CTeSP em Marketing e Vendas</h3>
+              <h4>Universidade ISCET | Porto - Portugal</h4>
+              <p>Ênfase em técnicas de vendas e marketing digital, criando campanhas integradas para diversos segmentos.</p>
+            </div>
+          </div>
+          <!-- Timeline Item 3 -->
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2016 - 2020</div>
+            <div class="timeline-content">
+              <h3>Bacharelado em Administração</h3>
+              <h4>Universidade FUMEC | Belo Horizonte - Brasil</h4>
+              <p>Formação que abrange gestão de negócios, finanças, marketing e recursos humanos.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Habilidades -->
+    <section id="habilidades" class="section-container">
+      <div class="section-content reveal">
+        <h2>Habilidades</h2>
+        <div class="skills-container">
+          <div class="skills-category">
+            <h3>Técnicas</h3>
+            <div class="skill-bars">
+              <div class="skill-bar">
+                <div class="skill-info">
+                  <span>Design Gráfico</span>
+                  <span class="percent">85%</span>
+                </div>
+                <div class="skill-progress">
+                  <div class="progress" data-value="85"></div>
+                </div>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-info">
+                  <span>Gestão de Projetos</span>
+                  <span class="percent">90%</span>
+                </div>
+                <div class="skill-progress">
+                  <div class="progress" data-value="90"></div>
+                </div>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-info">
+                  <span>Programação e Design Web</span>
+                  <span class="percent">80%</span>
+                </div>
+                <div class="skill-progress">
+                  <div class="progress" data-value="80"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="skills-category">
+            <h3>Idiomas</h3>
+            <div class="language-cards">
+              <div class="language-card">
+                <div class="language-level">Nativo</div>
+                <h4>Português</h4>
+              </div>
+              <div class="language-card">
+                <div class="language-level">CA1</div>
+                <h4>Inglês</h4>
+              </div>
+              <div class="language-card">
+                <div class="language-level">B1</div>
+                <h4>Espanhol</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção Contato -->
+    <section id="contato" class="section-container">
+      <div class="section-content reveal">
+        <h2>Contato</h2>
+        <div class="contact-container">
+          <div class="contact-info">
+            <div class="contact-item">
+              <i class="contact-icon location"></i>
+              <span>Vila Nova de Gaia - Portugal</span>
+            </div>
+            <div class="contact-item">
+              <i class="contact-icon phone"></i>
+              <span>+351 967 091 156</span>
+            </div>
+            <div class="contact-item">
+              <i class="contact-icon email"></i>
+              <span>gustavoccsilva@hotmail.com</span>
+            </div>
+            <div class="contact-item">
+              <i class="contact-icon linkedin"></i>
+              <a
+                href="https://www.linkedin.com/in/gustavoccsilva/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                linkedin.com/in/gustavoccsilva/
+              </a>
+            </div>
+          </div>
+          <div class="contact-form">
+            <form id="contact-form">
+              <div class="form-group">
+                <input type="text" id="name" required />
+                <label for="name">Nome</label>
+              </div>
+              <div class="form-group">
+                <input type="email" id="email" required />
+                <label for="email">Email</label>
+              </div>
+              <div class="form-group">
+                <textarea id="message" required></textarea>
+                <label for="message">Mensagem</label>
+              </div>
+              <button type="submit" class="submit-btn">Enviar Mensagem</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Seu JS -->
+  <script src="script.js"></script>
+</body>
+</html>
+
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
