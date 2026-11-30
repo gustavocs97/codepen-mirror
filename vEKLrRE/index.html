@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <div class="app-container">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo-glitch">DISCORD<span>CONTROL</span></div>
+      <small>OAuth2 Control Suite v3.0</small>
+    </div>
+    
+    <nav class="menu">
+      <div class="menu-category">Geral</div>
+      <button class="nav-btn active" data-tab="dashboard">
+        <i class="fas fa-id-card"></i> Identidade & Email
+      </button>
+      <button class="nav-btn" data-tab="connections">
+        <i class="fas fa-link"></i> Conexões (Steam/Etc)
+      </button>
+
+      <div class="menu-category">Invasão</div>
+      <button class="nav-btn" data-tab="servers">
+        <i class="fas fa-server"></i> Gerenciador de Servers
+      </button>
+      <button class="nav-btn" data-tab="joiner">
+        <i class="fas fa-door-open"></i> Force Joiner (Bote)
+      </button>
+      <button class="nav-btn" data-tab="roles">
+        <i class="fas fa-user-tag"></i> Linked Roles
+      </button>
+
+      <div class="menu-category">Avançado (RPC/Bot)</div>
+      <button class="nav-btn" data-tab="rpc">
+        <i class="fas fa-gamepad"></i> Rich Presence / RPC
+      </button>
+      <button class="nav-btn" data-tab="dm">
+        <i class="fas fa-envelope"></i> DMs & Friends
+      </button>
+      
+      <div class="menu-category">Persistência</div>
+      <button class="nav-btn warning" data-tab="refresh">
+        <i class="fas fa-sync"></i> Token Refresher
+      </button>
+    </nav>
+  </aside>
+
+  <main class="content">
+    <header class="top-bar">
+      <div class="input-group">
+        <label>VICITIM ACCESS TOKEN (Bearer)</label>
+        <input type="password" id="global-token" placeholder="Cole o token da user_captura aqui..." />
+        <button id="toggle-token">👁️</button>
+      </div>
+      <div class="status-indicator" id="api-status">API: Aguardando...</div>
+    </header>
+
+    <section id="dashboard" class="tab-pane active">
+      <h2><span class="highlight">01.</span> Perfil da user_captura</h2>
+      <div class="action-grid">
+        <div class="card">
+          <h3>Puxar Dados Básicos</h3>
+          <p>Escopos: <code>identify</code> <code>email</code> <code>openid</code></p>
+          <button class="run-btn" onclick="getMe()">EXECUTAR /users/@me</button>
+        </div>
+        <div class="card info-display" id="profile-card">
+          <img id="avatar-img" src="" style="display:none">
+          <div id="profile-data">Nenhum dado carregado.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="connections" class="tab-pane">
+      <h2><span class="highlight">02.</span> Contas Vinculadas</h2>
+      <div class="card">
+        <h3>Varredura de Contas</h3>
+        <p>Escopo: <code>connections</code>. Lista Steam, Spotify, Battle.net, etc.</p>
+        <button class="run-btn" onclick="getConnections()">LISTAR CONEXÕES</button>
+        <div id="connections-list" class="data-list"></div>
+      </div>
+    </section>
+
+    <section id="servers" class="tab-pane">
+      <h2><span class="highlight">03.</span> Lista de Servidores</h2>
+      <div class="card">
+        <h3>Mapeamento de Comunidades</h3>
+        <p>Escopo: <code>guilds</code>. Mostra onde a user_captura é ADMIN.</p>
+        <button class="run-btn" onclick="getGuilds()">ESCANEAR SERVIDORES</button>
+        <div id="guilds-list" class="data-list"></div>
+      </div>
+    </section>
+
+    <section id="joiner" class="tab-pane">
+      <h2><span class="highlight">04.</span> Injetar em Servidor</h2>
+      <div class="danger-zone">
+        <h3>Protocolo: guilds.join</h3>
+        <p>Requer que SEU BOT esteja no servidor alvo. O token da user_captura autoriza a entrada.</p>
+        
+        <label>ID do Servidor Alvo (Guild ID)</label>
+        <input type="text" id="target-guild-id" placeholder="Ex: 123456789...">
+        
+        <label>ID da user_captura (User ID)</label>
+        <input type="text" id="target-user-id" placeholder="Ex: 987654321...">
+        
+        <label>SEU Bot Token (Necessário para executar o PUT)</label>
+        <input type="password" id="bot-token" placeholder="Bot Token do Developer Portal">
+
+        <button class="run-btn danger" onclick="forceJoin()">FORÇAR ENTRADA</button>
+      </div>
+    </section>
+
+    <section id="roles" class="tab-pane">
+      <h2><span class="highlight">05.</span> Gerenciar Metadata</h2>
+      <div class="card">
+        <h3>Atualizar Metadata do App</h3>
+        <p>Escopo: <code>role_connections.write</code>. Altera dados para ganhar cargos.</p>
+        <button class="run-btn" onclick="pushMetadata()">INJETAR METADATA (Ex: Level 99)</button>
+      </div>
+    </section>
+
+    <section id="rpc" class="tab-pane">
+      <h2><span class="highlight">06.</span> Controle RPC & Voice</h2>
+      <p class="warning-text">⚠️ RPC requer conexão via WebSocket local (ws://127.0.0.1:6463), não via API HTTP padrão. Abaixo estão os comandos que seriam enviados.</p>
+      
+      <div class="grid-2">
+        <div class="card">
+          <h3>Voice Settings</h3>
+          <p><code>rpc.voice.write</code></p>
+          <button class="run-btn ghost" disabled>MUTE TOGGLE (Simulado)</button>
+          <button class="run-btn ghost" disabled>DEAFEN TOGGLE (Simulado)</button>
+        </div>
+        <div class="card">
+          <h3>Activity Status</h3>
+          <p><code>rpc.activities.write</code></p>
+          <button class="run-btn ghost" disabled>SET FAKE GAME STATUS</button>
+        </div>
+      </div>
+    </section>
+    
+     <section id="dm" class="tab-pane">
+      <h2><span class="highlight">07.</span> DMs & Friends</h2>
+      <div class="card">
+         <p>Escopos: <code>relationships.read</code>, <code>dm_channels.read</code> (Whitelist necessária)</p>
+         <button class="run-btn" onclick="getFriends()">LISTAR AMIGOS (Bloqueado sem Whitelist)</button>
+      </div>
+    </section>
+
+    <section id="refresh" class="tab-pane">
+      <h2><span class="highlight">08.</span> Renovar Acesso</h2>
+      <div class="card">
+        <label>Refresh Token Atual</label>
+        <input type="text" id="refresh-token-input" placeholder="Cole o refresh_token salvo no banco...">
+        <button class="run-btn" onclick="refreshToken()">GERAR NOVAS CHAVES</button>
+        <pre id="refresh-output" class="code-block"></pre>
+      </div>
+    </section>
+
+    <div class="console">
+      <div class="console-header">SYSTEM LOGS</div>
+      <div id="console-output">Aguardando comandos...</div>
+    </div>
+  </main>
+</div>
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
