@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pens · Gustavo Carvalho</title>
+  <meta name="description" content="Espelho dos meus pens do CodePen.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◆</span>
+      <div>
+        <h1>Pens</h1>
+        <p class="subtitle">Espelho dos meus projetos do <a href="https://codepen.io/gustavocs97" target="_blank" rel="noopener">CodePen</a></p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input id="search" type="search" placeholder="Buscar por título, descrição ou tag…" autocomplete="off">
+      <select id="tag" aria-label="Filtrar por tag">
+        <option value="">Todas as tags</option>
+      </select>
+      <select id="sort" aria-label="Ordenar">
+        <option value="updated">Atualizados</option>
+        <option value="created">Mais recentes</option>
+        <option value="title">Título (A–Z)</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <p id="status" class="status">Carregando pens…</p>
+    <section id="grid" class="grid" aria-live="polite"></section>
+  </main>
+
+  <dialog id="modal" class="modal">
+    <div class="modal-head">
+      <div class="modal-title">
+        <h2 id="modal-title"></h2>
+        <div id="modal-links" class="modal-links"></div>
+      </div>
+      <button id="modal-close" class="icon-btn" aria-label="Fechar">✕</button>
+    </div>
+    <nav id="tabs" class="tabs" role="tablist"></nav>
+    <div class="modal-body">
+      <iframe id="preview" title="Preview do pen" sandbox="allow-scripts allow-forms allow-popups allow-modals" loading="lazy"></iframe>
+      <pre id="code" class="code" hidden><code></code></pre>
+    </div>
+  </dialog>
+
+  <template id="card-tpl">
+    <article class="card">
+      <button class="thumb" type="button">
+        <img alt="" loading="lazy">
+        <span class="thumb-fallback"></span>
+        <span class="badge"></span>
+      </button>
+      <div class="card-body">
+        <h3 class="card-title"></h3>
+        <p class="card-desc"></p>
+        <ul class="tags"></ul>
+      </div>
+      <footer class="card-foot">
+        <time></time>
+        <div class="card-actions">
+          <a class="link-code" target="_blank" rel="noopener">Código</a>
+          <a class="link-pen" target="_blank" rel="noopener">CodePen ↗</a>
+        </div>
+      </footer>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
