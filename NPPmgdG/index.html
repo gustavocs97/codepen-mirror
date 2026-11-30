@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASCII Comment Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Figlet JS via CDN (browser-ready, 25 kB) -->
+  <script src="https://cdn.jsdelivr.net/npm/figlet@1.5.2/dist/figlet.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>ASCII Comment Generator</h1>
+
+    <label class="block">
+      Linguagem / tipo de comentário
+      <select id="comment-style">
+        <option value="hash">Python / YAML (#)</option>
+        <option value="slash">JavaScript / CSS (//)</option>
+        <option value="sql">SQL (--)</option>
+        <option value="html">HTML (&lt;!-- --&gt;)</option>
+        <option value="jsx">React (JSX) {/* */}</option>
+        <option value="liquid">Liquid {% comment %}</option>
+      </select>
+    </label>
+
+    <label class="block">
+      Fonte FIGlet
+      <select id="figlet-font">
+        <!-- carregamos dinamicamente; “Standard” já existente no bundle -->
+        <option value="Standard">Standard (default)</option>
+        <option value="Big">Big</option>
+        <option value="Slant">Slant</option>
+        <option value="Banner">Banner</option>
+      </select>
+    </label>
+
+    <textarea
+      id="input-text"
+      placeholder="Digite o texto… Ex.: SERVICES FIM"
+      spellcheck="false"
+    ></textarea>
+
+    <button id="btn-generate">Gerar ASCII</button>
+
+    <pre id="output"></pre>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
