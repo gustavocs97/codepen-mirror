@@ -116,8 +116,12 @@ async function buildPen(folder, files) {
   }
   const allFiles = files || (Array.isArray(meta.files) ? meta.files : ['index.html', 'style.css', 'script.js']);
 
-  const screenshot = meta.screenshot
-    || (!isUuid(folder) ? `https://codepen.io/${REPO.owner}/pen/${folder}/image/large.png` : '');
+  // Ordem: screenshot.png do repo -> URL do CodePen salva no codepen.json -> URL montada pelo ID
+  const screenshots = [
+    (!files || files.includes('screenshot.png')) ? fileUrl(`${folder}/screenshot.png`) : '',
+    meta.screenshot || '',
+    !isUuid(folder) ? `https://codepen.io/${REPO.owner}/pen/${folder}/image/large.png` : ''
+  ].filter(Boolean);
 
   return {
     folder,
@@ -127,7 +131,7 @@ async function buildPen(folder, files) {
     created_at: meta.created_at || null,
     updated_at: meta.updated_at || null,
     url: meta.url || (!isUuid(folder) ? `https://codepen.io/${REPO.owner}/pen/${folder}` : ''),
-    screenshot,
+    screenshots,
     editor: meta.editor || (isUuid(folder) ? 'V2' : ''),
     files: allFiles
   };
@@ -198,13 +202,16 @@ function card(p) {
   thumb.querySelector('.thumb-fallback').textContent = (p.title[0] || '?').toUpperCase();
   thumb.querySelector('.badge').textContent = p.editor === 'V2' ? '2.0' : '';
   thumb.setAttribute('aria-label', `Abrir ${p.title}`);
-  if (p.screenshot) {
-    img.src = p.screenshot;
-    img.alt = p.title;
-    img.addEventListener('error', () => thumb.classList.add('no-img'), { once: true });
-  } else {
-    thumb.classList.add('no-img');
-  }
+  // tenta cada fonte em ordem; se todas falharem, mostra a inicial do título
+  const sources = [...p.screenshots];
+  const next = () => {
+    const src = sources.shift();
+    if (src) img.src = src;
+    else thumb.classList.add('no-img');
+  };
+  img.alt = p.title;
+  img.addEventListener('error', next);
+  next();
   thumb.addEventListener('click', () => openPen(p));
 
   node.querySelector('.card-title').textContent = p.title;
