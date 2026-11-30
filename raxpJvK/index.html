@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abrindo no navegador...</title>
+    
+    <!-- ANDROID: Força abrir no Chrome (só funciona no Android) -->
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 450px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            opacity: 0.9;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 30px auto;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .instructions-box {
+            display: none;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: left;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .instructions-box.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .instructions-box h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .instructions-box ol {
+            margin-left: 20px;
+            margin-top: 15px;
+        }
+        
+        .instructions-box li {
+            margin: 12px 0;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        
+        .instructions-box strong {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #fff;
+            color: #667eea;
+            padding: 16px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .warning {
+            background: rgba(255, 193, 7, 0.2);
+            border: 2px solid rgba(255, 193, 7, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        
+        .emoji {
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Abrindo no navegador</h1>
+        <p class="subtitle">Aguarde enquanto redirecionamos...</p>
+        
+        <div id="loader" class="loader"></div>
+        
+        <!-- INSTRUÇÕES iOS -->
+        <div id="ios-instructions" class="instructions-box">
+            <h3>
+                <span class="emoji">📱</span>
+                <span>Para iPhone/iPad:</span>
+            </h3>
+            <p>O Instagram bloqueia links externos no iOS.</p>
+            <ol>
+                <li>Toque nos <strong>três pontinhos (...)</strong> no canto superior direito</li>
+                <li>Selecione <strong>"Abrir no Safari"</strong></li>
+                <li>Pronto! O site abrirá corretamente</li>
+            </ol>
+        </div>
+        
+        <!-- INSTRUÇÕES ANDROID -->
+        <div id="android-instructions" class="instructions-box">
+            <h3>
+                <span class="emoji">🤖</span>
+                <span>Para Android:</span>
+            </h3>
+            <p>Caso não abra automaticamente:</p>
+            <ol>
+                <li>Toque nos <strong>três pontinhos (⋮)</strong> no canto superior direito</li>
+                <li>Selecione <strong>"Abrir no navegador"</strong> ou <strong>"Abrir no Chrome"</strong></li>
+                <li>O site abrirá no seu navegador</li>
+            </ol>
+        </div>
+        
+        <a href="https://tuamarca.com" class="btn" id="manual-btn">
+            Abrir Site Agora
+        </a>
+        
+        <div class="warning">
+            💡 <strong>Dica:</strong> Sempre que acessar links do Instagram, use o menu "Abrir no navegador" para a melhor experiência.
+        </div>
+    </div>
+
+    <script>
+        // Detectar se está dentro do Instagram
+        const isInstagram = navigator.userAgent.includes('Instagram');
+        const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+        const isAndroid = /Android/.test(navigator.userAgent);
+        
+        const targetURL = 'https://tuamarca.com';
+        
+        // Função para tentar redirecionar
+        function attemptRedirect() {
+            if (isAndroid && isInstagram) {
+                // ANDROID: Tenta usar intent:// para forçar o Chrome
+                window.location.href = `intent://${targetURL.replace('https://', '')}#Intent;scheme=https;action=android.intent.action.VIEW;end;`;
+                
+                // Fallback após 2 segundos
+                setTimeout(() => {
+                    window.location.href = targetURL;
+                }, 2000);
+                
+            } else if (isIOS && isInstagram) {
+                // iOS: Tenta redirecionar, mas geralmente não funciona
+                window.location.href = targetURL;
+                
+            } else {
+                // Fora do Instagram: redireciona normalmente
+                window.location.href = targetURL;
+            }
+        }
+        
+        // Mostrar instruções após 3 segundos
+        setTimeout(() => {
+            document.getElementById('loader').style.display = 'none';
+            
+            if (isInstagram) {
+                if (isIOS) {
+                    document.getElementById('ios-instructions').classList.add('show');
+                } else if (isAndroid) {
+                    document.getElementById('android-instructions').classList.add('show');
+                }
+            } else {
+                // Se não está no Instagram, redireciona imediatamente
+                window.location.href = targetURL;
+            }
+        }, 3000);
+        
+        // Tentar redirecionar ao carregar
+        // IMPORTANTE: Só tenta automaticamente se houver interação do usuário
+        document.addEventListener('DOMContentLoaded', () => {
+            // Espera 500ms para dar tempo do Instagram carregar
+            setTimeout(() => {
+                if (isInstagram) {
+                    attemptRedirect();
+                }
+            }, 500);
+        });
+        
+        // Forçar redirect ao clicar no botão
+        document.getElementById('manual-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            attemptRedirect();
+        });
+        
+        // Detectar se usuário clicou em qualquer lugar (necessário no Chrome/iOS)
+        let hasInteracted = false;
+        document.addEventListener('click', () => {
+            if (!hasInteracted) {
+                hasInteracted = true;
+                attemptRedirect();
+            }
+        }, { once: true });
+    </script>
+</body>
+</html>
+</body>
+
+</html>
