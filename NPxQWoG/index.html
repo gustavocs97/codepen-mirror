@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Truncator Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/editor/editor.main.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔧 JSON Truncator Pro</h1>
+            <p>Mantém estrutura, trunca arrays recursivamente</p>
+        </header>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="maxItems">Max items por array:</label>
+                <input type="number" id="maxItems" value="2" min="1" max="100">
+            </div>
+            <div class="control-group">
+                <label>
+                    <input type="checkbox" id="preserveTypes" checked>
+                    Preservar tipos primitivos
+                </label>
+            </div>
+            <div class="control-group">
+                <label>
+                    <input type="checkbox" id="addEllipsis">
+                    Adicionar "..." nos truncados
+                </label>
+            </div>
+        </div>
+
+        <div class="editors">
+            <div class="editor-wrapper">
+                <div class="editor-header">
+                    <h3>📝 Input JSON</h3>
+                    <button id="loadSample" class="btn-small">Carregar exemplo</button>
+                </div>
+                <div id="inputEditor"></div>
+            </div>
+
+            <div class="editor-wrapper">
+                <div class="editor-header">
+                    <h3>✂️ Output JSON</h3>
+                    <div class="stats" id="stats"></div>
+                </div>
+                <div id="outputEditor"></div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button id="truncateBtn" class="btn-primary">🚀 Truncar</button>
+            <button id="copyBtn" class="btn-secondary">📋 Copiar</button>
+            <button id="downloadBtn" class="btn-secondary">💾 Download</button>
+            <button id="clearBtn" class="btn-danger">🗑️ Limpar</button>
+        </div>
+
+        <div id="toast"></div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
