@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Splitter Interativo Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>Splitter de Alta Precisão (Interativo)</h1>
+    <p>1. Suba a imagem. 2. Gere a grade. 3. <b>Arraste e redimensione</b> os quadrados vermelhos sobre cada ícone. 4. Exporte.</p>
+    
+    <div class="toolbar">
+        <input type="file" id="upload" accept="image/*">
+        <label>Colunas: <input type="number" id="cols" value="5" style="width:50px"></label>
+        <label>Linhas: <input type="number" id="rows" value="5" style="width:50px"></label>
+        <button id="btn-create">Gerar Grade</button>
+        <button id="btn-export" style="background:#28a745;">Exportar Fatias (ZIP)</button>
+    </div>
+
+    <div id="canvas-container">
+        <canvas id="c"></canvas>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
