@@ -1,0 +1,24 @@
+/* Scrollbar customizada */
+.custom-scrollbar::-webkit-scrollbar { width: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #21262d; border-radius: 10px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #30363d; }
+
+/* Animações de entrada */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.item-animate { animation: fadeInUp 0.4s ease forwards; }
+
+/* Ajustes de Charts */
+.apexcharts-canvas { margin: 0 auto; }
+.apexcharts-tooltip { background: #161b22 !important; border-color: #30363d !important; color: white !important; }
+
+/* Tags de Linguagem */
+.lang-tag { transition: all 0.2s; cursor: pointer; border: 1px solid #30363d; }
+.lang-tag.active { background: #2563eb; border-color: #2563eb; color: white; }
+
+/* Estilo do range */
+input[type=range] { -webkit-appearance: none; background: #21262d; border-radius: 5px; height: 6px; }
