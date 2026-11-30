@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CeX URL Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>CeX URL Builder</h1>
+        
+        <div class="section">
+            <label for="price">Preço Máximo (€):</label>
+            <input type="number" id="price" value="40">
+        </div>
+
+        <div class="main-grid">
+            <div class="column">
+                <h2>Lojas <button onclick="toggleAll('store-check')">Todos</button></h2>
+                <div id="stores-list" class="scroll-area"></div>
+            </div>
+
+            <div class="column">
+                <h2>Categorias <button onclick="toggleAll('cat-check')">Todos</button></h2>
+                <div id="categories-list" class="scroll-area"></div>
+            </div>
+        </div>
+
+        <div class="output-section">
+            <button id="generate">Gerar URL</button>
+            <textarea id="url-result" readonly placeholder="O link aparecerá aqui..."></textarea>
+            <button id="copy" class="secondary">Copiar Link</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
