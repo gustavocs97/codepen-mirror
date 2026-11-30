@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown Syntax Pad</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e1e2e, #2d2d44);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .syntax-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .category {
+            margin-bottom: 30px;
+        }
+
+        .category-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            padding: 10px 0;
+            border-bottom: 2px solid #4ecdc4;
+            color: #4ecdc4;
+        }
+
+        .syntax-button {
+            background: linear-gradient(135deg, #2d2d44, #3d3d5c);
+            border: 2px solid #4a4a6a;
+            border-radius: 12px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .syntax-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(78, 205, 196, 0.3);
+            border-color: #4ecdc4;
+        }
+
+        .syntax-button:active {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.4);
+        }
+
+        .syntax-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .syntax-button:hover::before {
+            left: 100%;
+        }
+
+        .button-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #ff6b6b;
+        }
+
+        .button-description {
+            font-size: 0.85rem;
+            color: #ccc;
+            margin-bottom: 8px;
+        }
+
+        .button-syntax {
+            font-family: 'Courier New', monospace;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: #4ecdc4;
+            word-break: break-all;
+        }
+
+        .preview-panel {
+            background: rgba(45, 45, 68, 0.8);
+            border: 2px solid #4a4a6a;
+            border-radius: 12px;
+            padding: 25px;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .preview-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #4ecdc4;
+            text-align: center;
+        }
+
+        .custom-text-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid #4a4a6a;
+            border-radius: 8px;
+            padding: 12px;
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .custom-text-input:focus {
+            outline: none;
+            border-color: #4ecdc4;
+            box-shadow: 0 0 10px rgba(78, 205, 196, 0.3);
+        }
+
+        .preview-content {
+            background: #fff;
+            color: #333;
+            padding: 20px;
+            border-radius: 8px;
+            min-height: 200px;
+            margin-bottom: 15px;
+        }
+
+        .copy-feedback {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #4ecdc4, #45b7d1);
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .copy-feedback.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .search-box {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid #4a4a6a;
+            border-radius: 8px;
+            padding: 12px;
+            color: #fff;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #4ecdc4;
+            box-shadow: 0 0 10px rgba(78, 205, 196, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .syntax-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📝 Markdown Syntax Pad</h1>
+            <p>Clique para copiar • Preview em tempo real</p>
+        </div>
+
+        <input type="text" class="search-box" placeholder="🔍 Pesquisar sintaxe..." id="searchBox">
+
+        <div class="main-content">
+            <div class="syntax-panel">
+                <div class="category">
+                    <div class="category-title">📋 Cabeçalhos & Texto</div>
+                    <div class="syntax-grid" data-category="headers">
+                        <div class="syntax-button" data-syntax="# Título Principal" data-title="H1 - Título Principal" data-desc="Cabeçalho de nível 1">
+                            <div class="button-title">H1 - Título Principal</div>
+                            <div class="button-description">Cabeçalho de nível 1</div>
+                            <div class="button-syntax"># Título Principal</div>
+                        </div>
+                        <div class="syntax-button" data-syntax="## Subtítulo" data-title="H2 - Subtítulo" data-desc="Cabeçalho de nível 2">
+                            <div class="button-title">H2 - Subtítulo</div>
+                            <div class="button-description">Cabeçalho de nível 2</div>
+                            <div class="button-syntax">## Subtítulo</div>
+                        </div>
+                        <div class="syntax-button" data-syntax="**texto em negrito**" data-title="Texto em Negrito" data-desc="Destaque forte">
+                            <div class="button-title">Texto em Negrito</div>
+                            <div class="button-description">Destaque forte</div>
+                            <div class="button-syntax">**texto em negrito**</div>
+                        </div>
+                        <div class="syntax-button" data-syntax="*texto em itálico*" data-title="Texto em Itálico" data-desc="Destaque sutil">
+                            <div class="button-title">Texto em Itálico</div>
+                            <div class="button-description">Destaque sutil</div>
+                            <div class="button-syntax">*texto em itálico*</div>
+                        </div>
+                        <div class="syntax-button" data-syntax="`código inline`" data-title="Código Inline" data-desc="Código dentro do texto">
+                            <div class="button-title">Código Inline</div>
+                            <div class="button-description">Código dentro do texto</div>
+                            <div class="button-syntax">`código inline`</div>
+                        </div>
+                        <div class="syntax-button" data-syntax="~~texto riscado~~" data-title="Texto Riscado" data-desc="Texto com linha no meio">
+                            <div class="button-title">Texto Riscado</div>
+                            <div class="button-description">Texto com linha no meio</div>
+                            <div class="button-syntax">~~texto riscado~~</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <div class="category-title">💻 Blocos de Código</div>
+                    <div class="syntax-grid" data-category="code">
+                        <div class="syntax-button" data-syntax="```javascript\nconst exemplo = 'Hello World';\nconsole.log(exemplo);\n```" data-title="JavaScript" data-desc="Bloco de código JavaScript">
+                            <div class="button-title">JavaScript</div>
+                            <div class="button-description">Bloco de código JavaScript</div>
+                            <div class="button-syntax">```javascript</div>
+                        </div>
+                        <div class="syntax-button" data-syntax="```python\ndef exemplo():\n    print('Hello World')\n    return True\n```" data-title="Python" data-desc="Bloco de código Python">
+                            <div class="button-title">Python</div>
+                            <div class="button-description">Bloco de código Python</div>
+                            <div class="button-syntax">```python</div>
+                        </div>
+                        <div class="syntax-button" data-syntax="```html\n<!DOCTYPE html>\n<html>\n<head><title>Exemplo</title></head>\n<body><h1>Hello World</h1></body>\n</html>\n```" data-title="HTML" data-desc="Bloco de código HTML">
+                            <div class="button-title">HTML</div>
+                            <div class="button-description">Bloco de código HTML</div>
+                            <div class="button-syntax">```html</div>
+                        </div>
+                        <div class="syntax-button" data-syntax="```css\nbody {\n    background: #333;\n    color: white;\n    font-family: Arial;\n}\n```" data-title="CSS" data-desc="Bloco de código CSS">
+                            <div class="button-title">CSS</div>
+                            <div class="button-description">Bloco de código CSS</div>
+                            <div class="button-syntax">```css</div>
+                        </div>
+                        <div class="syntax-button" data-syntax="```bash\nls -la\ncd meu-projeto\nnpm install\nnpm start\n```" data-title="Bash/Shell" data-desc="Comandos de terminal">
+                            <div class="button-title">Bash/Shell</div>
+                            <div class="button-description">Comandos de terminal</div>
+                            <div class="button-syntax">```bash</div>
+                        </div>
+                        <div class="syntax-button" data-syntax="```txt\nTexto simples sem formatação\nPode ser usado para dados\nou qualquer conteúdo textual\n```" data-title="Texto Simples" data-desc="Bloco de texto sem formatação">
+                            <div class="button-title">Texto Simples</div>
+                            <div class="button-description">Bloco de texto sem formatação</div>
+                            <div class="button-syntax">```txt</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <div class="category-title">📝 Listas & Organização</div>
+                    <div class="syntax-grid" data-category="lists">
+                        <div class="syntax-button" data-syntax="- Item 1\n- Item 2\n- Item 3" data-title="Lista com Traço" data-desc="Lista não ordenada simples">
+                            <div class="button-title">Lista com Traço</div>
+                            <div class="button-description">Lista não ordenada simples</div>
+                            <div class="button-syntax">- Item 1</div>
+                        </div>
+                        <div class="syntax-button" data-syntax="1. Primeiro item\n2. Segundo item\n3. Terceiro item" data-title="Lista Numerada" data-desc="Lista ordenada">
+                            <div class="button-title">Lista Numerada</div>
+                            <div class="button-description">Lista ordenada</div>
+                            <div class="button-syntax">1. Item</div>
+                        </div>
+                        <div class="syntax-button" data-syntax="- [x] Tarefa concluída\n- [ ] Tarefa pendente\n- [ ] Outra tarefa" data-title="Lista de Tarefas" data-desc="Checklist com checkboxes">
+                            <div class="button-title">Lista de Tarefas</div>
+                            <div class="button-description">Checklist com checkboxes</div>
+                            <div class="button-syntax">- [x] Feito</div>
+                        </div>
+                        <div class="syntax-button" data-syntax="> Esta é uma citação\n> que pode ser de várias linhas\n> e é muito útil para destacar texto" data-title="Citação/Quote" data-desc="Bloco de citação">
+                            <div class="button-title">Citação/Quote</div>
+                            <div class="button-description">Bloco de citação</div>
+                            <div class="button-syntax">> Citação</div>
+                        </div>
+                        <div class="syntax-button" data-syntax="---" data-title="Linha Horizontal" data-desc="Separador visual">
+                            <div class="button-title">Linha Horizontal</div>
+                            <div class="button-description">Separador visual</div>
+                            <div class="button-syntax">---</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <div class="category-title">🔗 Links & Mídias</div>
+                    <div class="syntax-grid" data-category="media">
+                        <div class="syntax-button" data-syntax="[Texto do link](https://exemplo.com)" data-title="Link Simples" data-desc="Link com texto personalizado">
+                            <div class="button-title">Link Simples</div>
+                            <div class="button-description">Link com texto personalizado</div>
+                            <div class="button-syntax">[texto](url)</div>
+                        </div>
+                        <div class="syntax-button" data-syntax="![Alt da imagem](https://exemplo.com/imagem.jpg)" data-title="Imagem" data-desc="Inserir imagem">
+                            <div class="button-title">Imagem</div>
+                            <div class="button-description">Inserir imagem</div>
+                            <div class="button-syntax">![alt](url)</div>
+                        </div>
+                        <div class="syntax-button" data-syntax="[![Imagem](https://exemplo.com/thumb.jpg)](https://exemplo.com/link)" data-title="Imagem com Link" data-desc="Imagem clicável">
+                            <div class="button-title">Imagem com Link</div>
+                            <div class="button-description">Imagem clicável</div>
+                            <div class="button-syntax">[![img](url)](link)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category">
+                    <div class="category-title">📊 Tabelas</div>
+                    <div class="syntax-grid" data-category="tables">
+                        <div class="syntax-button" data-syntax="| Coluna 1 | Coluna 2 | Coluna 3 |\n|----------|----------|----------|\n| Dado 1   | Dado 2   | Dado 3   |\n| Dado 4   | Dado 5   | Dado 6   |" data-title="Tabela Simples" data-desc="Tabela básica 3 colunas">
+                            <div class="button-title">Tabela Simples</div>
+                            <div class="button-description">Tabela básica 3 colunas</div>
+                            <div class="button-syntax">| Col | Col |</div>
+                        </div>
+                        <div class="syntax-button" data-syntax="| Esquerda | Centro | Direita |\n|:---------|:------:|--------:|\n| Texto    | Texto  | Texto   |" data-title="Tabela Alinhada" data-desc="Com alinhamento personalizado">
+                            <div class="button-title">Tabela Alinhada</div>
+                            <div class="button-description">Com alinhamento personalizado</div>
+                            <div class="button-syntax">|:---|:---:|---:|</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-panel">
+                <div class="preview-title">👀 Preview em Tempo Real</div>
+                <input type="text" class="custom-text-input" placeholder="Digite um texto personalizado (opcional)" id="customText">
+                <div class="preview-content" id="previewContent">
+                    <p><em>Clique em qualquer botão para ver o preview aqui</em></p>
+                </div>
+                <button onclick="copyLastSyntax()" style="width: 100%; padding: 12px; background: linear-gradient(135deg, #ff6b6b, #4ecdc4); border: none; border-radius: 8px; color: white; font-weight: bold; cursor: pointer; font-size: 1rem;">
+                    📋 Copiar Último
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="copy-feedback" id="copyFeedback">
+        ✅ Copiado para a área de transferência!
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+    <script>
+        let lastSyntax = '';
+        
+        // Configurar marked.js
+        marked.setOptions({
+            breaks: true,
+            gfm: true
+        });
+
+        function showCopyFeedback() {
+            const feedback = document.getElementById('copyFeedback');
+            feedback.classList.add('show');
+            setTimeout(() => {
+                feedback.classList.remove('show');
+            }, 2000);
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showCopyFeedback();
+            }).catch(err => {
+                console.error('Erro ao copiar:', err);
+            });
+        }
+
+        function updatePreview(syntax, customText = '') {
+            const previewContent = document.getElementById('previewContent');
+            let finalSyntax = syntax;
+            
+            // Substituir placeholder por texto personalizado se fornecido
+            if (customText.trim()) {
+                // Substituições inteligentes baseadas no tipo de sintaxe
+                if (syntax.includes('# Título Principal')) {
+                    finalSyntax = syntax.replace('Título Principal', customText);
+                } else if (syntax.includes('## Subtítulo')) {
+                    finalSyntax = syntax.replace('Subtítulo', customText);
+                } else if (syntax.includes('**texto em negrito**')) {
+                    finalSyntax = syntax.replace('texto em negrito', customText);
+                } else if (syntax.includes('*texto em itálico*')) {
+                    finalSyntax = syntax.replace('texto em itálico', customText);
+                } else if (syntax.includes('`código inline`')) {
+                    finalSyntax = syntax.replace('código inline', customText);
+                } else if (syntax.includes('~~texto riscado~~')) {
+                    finalSyntax = syntax.replace('texto riscado', customText);
+                } else if (syntax.includes('[Texto do link]')) {
+                    finalSyntax = syntax.replace('Texto do link', customText);
+                } else if (syntax.includes('![Alt da imagem]')) {
+                    finalSyntax = syntax.replace('Alt da imagem', customText);
+                } else if (syntax.includes('Esta é uma citação')) {
+                    finalSyntax = syntax.replace(/Esta é uma citação[\s\S]*?destacar texto/, customText);
+                } else if (syntax.includes('```')) {
+                    // Para blocos de código, adicionar o texto personalizado dentro
+                    const codeBlockRegex = /```(\w+)\n([\s\S]*?)```/;
+                    const match = syntax.match(codeBlockRegex);
+                    if (match) {
+                        finalSyntax = `\`\`\`${match[1]}\n${customText}\n\`\`\``;
+                    }
+                }
+            }
+            
+            try {
+                previewContent.innerHTML = marked.parse(finalSyntax);
+            } catch (error) {
+                previewContent.innerHTML = `<pre>${finalSyntax}</pre>`;
+            }
+            
+            lastSyntax = finalSyntax;
+        }
+
+        function copyLastSyntax() {
+            if (lastSyntax) {
+                copyToClipboard(lastSyntax);
+            }
+        }
+
+        // Event listeners para os botões de sintaxe
+        document.querySelectorAll('.syntax-button').forEach(button => {
+            button.addEventListener('click', () => {
+                const syntax = button.getAttribute('data-syntax');
+                const customText = document.getElementById('customText').value;
+                
+                updatePreview(syntax, customText);
+                copyToClipboard(customText ? lastSyntax : syntax);
+            });
+        });
+
+        // Event listener para o input de texto personalizado
+        document.getElementById('customText').addEventListener('input', (e) => {
+            if (lastSyntax) {
+                const syntax = document.querySelector('.syntax-button[data-syntax]')?.getAttribute('data-syntax') || lastSyntax;
+                updatePreview(syntax, e.target.value);
+            }
+        });
+
+        // Funcionalidade de pesquisa
+        document.getElementById('searchBox').addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const buttons = document.querySelectorAll('.syntax-button');
+            
+            buttons.forEach(button => {
+                const title = button.getAttribute('data-title').toLowerCase();
+                const desc = button.getAttribute('data-desc').toLowerCase();
+                const syntax = button.getAttribute('data-syntax').toLowerCase();
+                
+                const matches = title.includes(searchTerm) || 
+                              desc.includes(searchTerm) || 
+                              syntax.includes(searchTerm);
+                
+                button.style.display = matches ? 'block' : 'none';
+            });
+        });
+
+        // Preview inicial
+        updatePreview('# Bem-vindo ao Markdown Syntax Pad!\n\nClique em qualquer botão para copiar a sintaxe e ver o preview.\n\n**Dica:** Digite um texto personalizado no campo acima para substituir automaticamente!');
+    </script>
+</body>
+</html>
+</body>
+
+</html>
