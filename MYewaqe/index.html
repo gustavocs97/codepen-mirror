@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>CeX Link Master v2.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-container">
+        <header>
+            <div class="brand"><h1>CeX <span>Link Builder v2.0</span></h1></div>
+            <div class="controls">
+                <div class="input-box"><label>Preço Máx €</label><input type="number" id="price" value="3000"></div>
+                <button id="generate" class="btn-primary">GERAR URL</button>
+                <button onclick="resetAll()" class="btn-reset">RESET TOTAL</button>
+            </div>
+        </header>
+        <div class="content">
+            <section class="panel side">
+                <div class="panel-header"><h2>Lojas</h2><div class="bulk-actions"><button onclick="bulk('store', true)">Tudo</button><button onclick="bulk('store', false)">Nada</button></div></div>
+                <div id="storeList" class="list-area"></div>
+            </section>
+            <section class="panel">
+                <div class="panel-header group1-head"><div class="title-row"><h2>Grupo 1: Hardware & Tech</h2><div class="bulk-actions"><button onclick="bulkGroup(1, true)">G1 Tudo</button><button onclick="bulkGroup(1, false)">G1 Nada</button></div></div><input type="text" id="searchG1" placeholder="🔍 Filtrar G1..." onkeyup="doSearch(1)"></div>
+                <div id="catListG1" class="list-area"></div>
+            </section>
+            <section class="panel">
+                <div class="panel-header group2-head"><div class="title-row"><h2>Grupo 2: Média & Jogos</h2><div class="bulk-actions"><button onclick="bulkGroup(2, true)">G2 Tudo</button><button onclick="bulkGroup(2, false)">G2 Nada</button></div></div><input type="text" id="searchG2" placeholder="🔍 Filtrar G2..." onkeyup="doSearch(2)"></div>
+                <div id="catListG2" class="list-area"></div>
+            </section>
+        </div>
+        <footer>
+            <div class="result-container">
+                <textarea id="output" readonly placeholder="O URL aparecerá aqui..."></textarea>
+                <button onclick="copy()">COPIAR LINK</button>
+            </div>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
