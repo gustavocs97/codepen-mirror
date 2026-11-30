@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <html lang="pt">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>JSON Pruner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Archivo+Black&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ══ OVERLAY DE UPLOAD ══════════════════════════════════════════════════════ -->
+<div id="drop-overlay">
+  <div class="drop-box" id="drop-box">
+    <div class="drop-glyph">⚗</div>
+    <h1 class="drop-title">JSON Pruner</h1>
+    <p class="drop-sub">Carregue um JSON, escolha as chaves que quer manter<br>e exporte um arquivo limpo — ou achate para CSV.</p>
+    <button class="btn-accent" id="drop-choose-btn">Escolher arquivo .json</button>
+    <input type="file" id="file-input" accept=".json"/>
+    <div class="drop-or">ou cole o JSON abaixo</div>
+    <textarea id="paste-area" placeholder='[{"id":1,"name":"foo",...}] ou {"key":"value",...}'></textarea>
+    <button class="btn-ghost full" id="paste-btn">Analisar JSON colado</button>
+    <div id="drop-error" class="drop-error"></div>
+  </div>
+</div>
+
+<!-- ══ APP ════════════════════════════════════════════════════════════════════ -->
+<div id="app" style="display:none">
+
+  <!-- Header -->
+  <header id="header">
+    <span class="logo">⚗ <span class="logo-name">JSON Pruner</span></span>
+    <nav id="main-nav">
+      <button class="nav-tab active" data-tab="pruner">✂ Pruner</button>
+      <button class="nav-tab" data-tab="flattener">⊞ → CSV Flattener</button>
+    </nav>
+    <div id="header-meta"></div>
+    <div class="header-gap"></div>
+    <div id="header-actions"></div>
+    <button class="btn-ghost sm" id="reload-btn" title="Carregar novo arquivo">↺ novo arquivo</button>
+  </header>
+
+  <!-- ── TAB: PRUNER ───────────────────────────────────────────────────────── -->
+  <div id="tab-pruner" class="tab-content active">
+    <div class="three-pane">
+
+      <!-- Painel esquerdo: seletor de chaves -->
+      <aside id="pane-keys">
+        <div class="pane-header">
+          <span class="pane-title">Chaves do JSON</span>
+          <div class="sel-row">
+            <button class="tiny-btn" id="select-all">✓ Todas</button>
+            <button class="tiny-btn" id="select-none">✗ Nenhuma</button>
+            <button class="tiny-btn" id="invert-sel">⇄ Inverter</button>
+          </div>
+        </div>
+        <div class="pane-body">
+          <input type="text" id="key-search" placeholder="Filtrar chaves…" class="search-input"/>
+          <div id="key-tree"></div>
+        </div>
+      </aside>
+
+      <!-- Painel central: preview -->
+      <main id="pane-preview">
+        <div class="pane-header">
+          <span class="pane-title">Preview do resultado</span>
+          <div class="preview-tabs" id="preview-tab-row">
+            <button class="ptab active" data-ptab="formatted">Formatado</button>
+            <button class="ptab" data-ptab="compact">Compacto</button>
+            <button class="ptab" data-ptab="diff">Diff</button>
+          </div>
+        </div>
+        <div class="pane-body">
+          <div id="preview-content"></div>
+        </div>
+      </main>
+
+      <!-- Painel direito: resumo + export -->
+      <aside id="pane-output">
+        <div class="pane-header">
+          <span class="pane-title">Exportar</span>
+        </div>
+        <div class="pane-body">
+          <div id="output-stats"></div>
+          <button class="btn-accent full" id="export-json-btn">↓ Exportar JSON limpo</button>
+          <button class="btn-ghost full mt8" id="copy-json-btn">⧉ Copiar para clipboard</button>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- ── TAB: FLATTENER ───────────────────────────────────────────────────── -->
+  <div id="tab-flattener" class="tab-content">
+    <div class="two-pane">
+
+      <!-- Painel esquerdo: opções -->
+      <aside id="pane-flat-opts">
+        <div class="pane-header">
+          <span class="pane-title">Opções de Achatamento</span>
+        </div>
+        <div class="pane-body">
+
+          <div class="opt-group">
+            <label class="opt-label">Separador de chaves aninhadas</label>
+            <div class="opt-row">
+              <button class="opt-btn active" data-sep=".">ponto &nbsp;<code>a.b</code></button>
+              <button class="opt-btn" data-sep="_">underscore &nbsp;<code>a_b</code></button>
+              <button class="opt-btn" data-sep="/">barra &nbsp;<code>a/b</code></button>
+              <button class="opt-btn custom-sep-btn" data-sep="custom">custom</button>
+            </div>
+            <input type="text" id="custom-sep-input" placeholder="ex: ::" class="search-input" style="display:none;margin-top:6px"/>
+          </div>
+
+          <div class="opt-group">
+            <label class="opt-label">Arrays</label>
+            <div class="opt-row col">
+              <label class="radio-row">
+                <input type="radio" name="arr-mode" value="index" checked/>
+                <span>Indexar &nbsp;<code>arr.0, arr.1</code></span>
+              </label>
+              <label class="radio-row">
+                <input type="radio" name="arr-mode" value="join"/>
+                <span>Juntar como string &nbsp;<code>a|b|c</code></span>
+              </label>
+              <label class="radio-row">
+                <input type="radio" name="arr-mode" value="first"/>
+                <span>Só o primeiro elemento</span>
+              </label>
+              <label class="radio-row">
+                <input type="radio" name="arr-mode" value="expand"/>
+                <span>Expandir linhas (1 item = 1 linha)</span>
+              </label>
+            </div>
+            <input type="text" id="arr-join-sep" placeholder='separador (padrão: "|")' class="search-input" style="margin-top:6px"/>
+          </div>
+
+          <div class="opt-group">
+            <label class="opt-label">Valores nulos / undefined</label>
+            <div class="opt-row col">
+              <label class="radio-row">
+                <input type="radio" name="null-mode" value="empty" checked/>
+                <span>Célula vazia</span>
+              </label>
+              <label class="radio-row">
+                <input type="radio" name="null-mode" value="null"/>
+                <span>Texto <code>null</code></span>
+              </label>
+              <label class="radio-row">
+                <input type="radio" name="null-mode" value="na"/>
+                <span>Texto <code>N/A</code></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="opt-group">
+            <label class="opt-label">Delimitador do CSV</label>
+            <div class="opt-row">
+              <button class="opt-btn active" data-delim=",">vírgula</button>
+              <button class="opt-btn" data-delim=";">ponto-e-vírgula</button>
+              <button class="opt-btn" data-delim="	">tab</button>
+            </div>
+          </div>
+
+          <div class="opt-group">
+            <label class="opt-label">Codificação</label>
+            <div class="opt-row">
+              <button class="opt-btn active" data-enc="utf8">UTF-8</button>
+              <button class="opt-btn" data-enc="utf8bom">UTF-8 BOM <small>(Excel)</small></button>
+            </div>
+          </div>
+
+          <div class="opt-group">
+            <label class="opt-label">Colunas a incluir</label>
+            <input type="text" id="flat-col-search" placeholder="Filtrar colunas…" class="search-input"/>
+            <div id="flat-col-list"></div>
+          </div>
+
+          <button class="btn-accent full mt8" id="run-flatten-btn">⊞ Achatar agora</button>
+          <button class="btn-ghost full mt8" id="export-csv-btn" disabled>↓ Exportar CSV</button>
+          <button class="btn-ghost full mt8" id="copy-csv-btn" disabled>⧉ Copiar CSV</button>
+        </div>
+      </aside>
+
+      <!-- Painel direito: preview CSV -->
+      <main id="pane-flat-preview">
+        <div class="pane-header">
+          <span class="pane-title">Preview CSV</span>
+          <span id="flat-preview-meta" class="pane-meta"></span>
+        </div>
+        <div class="pane-body">
+          <div id="flat-preview-content"><p class="no-data">Configure as opções e clique em "Achatar agora".</p></div>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+</div><!-- /#app -->
+
+<script src="app.js"></script>
+</body>
+</html>
+
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
