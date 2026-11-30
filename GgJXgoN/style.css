@@ -1,0 +1,100 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f2f5;
+  color: #333;
+}
+
+.container {
+  display: flex;
+  flex-direction: row;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.painel-esquerdo {
+  width: 50%;
+  padding: 20px;
+  overflow-y: auto;
+  background-color: #ffffff;
+  border-right: 2px solid #e0e0e0;
+}
+
+.painel-direito {
+  width: 50%;
+  padding: 20px;
+  overflow-y: auto;
+  background-color: #fdfdfd;
+}
+
+h2, h3 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+ul, ol {
+  padding-left: 20px;
+}
+
+blockquote {
+  background: #f4f4f4;
+  padding: 10px 15px;
+  border-left: 5px solid #3f51b5;
+  font-style: italic;
+  margin: 15px 0;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+input[type="text"], textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  resize: vertical;
+  background: #fff;
+}
+
+textarea {
+  min-height: 60px;
+}
+
+input[type="checkbox"] {
+  transform: scale(1.2);
+  margin-right: 8px;
+}
+
+button#enviar {
+  margin-top: 25px;
+  padding: 12px 20px;
+  background-color: #3f51b5;
+  color: white;
+  border: none;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button#enviar:hover {
+  background-color: #2c3e91;
+}
+
+@media screen and (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+  .painel-esquerdo,
+  .painel-direito {
+    width: 100%;
+    height: auto;
+  }
+}
