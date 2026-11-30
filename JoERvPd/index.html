@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <script type="text/javascript">
+  !function(){
+    var t=document.createElement("script");
+    t.type="text/javascript",t.async=!0,
+    t.src="https://sub.domain.com/js/formbricks.umd.cjs",
+    t.onload=function(){
+      window.formbricks ? window.formbricks.setup({
+        environmentId:"aaaa",
+        appUrl:"https://sub.domain.com"
+      }) : console.error("Formbricks library failed to load properly.");
+    };
+    var e=document.getElementsByTagName("script")[0];
+    e.parentNode.insertBefore(t,e)
+  }();
+</script>
+<div class="container">
+  <h1>Configuração Formbricks</h1>
+  <p>O SDK está carregado. Verifique o console para ver o status.</p>
+</div>
+  <script src="https://unpkg.com/@formbricks/js@latest/dist/index.umd.js"></script>
+</body>
+
+</html>
