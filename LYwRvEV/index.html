@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Dados de Android</title>
+    <!-- Link para o arquivo CSS externo -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>🔧 Gerador de Dados de Android 🔧</h1>
+        <form id="dataForm">
+            <!-- Operadora de Rede -->
+            <div class="form-group">
+                <label>📡 Operadora de Rede - MCC/MNC:</label>
+                <input type="text" id="network_mcc_mnc" placeholder="Ex: 310 260" pattern="\d{3} \d{3}" title="Formato: 3 dígitos espaço 3 dígitos">
+            </div>
+            <div class="form-group">
+                <label>📡 Operadora de Rede - Nome:</label>
+                <input type="text" id="network_name" placeholder="Ex: Android">
+            </div>
+
+            <!-- Operadora SIM -->
+            <div class="form-group">
+                <label>📱 Operadora SIM - MCC/MNC:</label>
+                <input type="text" id="sim_mcc_mnc" placeholder="Ex: 310 270" pattern="\d{3} \d{3}" title="Formato: 3 dígitos espaço 3 dígitos">
+            </div>
+
+            <!-- IDs -->
+            <div class="form-group">
+                <label>📱 ID - 🔑 Android ID:</label>
+                <input type="text" id="android_id" placeholder="Ex: 766765cad359847a" pattern="[a-fA-F0-9]{16}" title="16 caracteres hexadecimais">
+            </div>
+            <div class="form-group">
+                <label>📱 ID - 📲 Device ID / IMEI / MEID:</label>
+                <input type="text" id="device_id" placeholder="Ex: 446723480861086" pattern="\d{15}" title="15 dígitos">
+            </div>
+
+            <!-- MSIN -->
+            <div class="form-group">
+                <label>🔢 MSIN:</label>
+                <input type="text" id="msin" placeholder="Ex: 000000000" pattern="\d{9}" title="9 dígitos">
+            </div>
+
+            <!-- Nome -->
+            <div class="form-group">
+                <label>🏷️ Nome:</label>
+                <input type="text" id="nome" placeholder="Ex: T-Mobile">
+            </div>
+
+            <!-- Número de Telefone -->
+            <div class="form-group">
+                <label>📞 Número de Telefone:</label>
+                <input type="text" id="phone_number" placeholder="Ex: 15555218135" pattern="\d{11}" title="11 dígitos">
+            </div>
+
+            <!-- Botões -->
+            <div class="buttons">
+                <button type="button" onclick="generateData()">🔄 Gerar Dados</button>
+                <button type="submit" class="submit-btn">✅ Aplicar</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Link para o arquivo JavaScript externo -->
+    <script src="script.js"></script>
+
+</body>
+</html>
+
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
