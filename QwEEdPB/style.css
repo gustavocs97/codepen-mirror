@@ -1,0 +1,40 @@
+:root { --bg: #0b0b0b; --panel: #181818; --blue: #00b0ff; --text: #eee; }
+body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', sans-serif; margin: 0; }
+
+.ghub-app { display: flex; height: 100vh; }
+.sidebar { width: 320px; background: var(--panel); border-right: 1px solid #333; display: flex; flex-direction: column; }
+.sidebar-header { padding: 20px; border-bottom: 1px solid #222; }
+
+.scroll-area { flex: 1; overflow-y: auto; padding: 10px; }
+.block { 
+  background: #252525; padding: 10px; margin: 5px 0; border-radius: 4px; 
+  cursor: grab; font-size: 11px; border: 1px solid #444; color: #aaa;
+}
+.block:hover { border-color: var(--blue); color: #fff; }
+
+.mouse-viewport { flex: 1; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.mouse-canvas { position: relative; width: 500px; height: 500px; }
+#mouse-img { width: 100%; z-index: 1; }
+
+/* Slots de Drop */
+.slot {
+  position: absolute; width: 140px; height: 35px; border: 1px solid #555;
+  background: rgba(0,0,0,0.8); border-radius: 20px; z-index: 10;
+  display: flex; align-items: center; justify-content: center; font-size: 10px;
+}
+.slot::after { 
+    content: attr(data-label); position: absolute; top: -15px; left: 10px; 
+    color: var(--blue); font-weight: bold; font-size: 9px;
+}
+
+/* Posições aproximadas para G502X */
+#slot-0 { top: 10%; left: -30%; } /* Click Esq */
+#slot-1 { top: 10%; right: -30%; } /* Click Dir */
+#slot-9 { top: 30%; left: -40%; } /* G9 */
+#slot-10 { top: 40%; left: -40%; } /* G10 */
+#slot-4 { top: 60%; left: -30%; } /* Sniper */
+
+.btn-primary { 
+  background: var(--blue); color: white; border: none; padding: 15px 40px; 
+  border-radius: 25px; font-weight: bold; cursor: pointer; margin-bottom: 20px;
+}
