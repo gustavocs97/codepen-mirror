@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Acesso - QR Code</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-qrcode"></i>
+                <span>QR Access Panel</span>
+            </div>
+            <div class="client-info">
+                <span class="client-name">CLIENTE</span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="activation-card">
+                <div class="card-header">
+                    <h1>Ativar Fluxo de Conexão</h1>
+                    <p>Gere seu código QR para estabelecer conexão segura</p>
+                </div>
+
+                <div class="activation-area">
+                    <button id="triggerBtn" class="activate-btn">
+                        <i class="fas fa-power-off"></i>
+                        <span>Ativar Sistema</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </div>
+
+                <div id="status" class="status-indicator">
+                    <div class="status-dot standby"></div>
+                    <span>Sistema em Standby</span>
+                </div>
+
+                <div id="result" class="result-container"></div>
+                
+                <div id="qr-section" class="qr-section hidden">
+                    <div class="qr-container">
+                        <div class="qr-frame">
+                            <img id="resultImage" alt="QR Code" />
+                            <div class="qr-overlay">
+                                <div class="corner top-left"></div>
+                                <div class="corner top-right"></div>
+                                <div class="corner bottom-left"></div>
+                                <div class="corner bottom-right"></div>
+                            </div>
+                        </div>
+                        <div class="qr-info">
+                            <p class="qr-title">Código de Acesso Gerado</p>
+                            <p class="qr-subtitle">Escaneie com seu dispositivo móvel</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="tech-info">
+                <span class="version">v1.0</span>
+                <span class="separator">|</span>
+                <span class="secure">
+                    <i class="fas fa-shield-alt"></i>
+                    Conexão Segura
+                </span>
+            </div>
+        </div>
+
+        <div class="background-effects">
+            <div class="grid-overlay"></div>
+            <div class="floating-particles">
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
