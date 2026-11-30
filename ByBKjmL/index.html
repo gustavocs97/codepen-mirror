@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/> 
+    <title>Honeycomb Grid Tool</title>
+    <link rel="stylesheet" href="styles.css"/>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" integrity="" crossorigin=""/>
+    <!-- Leaflet Draw CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" crossorigin=""/>
+</head>
+<body>
+    <div id="map"></div>
+
+    <div id="controls">
+        <h3>Hexagonal Grid Settings</h3>
+        <label for="hexSize">Hex Size (km):</label>
+        <input type="number" id="hexSize" step="0.1" value="1"/>
+        <button id="generateGridBtn">Generate Hex Grid</button>
+        <button id="clearGridBtn">Clear Grid</button>
+        <br><br>
+        <h4>Export Options:</h4>
+        <button id="exportHexBtn">Export Hex Grid (GeoJSON)</button>
+        <button id="exportCentroidsBtn">Export Centroids (CSV)</button>
+        
+        <h4>Centroids List:</h4>
+        <div id="centroidList">No centroids yet.</div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js" crossorigin=""></script>
+    <!-- Leaflet Draw JS -->
+    <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js" crossorigin=""></script>
+    <!-- Turf.js -->
+    <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
