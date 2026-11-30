@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <html><head><base href="." />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>iOS Experience</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: linear-gradient(145deg, #000428, #004e92);
+    height: 100vh;
+    overflow: hidden;
+    color: white;
+    position: fixed;
+    width: 100%;
+}
+
+.device-frame {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 375px;
+    height: 812px;
+    background: #000;
+    border-radius: 40px;
+    box-shadow: 0 0 50px rgba(0,0,0,0.5);
+    overflow: hidden;
+    border: 12px solid #1a1a1a;
+}
+
+.notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 210px;
+    height: 30px;
+    background: #000;
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 18px;
+    z-index: 1000;
+}
+
+.screen {
+    position: relative;
+    height: 100%;
+    background: linear-gradient(145deg, #000428, #004e92);
+    overflow-y: auto;
+}
+
+.status-bar {
+    background: transparent;
+    padding: 5px 15px;
+    padding-top: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+.time {
+    font-weight: bold;
+}
+
+.desktop-icons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+.app-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    width: 70px;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.app-icon:active {
+    transform: scale(0.9);
+}
+
+.app-icon svg {
+    width: 60px;
+    height: 60px;
+    background: none;
+    padding: 0;
+    border-radius: 13px;
+    margin-bottom: 8px;
+}
+
+.app-icon.contacts svg {
+    background: linear-gradient(145deg, #00B2FF, #00A2EE);
+}
+
+.app-icon.services svg {
+    background: linear-gradient(145deg, #FF9500, #FF8000);
+}
+
+.app-icon.terminal svg {
+    background: linear-gradient(145deg, #1C1C1E, #2C2C2E);
+}
+
+.app-icon span {
+    color: white;
+    font-size: 12px;
+    font-weight: 400;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+}
+
+.window {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) !important;
+    background: rgba(28, 28, 30, 0.95);
+    border-radius: 20px;
+    width: 90%;
+    height: 80%;
+    display: none;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.window-header {
+    background: rgba(58, 58, 60, 0.9);
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.window-title {
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.close-btn {
+    color: white;
+    background: rgba(255,59,48,0.9);
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    width: 24px;
+    height: 24px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.window-content {
+    padding: 20px;
+    height: calc(100% - 54px);
+    overflow-y: auto;
+}
+
+.contact-card {
+    background: rgba(44, 44, 46, 0.9);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.terminal-content {
+    font-family: 'SF Mono', 'Courier New', monospace;
+    color: #2ecc71;
+    padding: 10px;
+    height: 100%;
+    line-height: 1.5;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.service-item {
+    background: rgba(44, 44, 46, 0.9);
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.cursor {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    background: #2ecc71;
+    animation: blink 1s infinite;
+    vertical-align: middle;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Home indicator */
+.home-indicator {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 5px;
+    background: #fff;
+    border-radius: 3px;
+}
+
+/* Lock Screen Styles */
+.lock-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #000428, #004e92);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 80px;
+    transition: transform 0.3s, opacity 0.3s;
+    will-change: transform, opacity;
+    touch-action: none;
+}
+
+.lock-time {
+    font-size: 70px;
+    font-weight: 200;
+    margin-bottom: 10px;
+}
+
+.lock-date {
+    font-size: 20px;
+    opacity: 0.9;
+}
+
+.lock-hint {
+    position: absolute;
+    bottom: 100px;
+    font-size: 16px;
+    opacity: 0.7;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Control Center Styles */
+.control-center {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 1500;
+    transform: translateY(-100%);
+    transition: transform 0.3s;
+}
+
+/* Notification Center Styles */
+.notification-center {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 1500;
+    transform: translateY(-100%);
+    transition: transform 0.3s;
+    padding: 60px 20px;
+}
+
+.control-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding: 70px 20px;
+}
+
+.control-item {
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.control-item.active {
+    background: rgba(255,255,255,0.2);
+}
+
+.notification {
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 10px;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.3);
+    border-radius: 3px;
+}
+</style>
+</head>
+<body>
+
+<div class="device-frame">
+    <div class="lock-screen" id="lockScreen">
+        <div class="lock-time" id="lockClock">12:00</div>
+        <div class="lock-date" id="lockDate">Segunda-feira, 1 de Janeiro</div>
+        <div class="lock-hint">Deslize para cima para desbloquear</div>
+    </div>
+
+    <div class="notification-center" id="notificationCenter">
+        <div class="notification">
+            <h3>Bem-vindo!</h3>
+            <p>Explore meu portfolio interativo.</p>
+        </div>
+        <div class="notification">
+            <h3>Dica</h3>
+            <p>Experimente abrir o Terminal para uma surpresa!</p>
+        </div>
+    </div>
+
+    <div class="control-center" id="controlCenter">
+        <div class="control-grid">
+            <div class="control-item active">📱</div>
+            <div class="control-item active">📶</div>
+            <div class="control-item">📍</div>
+            <div class="control-item active">🔋</div>
+            <div class="control-item">🔆</div>
+            <div class="control-item">🔈</div>
+            <div class="control-item">📺</div>
+            <div class="control-item">🎵</div>
+        </div>
+    </div>
+
+    <div class="notch"></div>
+    <div class="screen">
+        <div class="status-bar">
+            <div class="time" id="clock">12:00</div>
+            <div>
+                <span style="margin-right: 5px;">5G</span>
+                <span>100% ⚡️</span>
+            </div>
+        </div>
+
+        <div class="desktop-icons">
+            <div class="app-icon contacts" onclick="openWindow('contacts')">
+                <svg width="60" height="60" viewBox="0 0 60 60" fill="#fff">
+                    <rect width="60" height="60" rx="13" fill="currentColor" fill-opacity="0.15"/>
+                    <path d="M30 16c-4.4 0-8 3.6-8 8s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8zm0 12c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4zm12 16c0-5.5-8-8.5-12-8.5s-12 3-12 8.5v2h24v-2z" fill="#fff"/>
+                </svg>
+                <span>Contatos</span>
+            </div>
+            <div class="app-icon services" onclick="openWindow('services')">
+                <svg width="60" height="60" viewBox="0 0 60 60" fill="#fff">
+                    <rect width="60" height="60" rx="13" fill="currentColor" fill-opacity="0.15"/>
+                    <path d="M44 20H36V16c0-2.2-1.8-4-4-4H28c-2.2 0-4 1.8-4 4v4H16c-2.2 0-4 1.8-4 4v20c0 2.2 1.8 4 4 4h28c2.2 0 4-1.8 4-4V24c0-2.2-1.8-4-4-4zM28 16h4v4h-4v-4zm16 28H16V24h28v20z" fill="#fff"/>
+                </svg>
+                <span>Serviços</span>
+            </div>
+            <div class="app-icon terminal" onclick="openWindow('terminal')">
+                <svg width="60" height="60" viewBox="0 0 60 60" fill="#fff">
+                    <rect width="60" height="60" rx="13" fill="currentColor" fill-opacity="0.15"/>
+                    <path d="M18 30l6-6 6 6-6 6-6-6zm18 0h12v6H36z" fill="#fff"/>
+                </svg>
+                <span>Terminal</span>
+            </div>
+        </div>
+
+        <div class="window" id="contacts-window">
+            <div class="window-header">
+                <div class="window-title">Contatos</div>
+                <button class="close-btn" onclick="closeWindow('contacts')">×</button>
+            </div>
+            <div class="window-content">
+                <div class="contact-card">
+                    <h3>Sobre Mim</h3>
+                    <p>Olá! Sou um desenvolvedor web apaixonado por criar experiências interativas e únicas.</p>
+                </div>
+                <div class="contact-card">
+                    <h3>Habilidades</h3>
+                    <ul>
+                        <li>HTML5, CSS3, JavaScript</li>
+                        <li>React, Vue.js</li>
+                        <li>Node.js, Express</li>
+                        <li>UI/UX Design</li>
+                    </ul>
+                </div>
+                <div class="contact-card">
+                    <h3>Contato</h3>
+                    <p>Email: seu@email.com</p>
+                    <p>GitHub: github.com/seuusername</p>
+                    <p>LinkedIn: linkedin.com/in/seuusername</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="window" id="services-window">
+            <div class="window-header">
+                <div class="window-title">Serviços</div>
+                <button class="close-btn" onclick="closeWindow('services')">×</button>
+            </div>
+            <div class="window-content">
+                <div class="services-grid">
+                    <div class="service-item">
+                        <h3>Web Design</h3>
+                        <p>Sites responsivos e modernos</p>
+                    </div>
+                    <div class="service-item">
+                        <h3>Aplicativos</h3>
+                        <p>Desenvolvimento mobile</p>
+                    </div>
+                    <div class="service-item">
+                        <h3>E-commerce</h3>
+                        <p>Lojas virtuais completas</p>
+                    </div>
+                    <div class="service-item">
+                        <h3>SEO</h3>
+                        <p>Otimização para buscadores</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="window" id="terminal-window">
+            <div class="window-header">
+                <div class="window-title">Terminal</div>
+                <button class="close-btn" onclick="closeWindow('terminal')">×</button>
+            </div>
+            <div class="window-content">
+                <div class="terminal-content" id="terminal-text">
+                </div>
+            </div>
+        </div>
+
+        <div class="home-indicator"></div>
+    </div>
+</div>
+
+<script>
+function updateClock() {
+    const now = new Date();
+    const timeString = now.toLocaleTimeString('pt-BR', { 
+        hour: '2-digit', 
+        minute: '2-digit'
+    });
+    document.getElementById('clock').textContent = timeString;
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+function openWindow(id) {
+    // Close all windows first
+    document.querySelectorAll('.window').forEach(window => {
+        window.style.display = 'none';
+    });
+    
+    // Then open the requested window
+    document.getElementById(`${id}-window`).style.display = 'block';
+    
+    if(id === 'terminal') {
+        startTerminalAnimation();
+    }
+}
+
+function closeWindow(id) {
+    document.getElementById(`${id}-window`).style.display = 'none';
+    // Reset transform when closing
+    document.getElementById(`${id}-window`).style.transform = 'translate(-50%, -50%)';
+}
+
+async function startTerminalAnimation() {
+    const terminal = document.getElementById('terminal-text');
+    terminal.innerHTML = '';
+    
+    const messages = [
+        "$ Iniciando sistema...",
+        "$ Carregando perfil...",
+        "$ Olá! Bem-vindo ao meu portfolio interativo!",
+        "$ Quer um projeto único e criativo?",
+        "$ Entre em contato comigo!",
+        "$ ...",
+        "$ Aguardando seus comandos...<span class='cursor'></span>"
+    ];
+
+    for(let message of messages) {
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        terminal.innerHTML += message + "<br>";
+    }
+}
+
+// Lock screen time and date
+function updateLockScreen() {
+    const now = new Date();
+    const timeString = now.toLocaleTimeString('pt-BR', { 
+        hour: '2-digit', 
+        minute: '2-digit',
+        hour12: false
+    });
+    const dateString = now.toLocaleDateString('pt-BR', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long'
+    });
+    
+    document.getElementById('lockClock').textContent = timeString;
+    document.getElementById('lockDate').textContent = dateString;
+}
+
+setInterval(updateLockScreen, 1000);
+updateLockScreen();
+
+const lockScreen = document.getElementById('lockScreen');
+let startY = 0;
+let currentTranslateY = 0;
+let isDragging = false;
+
+// Handle both mouse and touch events
+lockScreen.addEventListener('mousedown', startDrag);
+lockScreen.addEventListener('touchstart', startDrag);
+document.addEventListener('mousemove', drag);
+document.addEventListener('touchmove', drag);
+document.addEventListener('mouseup', endDrag);
+document.addEventListener('touchend', endDrag);
+
+// Add wheel event for mouse scroll
+lockScreen.addEventListener('wheel', handleScroll);
+
+function handleScroll(e) {
+    e.preventDefault();
+    
+    // Adjust this value to control scroll sensitivity
+    const deltaY = -e.deltaY * 0.5;
+    
+    // Only allow upward scrolling to unlock
+    if (deltaY < 0) {
+        const translateY = Math.max(-400, deltaY);
+        const opacity = Math.max(0, 1 + translateY/400);
+        
+        lockScreen.style.transform = `translateY(${translateY}px)`;
+        lockScreen.style.opacity = opacity;
+        
+        if (translateY <= -150) {
+            unlockDevice();
+        }
+    }
+}
+
+function startDrag(e) {
+    isDragging = true;
+    startY = e.type === 'mousedown' ? e.clientY : e.touches[0].clientY;
+}
+
+function drag(e) {
+    if (!isDragging) return;
+    
+    const currentY = e.type === 'mousemove' ? e.clientY : e.touches[0].clientY;
+    const deltaY = currentY - startY;
+    
+    if (deltaY < 0) {
+        const opacity = Math.max(0, 1 + deltaY/400);
+        const translateY = Math.max(-400, deltaY/2);
+        lockScreen.style.opacity = opacity;
+        lockScreen.style.transform = `translateY(${translateY}px)`;
+        currentTranslateY = translateY;
+    }
+}
+
+function endDrag(e) {
+    if (!isDragging) return;
+    isDragging = false;
+    
+    if (currentTranslateY < -150) {
+        unlockDevice();
+    } else {
+        // Reset position
+        resetLockScreen();
+    }
+}
+
+function unlockDevice() {
+    lockScreen.style.transition = 'transform 0.3s, opacity 0.3s';
+    lockScreen.style.transform = 'translateY(-100%)';
+    lockScreen.style.opacity = '0';
+    
+    setTimeout(() => {
+        lockScreen.style.display = 'none';
+        resetLockScreen();
+    }, 300);
+}
+
+function resetLockScreen() {
+    lockScreen.style.transition = 'transform 0.3s, opacity 0.3s';
+    lockScreen.style.transform = '';
+    lockScreen.style.opacity = '1';
+    currentTranslateY = 0;
+    setTimeout(() => {
+        lockScreen.style.transition = '';
+    }, 300);
+}
+
+// Make windows draggable
+document.querySelectorAll('.window-header').forEach(header => {
+    let isDragging = false;
+    let currentX;
+    let currentY;
+    let initialX;
+    let initialY;
+    let xOffset = 0;
+    let yOffset = 0;
+
+    header.addEventListener('mousedown', dragStart);
+    header.addEventListener('touchstart', dragStart, { passive: true });
+    header.addEventListener('mouseup', dragEnd);
+    header.addEventListener('touchend', dragEnd);
+    header.addEventListener('mousemove', drag);
+    header.addEventListener('touchmove', drag);
+
+    function dragStart(e) {
+        if (e.target.classList.contains('close-btn')) return;
+        
+        if (e.type === "touchstart") {
+            initialX = e.touches[0].clientX - xOffset;
+            initialY = e.touches[0].clientY - yOffset;
+        } else {
+            initialX = e.clientX - xOffset;
+            initialY = e.clientY - yOffset;
+        }
+
+        if (e.target === header) {
+            isDragging = true;
+        }
+    }
+
+    function dragEnd(e) {
+        initialX = currentX;
+        initialY = currentY;
+        isDragging = false;
+    }
+
+    function drag(e) {
+        if (isDragging) {
+            e.preventDefault();
+            
+            if (e.type === "touchmove") {
+                currentX = e.touches[0].clientX - initialX;
+                currentY = e.touches[0].clientY - initialY;
+            } else {
+                currentX = e.clientX - initialX;
+                currentY = e.clientY - initialY;
+            }
+
+            xOffset = currentX;
+            yOffset = currentY;
+
+            setTranslate(currentX, currentY, header.parentElement);
+        }
+    }
+
+    function setTranslate(xPos, yPos, el) {
+        const rect = el.getBoundingClientRect();
+        const screenRect = document.querySelector('.screen').getBoundingClientRect();
+        
+        // Prevent dragging outside screen boundaries
+        const maxX = screenRect.width - rect.width;
+        const maxY = screenRect.height - rect.height;
+        
+        xPos = Math.min(Math.max(xPos, -rect.width/2), maxX);
+        yPos = Math.min(Math.max(yPos, 0), maxY);
+        
+        el.style.transform = `translate(${xPos}px, ${yPos}px)`;
+    }
+});
+</script>
+
+</body></html>
+</body>
+
+</html>
