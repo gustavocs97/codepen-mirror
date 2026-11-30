@@ -1,0 +1,19 @@
+{
+  "id": "qEWBrZR",
+  "title": "[script]Samba WinToLinux Move",
+  "description": null,
+  "tags": [],
+  "editor": "Classic",
+  "access": "Public",
+  "created_at": "2024-11-27T00:20:24.512492Z",
+  "updated_at": "2024-11-27T07:34:53.857123Z",
+  "url": "https://codepen.io/gustavocs97/pen/qEWBrZR",
+  "preview": "https://cdpn.io/username/fullcpgrid/qEWBrZR/",
+  "screenshot": "https://shots.codepen.io/username/pen/qEWBrZR-800.jpg?version=1732692893",
+  "files": [
+    "index.html",
+    "style.css",
+    "script.js"
+  ],
+  "skipped_binary": []
+}
