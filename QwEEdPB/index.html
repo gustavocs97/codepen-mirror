@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <div class="ghub-app">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>ASSIGNMENTS</h2>
+      <div class="tabs">
+        <button class="tab active">COMMANDS</button>
+        <button class="tab">KEYS</button>
+      </div>
+      <input type="text" id="search" placeholder="Search keys..." onkeyup="filterKeys()">
+    </div>
+    
+    <div class="scroll-area">
+      <h3>Macros Sugeridas</h3>
+      <div id="macros-list" class="source-container">
+        <div class="block macro" data-key="+KEY_LEFTCTRL KEY_C -KEY_LEFTCTRL">Copy (Ctrl+C)</div>
+        <div class="block macro" data-key="+KEY_LEFTCTRL KEY_V -KEY_LEFTCTRL">Paste (Ctrl+V)</div>
+        <div class="block macro" data-key="+KEY_LEFTALT KEY_TAB -KEY_LEFTALT">Switch App</div>
+      </div>
+      
+      <h3>Linux Input Keys</h3>
+      <div id="keys-list" class="source-container">
+        </div>
+    </div>
+  </aside>
+
+  <main class="mouse-viewport">
+    <div class="mouse-canvas">
+      <img src="https://resource.logitechg.com/w_692,c_lpad,ar_4:3,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/gaming/en/products/g502x-plus/gallery/g502x-plus-gallery-1-black.png" id="mouse-img">
+      
+      <div id="slots-container"></div>
+    </div>
+
+    <div class="ui-footer">
+      <button class="btn-primary" onclick="generateIni()">GERAR PRODUTIVIDADE_PRINCIPAL.INI</button>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
