@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copiar Valores</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Copiar Valores</h1>
+        <div id="fields-container" class="sortable">
+            <!-- Campos dinâmicos serão inseridos aqui -->
+            <div class="input-group">
+                <input type="text" class="label" placeholder="Digite o nome do campo" value="Valor 1:">
+                <input type="text" id="valor1">
+                <button onclick="copiarValor(this)">Copiar</button>
+                <button onclick="removerCampo(this)">Remover</button>
+            </div>
+        </div>
+        <button onclick="adicionarCampo()">Adicionar Campo</button>
+        <button onclick="exportarDados()">Exportar Dados</button>
+        <input type="file" id="fileInput" onchange="importarDados(event)" style="display:none">
+        <button onclick="document.getElementById('fileInput').click()">Importar Dados</button>
+    </div>
+    <script src="scripts.js"></script>
+</body>
+</html>
+
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
