@@ -1,5 +1,23 @@
-// Lê pens.json + <pasta>/codepen.json gerados pelo workflow do n8n
-// e monta a galeria. Tudo com caminhos relativos, funciona no GitHub Pages.
+// Descobre os pens direto da estrutura do repo (API do GitHub):
+// cada pasta de primeiro nível = 1 pen. Lê <pasta>/codepen.json se existir.
+// Se a API do GitHub falhar (limite de 60 req/h sem login), usa o pens.json.
+
+// Usado quando a página não está em usuario.github.io/repo (ex.: teste local)
+const CONFIG = { owner: 'gustavocs97', repo: 'codepen-mirror' };
+
+const REPO = (() => {
+  const m = location.hostname.match(/^([^.]+)\.github\.io$/);
+  const repo = location.pathname.split('/').filter(Boolean)[0];
+  return m && repo ? { owner: m[1], repo } : CONFIG;
+})();
+
+const repoBase = `https://github.com/${REPO.owner}/${REPO.repo}/tree/HEAD/`;
+const rawBase = `https://raw.githubusercontent.com/${REPO.owner}/${REPO.repo}/HEAD/`;
+const onPages = /\.github\.io$/.test(location.hostname);
+// No Pages lê os arquivos pelo próprio site; fora dele, pelo raw do GitHub
+const fileUrl = (path) => (onPages ? new URL(path, location.href).href : rawBase + path);
+
+const BINARY = /\.(png|jpe?g|gif|webp|avif|svg|ico|bmp|mp3|wav|ogg|mp4|webm|mov|woff2?|ttf|otf|eot|zip|pdf|glb|gltf|bin)$/i;
 
 const state = { pens: [], q: '', tag: '', sort: 'updated' };
 
@@ -18,14 +36,6 @@ const el = {
   preview: document.getElementById('preview'),
   code: document.getElementById('code')
 };
-
-// Link para a pasta no GitHub (quando servido em usuario.github.io/repo)
-const repoBase = (() => {
-  const m = location.hostname.match(/^([^.]+)\.github\.io$/);
-  if (!m) return null;
-  const repo = location.pathname.split('/').filter(Boolean)[0];
-  return repo ? `https://github.com/${m[1]}/${repo}/tree/main/` : null;
-})();
 
 const fmtDate = (iso) => {
   if (!iso) return '';
@@ -48,40 +58,103 @@ async function fetchText(url) {
   }
 }
 
-async function load() {
+/* ---------- Descoberta dos pens ---------- */
+
+// Lista todos os arquivos do repo numa única chamada (cache de 5 min na sessão)
+async function listRepoFiles() {
+  const key = `tree:${REPO.owner}/${REPO.repo}`;
   try {
-    const map = await fetchJson('pens.json');
-    const entries = Array.isArray(map)
-      ? map.map(id => [id, { folder: id }]) // formato antigo
-      : Object.entries(map);
+    const c = JSON.parse(sessionStorage.getItem(key));
+    if (c && Date.now() - c.t < 5 * 60 * 1000) return c.paths;
+  } catch { /* sem cache */ }
 
-    state.pens = await Promise.all(entries.map(async ([id, p]) => {
-      const folder = p.folder || id;
-      let meta = {};
-      try { meta = await fetchJson(`${folder}/codepen.json`); } catch { /* sem metadados */ }
-      return {
-        id,
-        folder,
-        title: meta.title || p.title || folder,
-        description: meta.description || '',
-        tags: Array.isArray(meta.tags) ? meta.tags : [],
-        created_at: meta.created_at || null,
-        updated_at: meta.updated_at || p.updated_at || null,
-        url: meta.url || p.url || '',
-        screenshot: meta.screenshot || '',
-        editor: meta.editor || p.editor || '',
-        files: Array.isArray(meta.files) ? meta.files : []
-      };
-    }));
+  const r = await fetch(
+    `https://api.github.com/repos/${REPO.owner}/${REPO.repo}/git/trees/HEAD?recursive=1`,
+    { headers: { Accept: 'application/vnd.github+json' } }
+  );
+  if (!r.ok) throw new Error(`GitHub API: ${r.status}`);
+  const data = await r.json();
+  const paths = (data.tree || []).filter(t => t.type === 'blob').map(t => t.path);
 
-    fillTags();
-    render();
-    openFromHash();
-  } catch (err) {
-    el.status.textContent = 'Não foi possível carregar pens.json.';
-    console.error(err);
-  }
+  try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), paths })); } catch { /* ok */ }
+  return paths;
 }
+
+// Agrupa por pasta de primeiro nível; ignora arquivos da raiz e pastas ocultas
+function groupByFolder(paths) {
+  const map = new Map();
+  for (const p of paths) {
+    const i = p.indexOf('/');
+    if (i < 0) continue;
+    const folder = p.slice(0, i);
+    if (folder.startsWith('.') || folder.startsWith('_')) continue;
+    if (!map.has(folder)) map.set(folder, []);
+    map.get(folder).push(p.slice(i + 1));
+  }
+  return map;
+}
+
+// Plano B: pastas listadas no pens.json (lista antiga ou mapa novo)
+async function foldersFromPensJson() {
+  const map = new Map();
+  try {
+    const data = await fetchJson(fileUrl('pens.json'));
+    const entries = Array.isArray(data) ? data.map(id => [id, { folder: id }]) : Object.entries(data);
+    for (const [id, p] of entries) map.set((p && p.folder) || id, null);
+  } catch { /* nada */ }
+  return map;
+}
+
+function isUuid(s) {
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(s);
+}
+
+async function buildPen(folder, files) {
+  let meta = {};
+  if (!files || files.includes('codepen.json')) {
+    try { meta = await fetchJson(fileUrl(`${folder}/codepen.json`)); } catch { /* sem metadados */ }
+  }
+  const allFiles = files || (Array.isArray(meta.files) ? meta.files : ['index.html', 'style.css', 'script.js']);
+
+  const screenshot = meta.screenshot
+    || (!isUuid(folder) ? `https://codepen.io/${REPO.owner}/pen/${folder}/image/large.png` : '');
+
+  return {
+    folder,
+    title: meta.title || folder,
+    description: meta.description || '',
+    tags: Array.isArray(meta.tags) ? meta.tags : [],
+    created_at: meta.created_at || null,
+    updated_at: meta.updated_at || null,
+    url: meta.url || (!isUuid(folder) ? `https://codepen.io/${REPO.owner}/pen/${folder}` : ''),
+    screenshot,
+    editor: meta.editor || (isUuid(folder) ? 'V2' : ''),
+    files: allFiles
+  };
+}
+
+async function load() {
+  let folders;
+  try {
+    folders = groupByFolder(await listRepoFiles());
+  } catch (err) {
+    console.warn('Falha na API do GitHub, usando pens.json:', err);
+    folders = await foldersFromPensJson();
+  }
+
+  if (!folders.size) {
+    el.status.textContent = 'Nenhum pen encontrado no repositório.';
+    return;
+  }
+
+  state.pens = await Promise.all([...folders].map(([folder, files]) => buildPen(folder, files)));
+
+  fillTags();
+  render();
+  openFromHash();
+}
+
+/* ---------- Lista ---------- */
 
 function fillTags() {
   const tags = [...new Set(state.pens.flatMap(p => p.tags))].sort((a, b) => a.localeCompare(b));
@@ -95,10 +168,10 @@ function fillTags() {
 
 function filtered() {
   const q = state.q.trim().toLowerCase();
-  let list = state.pens.filter(p => {
+  const list = state.pens.filter(p => {
     if (state.tag && !p.tags.includes(state.tag)) return false;
     if (!q) return true;
-    return [p.title, p.description, ...p.tags].join(' ').toLowerCase().includes(q);
+    return [p.title, p.description, p.folder, ...p.tags].join(' ').toLowerCase().includes(q);
   });
 
   const by = {
@@ -152,9 +225,7 @@ function card(p) {
   time.textContent = fmtDate(p.updated_at);
   if (p.updated_at) time.dateTime = p.updated_at;
 
-  const linkCode = node.querySelector('.link-code');
-  if (repoBase) linkCode.href = repoBase + p.folder;
-  else linkCode.href = `${p.folder}/`;
+  node.querySelector('.link-code').href = repoBase + p.folder;
 
   const linkPen = node.querySelector('.link-pen');
   if (p.url) linkPen.href = p.url;
@@ -166,25 +237,30 @@ function card(p) {
 /* ---------- Modal: preview + código ---------- */
 
 function codeFiles(p) {
-  return p.files.filter(f => !f.startsWith('.') && f !== 'codepen.json');
+  return p.files.filter(f => !f.startsWith('.') && !f.includes('/.') && f !== 'codepen.json' && !BINARY.test(f));
 }
 
 async function buildPreview(p) {
-  const base = new URL(`${p.folder}/`, location.href).href;
+  const base = fileUrl(`${p.folder}/`);
   const html = await fetchText(base + 'index.html');
 
-  // Pen 2.0 com documento completo: abre o index.html direto
-  if (/<!doctype|<html[\s>]/i.test(html)) {
+  // Pen 2.0 com documento completo: abre o index.html direto (só funciona servido pelo Pages)
+  if (onPages && /<!doctype|<html[\s>]/i.test(html)) {
     el.preview.removeAttribute('srcdoc');
     el.preview.src = base + 'index.html';
     return;
   }
 
-  // Pen Classic: o index.html é só o corpo, então monta o documento
+  // Pen Classic (ou fora do Pages): monta o documento com CSS e JS embutidos
   const [css, js] = await Promise.all([fetchText(base + 'style.css'), fetchText(base + 'script.js')]);
   const safeJs = js.replace(/<\/script/gi, '<\\/script');
   el.preview.removeAttribute('src');
-  el.preview.srcdoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><base href="${base}"><style>${css}</style></head><body>${html}<script>${safeJs}<\/script></body></html>`;
+
+  if (/<!doctype|<html[\s>]/i.test(html)) {
+    el.preview.srcdoc = html.replace(/<head([^>]*)>/i, `<head$1><base href="${base}">`);
+  } else {
+    el.preview.srcdoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><base href="${base}"><style>${css}</style></head><body>${html}<script>${safeJs}<\/script></body></html>`;
+  }
 }
 
 function selectTab(btn) {
@@ -203,7 +279,7 @@ async function showCode(p, file, btn) {
   el.code.hidden = false;
   const codeEl = el.code.querySelector('code');
   codeEl.textContent = 'Carregando…';
-  codeEl.textContent = (await fetchText(`${p.folder}/${file}`)) || '(vazio)';
+  codeEl.textContent = (await fetchText(fileUrl(`${p.folder}/${file}`))) || '(vazio)';
 }
 
 function openPen(p, { updateHash = true } = {}) {
@@ -211,7 +287,7 @@ function openPen(p, { updateHash = true } = {}) {
 
   el.modalLinks.replaceChildren();
   if (p.url) el.modalLinks.append(link('Abrir no CodePen ↗', p.url));
-  el.modalLinks.append(link('Código no GitHub ↗', repoBase ? repoBase + p.folder : `${p.folder}/`));
+  el.modalLinks.append(link('Código no GitHub ↗', repoBase + p.folder));
 
   el.tabs.replaceChildren();
   const previewBtn = tab('Resultado', () => showPreview(previewBtn));
