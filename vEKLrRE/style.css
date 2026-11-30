@@ -1,0 +1,182 @@
+:root {
+  --bg: #09090b;
+  --sidebar: #000000;
+  --card: #18181b;
+  --border: #27272a;
+  --primary: #5865F2; /* Discord Blurple */
+  --accent: #22c55e; /* Hacker Green */
+  --danger: #ef4444;
+  --text: #e4e4e7;
+  --text-muted: #a1a1aa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-container {
+  display: flex;
+  height: 100%;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 260px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.logo-glitch {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -1px;
+}
+.logo-glitch span { color: var(--primary); }
+
+.menu { flex: 1; padding: 10px; overflow-y: auto; }
+.menu-category {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 15px 0 5px 10px;
+}
+
+.nav-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: 0.2s;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.nav-btn:hover { background: var(--card); color: #fff; }
+.nav-btn.active { background: var(--primary); color: #fff; }
+.nav-btn.warning:hover { color: var(--danger); }
+.nav-btn i { width: 20px; text-align: center; margin-right: 8px; }
+
+/* MAIN CONTENT */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.top-bar {
+  padding: 15px;
+  background: var(--sidebar);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.input-group { display: flex; align-items: center; gap: 10px; flex: 1; max-width: 600px; }
+.input-group label { font-size: 0.8rem; color: var(--accent); white-space: nowrap; }
+input {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: #fff;
+  padding: 8px;
+  border-radius: 4px;
+  flex: 1;
+  font-family: monospace;
+}
+input:focus { outline: 1px solid var(--primary); }
+
+/* TABS */
+.tab-pane {
+  display: none;
+  padding: 30px;
+  overflow-y: auto;
+  flex: 1;
+}
+.tab-pane.active { display: block; animation: fadeIn 0.3s; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; } }
+
+h2 { margin-top: 0; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.highlight { color: var(--primary); }
+
+.action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.danger-zone {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid var(--danger);
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.run-btn {
+  background: var(--accent);
+  color: #000;
+  border: none;
+  padding: 10px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 4px;
+  margin-top: 10px;
+  width: 100%;
+}
+.run-btn:hover { filter: brightness(1.1); }
+.run-btn.danger { background: var(--danger); color: #fff; }
+.run-btn.ghost { background: var(--border); color: var(--text-muted); cursor: not-allowed; }
+
+.data-list {
+  margin-top: 15px;
+  max-height: 200px;
+  overflow-y: auto;
+  font-size: 0.85rem;
+}
+.data-item {
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+}
+.data-item.admin { color: var(--danger); font-weight: bold; }
+
+/* CONSOLE */
+.console {
+  height: 150px;
+  background: #000;
+  border-top: 1px solid var(--accent);
+  padding: 10px;
+  font-family: monospace;
+  overflow-y: auto;
+  font-size: 0.8rem;
+}
+.console-header { color: var(--accent); font-weight: bold; margin-bottom: 5px; }
+.log-entry { margin-bottom: 4px; }
+.log-success { color: var(--accent); }
+.log-error { color: var(--danger); }
+.code-block { background: #000; padding: 10px; border: 1px solid var(--border); color: var(--text-muted); }
