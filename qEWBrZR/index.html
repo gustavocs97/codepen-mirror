@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador de Comandos MV</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      padding: 20px;
+      background-color: #f4f4f9;
+    }
+    label {
+      font-weight: bold;
+    }
+    input, button {
+      margin: 10px 0;
+      padding: 10px;
+      width: 100%;
+      font-size: 16px;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    textarea {
+      width: 100%;
+      height: 80px;
+      margin-top: 10px;
+      padding: 10px;
+      font-size: 16px;
+      background-color: #e9ecef;
+      border: 1px solid #ced4da;
+      color: #495057;
+    }
+    .toggle-container {
+      margin: 10px 0;
+      display: flex;
+      align-items: center;
+    }
+    .toggle-container label {
+      margin-left: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Gerador de Comandos MV</h1>
+
+  <label for="source">Caminho de Origem:</label>
+  <input type="text" id="source" placeholder="Insira o caminho de origem (ex: \\192.168.1.84\sambashare8hd8000\OneDrive-copia23-01-24\Imagens)">
+
+  <label for="destination">Caminho de Destino:</label>
+  <input type="text" id="destination" placeholder="Insira o caminho de destino (ex: \\192.168.1.84\sambashare8hd8000\FotosEVideos)">
+
+  <div class="toggle-container">
+    <input type="checkbox" id="moveFolder">
+    <label for="moveFolder">Mover a pasta inteira-se dermarcado movera somente seu conteudo</label>
+  </div>
+
+  <button onclick="generateCommand()">Gerar Comando</button>
+
+  <label for="output">Comando Gerado:</label>
+  <textarea id="output" readonly></textarea>
+
+  <script>
+    function generateCommand() {
+      const source = document.getElementById('source').value.trim();
+      const destination = document.getElementById('destination').value.trim();
+      const moveFolder = document.getElementById('moveFolder').checked;
+
+      if (!source || !destination) {
+        alert("Preencha os campos de origem e destino!");
+        return;
+      }
+
+      // Transformar caminhos do Windows para caminhos do Linux
+      const linuxSource = source
+        .replace(/\\\\192\.168\.1\.84\\sambashare8hd8000\\/g, '/media/gustavovnc/disco8tb/')
+        .replace(/\\/g, '/');
+      const linuxDestination = destination
+        .replace(/\\\\192\.168\.1\.84\\sambashare8hd8000\\/g, '/media/gustavovnc/disco8tb/')
+        .replace(/\\/g, '/');
+
+      // Gerar comando baseado na opção escolhida
+      let command;
+      if (moveFolder) {
+        // Mover a pasta inteira
+        command = `sudo mv "${linuxSource}" "${linuxDestination}/"`;
+      } else {
+        // Mover apenas o conteúdo interno
+        command = `sudo mv "${linuxSource}"/* "${linuxDestination}/"`;
+      }
+
+      // Exibir comando no textarea
+      document.getElementById('output').value = command;
+    }
+  </script>
+
+</body>
+</html>
+
+</body>
+
+</html>
