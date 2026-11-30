@@ -1,0 +1,126 @@
+:root {
+    --bg-app: #f1f5f9;
+    --panel-bg: #ffffff;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --success: #10b981;
+    --danger: #ef4444;
+    --text-main: #1e293b;
+    --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg-app);
+    color: var(--text-main);
+    overflow: hidden; /* App-like feel */
+}
+
+.app-header {
+    height: 60px;
+    background: #0f172a;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.main-content {
+    display: flex;
+    height: calc(100vh - 60px);
+    padding: 15px;
+    gap: 15px;
+}
+
+/* Painéis */
+.editor-panel, .viewer-panel {
+    background: var(--panel-bg);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.editor-panel { flex: 0 0 400px; padding: 20px; }
+.viewer-panel { flex: 1; overflow: hidden; }
+
+/* Input */
+.panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+textarea {
+    flex: 1;
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    font-family: 'Fira Code', monospace;
+    font-size: 13px;
+    resize: none;
+    margin-bottom: 15px;
+    background: #f8fafc;
+}
+
+/* Viewer */
+.viewer-toolbar {
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+}
+
+.pdf-viewport {
+    flex: 1;
+    overflow-y: auto;
+    background: #cbd5e1;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+/* Estilização das Páginas */
+.page-container {
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    background: white;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.page-actions {
+    position: absolute;
+    top: -35px;
+    right: 0;
+    display: flex;
+    gap: 8px;
+}
+
+/* Botões */
+.btn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-sm { padding: 4px 8px; font-size: 12px; }
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-success { background: var(--success); color: white; }
+.btn-success:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-outline { background: transparent; border: 1px solid var(--border); }
+.btn-block { width: 100%; justify-content: center; padding: 12px; }
+
+.placeholder-msg { text-align: center; margin-top: 100px; color: #64748b; }
+.placeholder-msg i { font-size: 48px; margin-bottom: 10px; }
