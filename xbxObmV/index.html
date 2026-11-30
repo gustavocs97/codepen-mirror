@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <!-- HTML -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Nome de Arquivo Avançado</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastify-js/1.12.0/toastify.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastify-js/1.12.0/toastify.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Conversor de Nome de Arquivo</h1>
+            <p>Transforme textos e URLs em nomes de arquivo seguros</p>
+        </div>
+
+        <div class="input-group">
+            <label for="inputText">Digite o texto ou URL para converter:</label>
+            <input 
+                type="text" 
+                id="inputText" 
+                class="input-field"
+                placeholder="Ex: https://www.site.com/pagina/arquivo.pdf" 
+                onkeydown="handleShortcut(event)"
+            >
+        </div>
+
+        <div class="options">
+            <div class="checkbox-group">
+                <input type="checkbox" id="lowerCase" checked>
+                <label for="lowerCase">Minúsculas</label>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="removeSpaces" checked>
+                <label for="removeSpaces">Remover espaços</label>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="keepExtension" checked>
+                <label for="keepExtension">Manter extensão</label>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="isUrl" checked>
+                <label for="isUrl">É uma URL</label>
+            </div>
+        </div>
+
+        <button onclick="convertName()" class="button button-primary">
+            Converter
+            <span class="shortcut-hint">(Ctrl + Enter)</span>
+        </button>
+
+        <div id="result" class="result" style="display: none;">
+            <div class="result-title">Nome convertido:</div>
+            <div id="outputText" class="result-content"></div>
+            <div class="button-group">
+                <button onclick="copyToClipboard()" class="button button-secondary">
+                    Copiar
+                    <span class="shortcut-hint">(Ctrl + C)</span>
+                </button>
+                <div class="tooltip">
+                    <button onclick="saveToHistory()" class="button button-secondary">
+                        Salvar no histórico
+                    </button>
+                    <span class="tooltip-text">Salva esta conversão no histórico</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="history" class="history">
+            <h2>Histórico de conversões</h2>
+            <div id="historyList"></div>
+        </div>
+    </div>
+</body>
+</html>
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
