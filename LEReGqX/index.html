@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bytes4Future · Data Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">🐍</div>
+    <div class="loader-title">Bytes4Future · Data Lab</div>
+    <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+    <div class="loader-status" id="loaderStatus">Loading Pyodide / A carregar Pyodide...</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon">⚡</span>
+      <span class="brand-text">Data<strong>Lab</strong></span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-group-label">📊 Excel</div>
+      <button class="nav-btn active" data-module="excel-formulas">
+        <span class="nav-icon">🧮</span>
+        <span class="nav-label">Fórmulas / Formulas</span>
+      </button>
+      <button class="nav-btn" data-module="excel-charts">
+        <span class="nav-icon">📈</span>
+        <span class="nav-label">Gráficos / Charts</span>
+      </button>
+
+      <div class="nav-group-label">🐍 Python</div>
+      <button class="nav-btn" data-module="py-basics">
+        <span class="nav-icon">🔢</span>
+        <span class="nav-label">Tipos / Types</span>
+      </button>
+      <button class="nav-btn" data-module="py-structures">
+        <span class="nav-icon">📦</span>
+        <span class="nav-label">Estruturas / Structures</span>
+      </button>
+      <button class="nav-btn" data-module="py-flow">
+        <span class="nav-icon">🔀</span>
+        <span class="nav-label">Fluxo / Flow</span>
+      </button>
+      <button class="nav-btn" data-module="py-functions">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label">Funções / Functions</span>
+      </button>
+
+      <div class="nav-group-label">🐼 Pandas</div>
+      <button class="nav-btn" data-module="pandas">
+        <span class="nav-icon">🐼</span>
+        <span class="nav-label">DataFrame & Filtros</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="pyodide-badge" id="pyodideBadge">
+        <span class="badge-dot"></span>
+        <span>Python ready</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- MODULE HEADER -->
+    <header class="module-header">
+      <div class="module-title-wrap">
+        <span class="module-icon" id="moduleIcon">🧮</span>
+        <div>
+          <h1 class="module-title" id="moduleTitle">Fórmulas Excel</h1>
+          <p class="module-subtitle" id="moduleSubtitle">Excel Formulas</p>
+        </div>
+      </div>
+      <!-- MODE TABS -->
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="study">📖 Estudo</button>
+        <button class="mode-tab" data-mode="playground">🐍 Playground</button>
+        <button class="mode-tab" data-mode="quiz">❓ Quiz</button>
+      </div>
+    </header>
+
+    <!-- CONTENT PANELS -->
+    <div class="content-area">
+
+      <!-- STUDY PANEL -->
+      <div class="panel active" id="panel-study">
+        <div id="study-content"></div>
+      </div>
+
+      <!-- PLAYGROUND PANEL -->
+      <div class="panel" id="panel-playground">
+        <div class="playground-wrap">
+          <div class="playground-top">
+            <div class="editor-header">
+              <span>🐍 Python Playground</span>
+              <div class="editor-actions">
+                <button class="btn-run" id="btnRun">▶ Run / Executar</button>
+                <button class="btn-clear" id="btnClear">🗑 Clear</button>
+                <button class="btn-example" id="btnExample">💡 Exemplo</button>
+              </div>
+            </div>
+            <textarea id="codeEditor" class="code-editor" spellcheck="false" placeholder="# Escreve o teu código Python aqui...
+# Write your Python code here...
+
+print('Hello, Bytes4Future!')"></textarea>
+          </div>
+          <div class="output-wrap">
+            <div class="output-header">
+              <span>📤 Output</span>
+              <button class="btn-copy-output" id="btnCopyOutput">📋 Copy</button>
+            </div>
+            <div id="outputArea" class="output-area">
+              <span class="output-placeholder">Output will appear here / O resultado aparece aqui</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUIZ PANEL -->
+      <div class="panel" id="panel-quiz">
+        <div id="quiz-content">
+          <div class="quiz-start" id="quizStart">
+            <div class="quiz-start-icon">🎯</div>
+            <h2>Quiz Time!</h2>
+            <p>Testa os teus conhecimentos sobre este módulo.<br>Test your knowledge on this module.</p>
+            <div class="quiz-meta" id="quizMeta"></div>
+            <button class="btn-start-quiz" id="btnStartQuiz">Começar / Start ▶</button>
+          </div>
+          <div class="quiz-active" id="quizActive" style="display:none">
+            <div class="quiz-progress-wrap">
+              <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill"></div></div>
+              <span class="quiz-progress-text" id="quizProgressText">1 / 5</span>
+            </div>
+            <div class="quiz-score-live" id="quizScoreLive">⭐ 0</div>
+            <div class="question-card" id="questionCard">
+              <div class="question-text" id="questionText"></div>
+              <div class="question-code" id="questionCode" style="display:none"></div>
+              <div class="options-grid" id="optionsGrid"></div>
+              <div class="question-feedback" id="questionFeedback" style="display:none"></div>
+              <button class="btn-next" id="btnNext" style="display:none">Próxima / Next →</button>
+            </div>
+          </div>
+          <div class="quiz-results" id="quizResults" style="display:none">
+            <div class="results-icon" id="resultsIcon"></div>
+            <h2 id="resultsTitle"></h2>
+            <div class="results-score" id="resultsScore"></div>
+            <div class="results-breakdown" id="resultsBreakdown"></div>
+            <button class="btn-retry" id="btnRetry">🔄 Repetir / Retry</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- Pyodide -->
+<script src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
