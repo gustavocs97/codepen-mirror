@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <div class="container">
+  <h1>Mesclador de JSON de Jogos</h1>
+  <p>A ferramenta garantirá que o JSON final tenha <b>apenas</b> a estrutura aceita pelo seu programa.</p>
+
+  <div class="grid">
+    <div class="column">
+      <label for="baseJson">1. Cole seu JSON Padrão (Base) aqui:</label>
+      <textarea id="baseJson" placeholder="Cole o array JSON aqui..."></textarea>
+    </div>
+
+    <div class="column">
+      <label for="fileInput">2. Faça o upload do novo JSON:</label>
+      <div class="upload-area">
+        <input type="file" id="fileInput" accept=".json" />
+      </div>
+      <button id="btnMerge" class="btn">Mesclar e Gerar Novo JSON</button>
+    </div>
+  </div>
+
+  <div class="result-area">
+    <label for="resultJson">3. Resultado (Estrutura do Padrão 1):</label>
+    <textarea id="resultJson" readonly placeholder="O resultado aparecerá aqui..."></textarea>
+    <button id="btnCopy" class="btn btn-secondary">Copiar Resultado</button>
+  </div>
+</div>
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
