@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <div class="text-carousel-container">
+  <div class="text-carousel">
+    <div class="carousel-text">
+      SEJA <span class="highlight">DIGITAL</span> SEJA <span class="highlight">CURIOSO</span> SEJA <span class="highlight">ESTRATÉGICO</span> SEJA <span class="highlight">ESCALÁVEL</span>   SEJA <span class="highlight">DIGITAL</span> SEJA <span class="highlight">CURIOSO</span> SEJA <span class="highlight">ESTRATÉGICO</span> SEJA <span class="highlight">ESCALÁVEL</span>
+    </div>
+  </div>
+</div>
+
+<style>
+.text-carousel-container {
+  overflow: hidden;
+  width: 100%;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  background: black;
+}
+
+.text-carousel {
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.carousel-text {
+  display: inline-block;
+  font-size: 3rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #ffffff;
+  animation: scrollText 20s linear infinite;
+  letter-spacing: 2px;
+}
+
+.carousel-text .highlight {
+  color: #e04823;
+  margin: 0 20px;
+}
+
+@keyframes scrollText {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Responsivo */
+@media (max-width: 1200px) {
+  .carousel-text {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .carousel-text {
+    font-size: 2rem;
+    letter-spacing: 1px;
+  }
+  
+  .carousel-text .highlight {
+    margin: 0 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .carousel-text {
+    font-size: 1.5rem;
+    letter-spacing: 0.5px;
+  }
+  
+  .carousel-text .highlight {
+    margin: 0 10px;
+  }
+}
+
+/* Pausa a animação ao hover (opcional) */
+.text-carousel-container:hover .carousel-text {
+  animation-play-state: paused;
+}
+</style>
+</body>
+
+</html>
