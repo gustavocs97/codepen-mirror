@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transcrição de Áudio com Web Speech API</title>
+</head>
+<body>
+    <h1>Transcrição de Áudio</h1>
+    <button id="startBtn">Iniciar Transcrição</button>
+    <p id="result">A transcrição aparecerá aqui.</p>
+
+    <script>
+        // Verifica se o navegador suporta a API
+        const startBtn = document.getElementById('startBtn');
+        const result = document.getElementById('result');
+
+        if (!('webkitSpeechRecognition' in window)) {
+            alert("Este navegador não suporta a transcrição de áudio.");
+        } else {
+            // Instancia a API
+            const recognition = new webkitSpeechRecognition();
+            recognition.lang = "pt-BR";  // Configura para Português
+            recognition.interimResults = true; // Permite resultados intermediários (à medida que o usuário fala)
+
+            // Inicia a transcrição
+            startBtn.onclick = () => {
+                recognition.start();
+            };
+
+            // Evento quando a transcrição é realizada
+            recognition.onresult = (event) => {
+                let finalTranscript = "";
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const transcript = event.results[i][0].transcript;
+                    if (event.results[i].isFinal) {
+                        finalTranscript += transcript + " ";
+                    }
+                }
+                result.textContent = finalTranscript;
+            };
+
+            // Se o reconhecimento for bem-sucedido
+            recognition.onspeechend = () => {
+                console.log("Fala detectada.");
+            };
+
+            // Caso ocorra erro
+            recognition.onerror = (event) => {
+                console.error("Erro no reconhecimento de fala:", event.error);
+            };
+        }
+    </script>
+</body>
+</html>
+
+</body>
+
+</html>
