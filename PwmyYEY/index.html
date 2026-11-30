@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <!-- Google Maps API Key Auditor — cole isto no painel HTML do CodePen -->
+<div class="app">
+  <header class="top">
+    <div>
+      <h1>🗺️ Maps Key Auditor</h1>
+      <p class="sub">Testa a que APIs da Google Maps Platform uma API key consegue aceder e estima o impacto financeiro.</p>
+    </div>
+    <span class="badge-scope">Só para keys que tens autorização para testar</span>
+  </header>
+
+  <section class="card config">
+    <div class="row">
+      <label class="grow">
+        API key
+        <input id="apiKey" type="password" placeholder="AIza..." autocomplete="off" spellcheck="false" />
+      </label>
+      <button id="toggleKey" class="ghost" title="Mostrar/ocultar">👁</button>
+    </div>
+    <div class="row">
+      <label class="grow">
+        Referer para os comandos curl (opcional — testa bypass de restrição por referer)
+        <input id="referer" type="text" placeholder="https://site-alvo.com/" spellcheck="false" />
+      </label>
+      <label>
+        Timeout (ms)
+        <input id="timeout" type="number" value="10000" min="1000" step="1000" />
+      </label>
+      <label>
+        Paralelo
+        <input id="concurrency" type="number" value="4" min="1" max="10" />
+      </label>
+    </div>
+    <div class="row checks">
+      <label class="chk"><input type="checkbox" id="incJs" checked /> Incluir testes via Maps JavaScript API (contornam CORS)</label>
+      <label class="chk"><input type="checkbox" id="maskKey" checked /> Mascarar a key no relatório</label>
+    </div>
+    <div id="keyFormat" class="hint"></div>
+    <div class="row actions">
+      <button id="runAll" class="primary">▶ Testar tudo</button>
+      <button id="runSelected">Testar selecionados</button>
+      <button id="copyCurl" class="ghost">Copiar todos os curl</button>
+      <button id="exportMd" class="ghost">Relatório Markdown</button>
+      <button id="exportJson" class="ghost">Exportar JSON</button>
+    </div>
+  </section>
+
+  <section class="summary" id="summary">
+    <div class="stat vuln"><b id="sVuln">0</b><span>Acessíveis</span></div>
+    <div class="stat restricted"><b id="sRestricted">0</b><span>Restritas</span></div>
+    <div class="stat disabled"><b id="sDisabled">0</b><span>Desativadas</span></div>
+    <div class="stat billing"><b id="sBilling">0</b><span>Sem billing</span></div>
+    <div class="stat unknown"><b id="sUnknown">0</b><span>CORS / indeterm.</span></div>
+    <div class="stat cost"><b id="sCost">$0</b><span>Custo ref. / 1000 req (soma)</span></div>
+  </section>
+
+  <div class="progress"><div id="progressBar"></div></div>
+
+  <section class="card">
+    <div class="table-head">
+      <label class="chk"><input type="checkbox" id="selectAll" checked /> Todos</label>
+      <input id="filter" type="search" placeholder="Filtrar APIs..." />
+    </div>
+    <div id="results" class="results"></div>
+  </section>
+
+  <section class="card legend">
+    <h3>Como ler os resultados</h3>
+    <ul>
+      <li><span class="pill vuln">ACESSÍVEL</span> a key chamou a API com sucesso → abuso possível, faturado ao dono.</li>
+      <li><span class="pill restricted">RESTRITA</span> a key existe mas está limitada (referer, IP, app ou lista de APIs).</li>
+      <li><span class="pill disabled">DESATIVADA</span> a API não está ativa no projeto.</li>
+      <li><span class="pill billing">SEM BILLING</span> API ativa, mas o projeto não tem faturação → impacto financeiro baixo.</li>
+      <li><span class="pill unknown">CORS</span> o browser bloqueou a resposta — <b>não</b> significa que está protegida. Corre o curl.</li>
+      <li><span class="pill invalid">INVÁLIDA</span> key inexistente ou apagada.</li>
+    </ul>
+    <p class="hint">Custos são preços de lista de referência (USD por 1000 pedidos, antes das quotas gratuitas mensais) e podem estar desatualizados — confirma em <a href="https://mapsplatform.google.com/pricing/" target="_blank" rel="noopener">mapsplatform.google.com/pricing</a>.</p>
+  </section>
+
+  <div id="map" class="hidden-map"></div>
+  <div id="toast" class="toast"></div>
+</div>
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
