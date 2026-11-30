@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Roteiro de Vendas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #2d3748;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 250px 1fr 300px;
+            gap: 20px;
+            min-height: 600px;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .nav-button {
+            display: block;
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .nav-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-button.active {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .content-area {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section h2 {
+            color: #2d3748;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #4facfe;
+        }
+
+        .script-block {
+            background: #f8fafc;
+            border-left: 4px solid #4facfe;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .script-block h4 {
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .script-text {
+            line-height: 1.6;
+            color: #4a5568;
+            font-size: 15px;
+        }
+
+        .questions-list {
+            background: #e6fffa;
+            border-left: 4px solid #38b2ac;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .questions-list h5 {
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .questions-list ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .questions-list li {
+            padding: 5px 0;
+            color: #2d3748;
+        }
+
+        .questions-list li:before {
+            content: "❓ ";
+            margin-right: 8px;
+        }
+
+        .objections-block {
+            background: #fff5f5;
+            border-left: 4px solid #f56565;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .objections-block h5 {
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .objection-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+        }
+
+        .objection-item strong {
+            color: #e53e3e;
+        }
+
+        .tools-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .tools-panel h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+        }
+
+        .timer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .timer-display {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .timer-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .timer-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .timer-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .quick-notes {
+            margin-top: 20px;
+        }
+
+        .quick-notes textarea {
+            width: 100%;
+            height: 120px;
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .prospect-info {
+            background: #f0fff4;
+            border: 1px solid #9ae6b4;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .prospect-info input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #cbd5e0;
+            border-radius: 5px;
+        }
+
+        .call-status {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .status-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .status-btn.interested {
+            background: #48bb78;
+            color: white;
+        }
+
+        .status-btn.not-interested {
+            background: #f56565;
+            color: white;
+        }
+
+        .status-btn.follow-up {
+            background: #ed8936;
+            color: white;
+        }
+
+        .edit-mode {
+            background: #fffbeb;
+            border: 2px dashed #f6ad55;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+
+        .edit-textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 10px;
+            border: 1px solid #cbd5e0;
+            border-radius: 5px;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        .edit-buttons {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .save-btn, .cancel-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .save-btn {
+            background: #48bb78;
+            color: white;
+        }
+
+        .cancel-btn {
+            background: #a0aec0;
+            color: white;
+        }
+
+        .editable-block {
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .editable-block:hover {
+            background: #f7fafc;
+            transform: translateX(5px);
+        }
+
+        .edit-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #4facfe;
+            color: white;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .editable-block:hover .edit-icon {
+            opacity: 1;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .sidebar {
+                order: 1;
+            }
+            
+            .content-area {
+                order: 2;
+            }
+            
+            .tools-panel {
+                order: 3;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📞 Sistema de Roteiro de Vendas</h1>
+            <div class="stats">
+                <div class="stat-card">
+                    <h3 id="callsToday">0</h3>
+                    <p>Ligações Hoje</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="successRate">0%</h3>
+                    <p>Taxa de Sucesso</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="avgCallTime">0:00</h3>
+                    <p>Tempo Médio</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <h3>🎯 Setores</h3>
+                <button class="nav-button active" onclick="showSection('prospeccao')">🔍 Prospecção Inicial</button>
+                <button class="nav-button" onclick="showSection('qualificacao')">✅ Qualificação</button>
+                <button class="nav-button" onclick="showSection('apresentacao')">🎤 Apresentação</button>
+                <button class="nav-button" onclick="showSection('objecoes')">🛡️ Objeções</button>
+                <button class="nav-button" onclick="showSection('fechamento')">🎯 Fechamento</button>
+                <button class="nav-button" onclick="showSection('followup')">📞 Follow-up</button>
+                <button class="nav-button" onclick="showSection('configuracao')">⚙️ Configuração</button>
+            </div>
+
+            <div class="content-area">
+                <!-- Prospecção Inicial -->
+                <div id="prospeccao" class="section active">
+                    <h2>🔍 Prospecção Inicial</h2>
+                    
+                    <div class="script-block editable-block" onclick="editBlock(this)">
+                        <div class="edit-icon">✏️</div>
+                        <h4>Abertura Principal</h4>
+                        <div class="script-text">
+                            Olá, [NOME], tudo bem? Meu nome é [SEU NOME] da [EMPRESA]. Estou ligando porque vi que vocês trabalham com [SEGMENTO] e tenho uma solução que pode otimizar seus resultados. Você tem uns 3 minutinhos para conversarmos?
+                        </div>
+                    </div>
+
+                    <div class="script-block editable-block" onclick="editBlock(this)">
+                        <div class="edit-icon">✏️</div>
+                        <h4>Quebra-gelo Alternativo</h4>
+                        <div class="script-text">
+                            Oi [NOME]! Desculpe incomodar, mas estava pesquisando empresas do setor de [SEGMENTO] na região e a [EMPRESA DELE] chamou minha atenção. Posso roubar 2 minutinhos do seu tempo?
+                        </div>
+                    </div>
+
+                    <div class="questions-list">
+                        <h5>🔍 Perguntas de Descoberta</h5>
+                        <ul>
+                            <li>Como vocês fazem [PROCESSO] atualmente?</li>
+                            <li>Qual o maior desafio que enfrentam nessa área?</li>
+                            <li>Já tentaram alguma solução para isso?</li>
+                            <li>Quem é responsável por essas decisões aí?</li>
+                        </ul>
+                    </div>
+
+                    <div class="objections-block">
+                        <h5>🛡️ Objeções Comuns - Prospecção</h5>
+                        <div class="objection-item">
+                            <strong>Objeção:</strong> "Não tenho tempo agora"<br>
+                            <strong>Resposta:</strong> "Perfeito! Quando seria um melhor momento? Que tal amanhã às 14h? São só 10 minutos."
+                        </div>
+                        <div class="objection-item">
+                            <strong>Objeção:</strong> "Não estou interessado"<br>
+                            <strong>Resposta:</strong> "Entendo, [NOME]. Posso perguntar se é porque já têm uma solução ou se não é prioridade no momento?"
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Qualificação -->
+                <div id="qualificacao" class="section">
+                    <h2>✅ Qualificação</h2>
+                    
+                    <div class="script-block editable-block" onclick="editBlock(this)">
+                        <div class="edit-icon">✏️</div>
+                        <h4>Descoberta de Necessidades</h4>
+                        <div class="script-text">
+                            Para eu entender melhor como posso ajudar vocês, me fala um pouco sobre como funciona [PROCESSO] aí na empresa hoje?
+                        </div>
+                    </div>
+
+                    <div class="questions-list">
+                        <h5>💰 Qualificação BANT</h5>
+                        <ul>
+                            <li><strong>Budget:</strong> Vocês têm orçamento previsto para melhorar isso?</li>
+                            <li><strong>Authority:</strong> Quem toma a decisão final sobre isso?</li>
+                            <li><strong>Need:</strong> Qual o impacto de não resolver isso?</li>
+                            <li><strong>Timeline:</strong> Quando vocês precisam ter isso funcionando?</li>
+                        </ul>
+                    </div>
+
+                    <div class="script-block editable-block" onclick="editBlock(this)">
+                        <div class="edit-icon">✏️</div>
+                        <h4>Investigação de Dor</h4>
+                        <div class="script-text">
+                            E me fala, qual é o maior problema que isso tá causando pra vocês? Já calcularam quanto isso representa em perdas mensais?
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Apresentação -->
+                <div id="apresentacao" class="section">
+                    <h2>🎤 Apresentação</h2>
+                    
+                    <div class="script-block editable-block" onclick="editBlock(this)">
+                        <div class="edit-icon">✏️</div>
+                        <h4>Pitch Principal</h4>
+                        <div class="script-text">
+                            Baseado no que você me falou, nossa solução é perfeita para vocês. Nós [SOLUÇÃO] que resulta em [BENEFÍCIO PRINCIPAL]. Nossos clientes costumam ver [RESULTADO ESPECÍFICO] em [TEMPO].
+                        </div>
+                    </div>
+
+                    <div class="script-block editable-block" onclick="editBlock(this)">
+                        <div class="edit-icon">✏️</div>
+                        <h4>Casos de Sucesso</h4>
+                        <div class="script-text">
+                            Por exemplo, a [EMPRESA SIMILAR] tinha exatamente o mesmo problema que vocês. Depois de implementar nossa solução, eles conseguiram [RESULTADO CONCRETO] em apenas [TEMPO].
+                        </div>
+                    </div>
+
+                    <div class="questions-list">
+                        <h5>🎯 Perguntas de Engajamento</h5>
+                        <ul>
+                            <li>Faz sentido pra realidade de vocês?</li>
+                            <li>Você consegue visualizar isso funcionando aí?</li>
+                            <li>Que tipo de resultado vocês esperariam ver?</li>
+                            <li>O que mais te chamou atenção no que eu falei?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Objeções -->
+                <div id="objecoes" class="section">
+                    <h2>🛡️ Tratamento de Objeções</h2>
+                    
+                    <div class="objections-block">
+                        <h5>💰 Objeções de Preço</h5>
+                        <div class="objection-item">
+                            <strong>Objeção:</strong> "Está muito caro"<br>
+                            <strong>Resposta:</strong> "Entendo sua preocupação, [NOME]. Vamos pensar no investimento vs retorno. Você mencionou que o problema atual custa [X] por mês. Nossa solução se paga em [TEMPO] e depois é lucro puro."
+                        </div>
+                        <div class="objection-item">
+                            <strong>Objeção:</strong> "Não temos orçamento"<br>
+                            <strong>Resposta:</strong> "Sem problemas! Quando vocês costumam revisar o orçamento? Podemos agendar uma apresentação mais detalhada para o próximo período."
+                        </div>
+                    </div>
+
+                    <div class="objections-block">
+                        <h5>⏰ Objeções de Timing</h5>
+                        <div class="objection-item">
+                            <strong>Objeção:</strong> "Não é o momento certo"<br>
+                            <strong>Resposta:</strong> "Perfeito! Qual seria o momento ideal? Vamos agendar para quando fizer mais sentido para vocês."
+                        </div>
+                        <div class="objection-item">
+                            <strong>Objeção:</strong> "Preciso pensar"<br>
+                            <strong>Resposta:</strong> "Claro! O que especificamente você gostaria de avaliar melhor? Posso ajudar com alguma informação adicional?"
+                        </div>
+                    </div>
+
+                    <div class="objections-block">
+                        <h5>🏢 Objeções de Autoridade</h5>
+                        <div class="objection-item">
+                            <strong>Objeção:</strong> "Preciso falar com meu sócio/chefe"<br>
+                            <strong>Resposta:</strong> "Perfeito! Que tal agendarmos uma reunião com ele também? Assim posso apresentar diretamente e tirar todas as dúvidas de vocês."
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fechamento -->
+                <div id="fechamento" class="section">
+                    <h2>🎯 Fechamento</h2>
+                    
+                    <div class="script-block editable-block" onclick="editBlock(this)">
+                        <div class="edit-icon">✏️</div>
+                        <h4>Fechamento Assumido</h4>
+                        <div class="script-text">
+                            Perfeito, [NOME]! Vou preparar a proposta personalizada para vocês. Você prefere receber por email ou gostaria que eu apresente pessoalmente?
+                        </div>
+                    </div>
+
+                    <div class="script-block editable-block" onclick="editBlock(this)">
+                        <div class="edit-icon">✏️</div>
+                        <h4>Fechamento Alternativo</h4>
+                        <div class="script-text">
+                            Então, [NOME], considerando tudo que conversamos, faz sentido darmos o próximo passo? Podemos agendar uma reunião para definir os detalhes da implementação?
+                        </div>
+                    </div>
+
+                    <div class="script-block editable-block" onclick="editBlock(this)">
+                        <div class="edit-icon">✏️</div>
+                        <h4>Criação de Urgência</h4>
+                        <div class="script-text">
+                            Ótimo! Uma coisa importante: este mês temos uma condição especial que acaba dia [DATA]. Se fecharmos até lá, consigo garantir [BENEFÍCIO EXTRA] sem custo adicional.
+                        </div>
+                    </div>
+
+                    <div class="questions-list">
+                        <h5>🔒 Perguntas de Fechamento</h5>
+                        <ul>
+                            <li>O que você precisa para tomarmos a decisão hoje?</li>
+                            <li>Existe algum impedimento que eu não esteja vendo?</li>
+                            <li>Se eu resolver [OBJEÇÃO], podemos seguir em frente?</li>
+                            <li>Quando você gostaria de começar a ver os resultados?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Follow-up -->
+                <div id="followup" class="section">
+                    <h2>📞 Follow-up</h2>
+                    
+                    <div class="script-block editable-block" onclick="editBlock(this)">
+                        <div class="edit-icon">✏️</div>
+                        <h4>Follow-up Pós-Proposta</h4>
+                        <div class="script-text">
+                            Oi [NOME]! Como vai? Estou ligando para saber se conseguiu avaliar a proposta que enviei. Tem alguma dúvida que posso esclarecer?
+                        </div>
+                    </div>
+
+                    <div class="script-block editable-block" onclick="editBlock(this)">
+                        <div class="edit-icon">✏️</div>
+                        <h4>Follow-up após "Vou Pensar"</h4>
+                        <div class="script-text">
+                            E aí, [NOME]! Conseguiu conversar com [DECISOR] sobre nossa solução? Como foi a receptividade?
+                        </div>
+                    </div>
+
+                    <div class="script-block editable-block" onclick="editBlock(this)">
+                        <div class="edit-icon">✏️</div>
+                        <h4>Reativação de Lead Frio</h4>
+                        <div class="script-text">
+                            Oi [NOME]! Faz um tempo que não falamos. Como estão as coisas com [PROBLEMA MENCIONADO]? Conseguiram resolver ou ainda é um desafio?
+                        </div>
+                    </div>
+
+                    <div class="questions-list">
+                        <h5>🔄 Perguntas de Follow-up</h5>
+                        <ul>
+                            <li>O que mudou desde nossa última conversa?</li>
+                            <li>Qual o próximo passo do processo de vocês?</li>
+                            <li>Existe alguma informação adicional que precisam?</li>
+                            <li>Quando vocês pretendem tomar a decisão?</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Configuração -->
+                <div id="configuracao" class="section">
+                    <h2>⚙️ Configuração</h2>
+                    <p>Clique em qualquer bloco de script para editá-lo. Suas alterações serão salvas automaticamente.</p>
+                    
+                    <div class="script-block">
+                        <h4>Como Usar o Sistema</h4>
+                        <div class="script-text">
+                            <strong>1.</strong> Navegue pelas abas do lado esquerdo conforme o fluxo da ligação<br>
+                            <strong>2.</strong> Clique em qualquer bloco de texto para editá-lo<br>
+                            <strong>3.</strong> Use o timer para controlar o tempo da ligação<br>
+                            <strong>4.</strong> Preencha as informações do prospect no painel direito<br>
+                            <strong>5.</strong> Marque o status da ligação ao final
+                        </div>
+                    </div>
+
+                    <div class="script-block">
+                        <h4>Variáveis Disponíveis</h4>
+                        <div class="script-text">
+                            <strong>[NOME]</strong> - Nome do prospect<br>
+                            <strong>[EMPRESA]</strong> - Nome da empresa<br>
+                            <strong>[SEGMENTO]</strong> - Segmento de atuação<br>
+                            <strong>[SEU NOME]</strong> - Seu nome<br>
+                            <strong>[EMPRESA DELE]</strong> - Empresa do prospect<br>
+                            <strong>[PROCESSO]</strong> - Processo específico<br>
+                            <strong>[SOLUÇÃO]</strong> - Sua solução<br>
+                            <strong>[BENEFÍCIO PRINCIPAL]</strong> - Principal benefício<br>
+                            <strong>[RESULTADO ESPECÍFICO]</strong> - Resultado concreto<br>
+                            <strong>[TEMPO]</strong> - Tempo para ver resultados
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tools-panel">
+                <h3>🛠️ Ferramentas</h3>
+                
+                <div class="timer">
+                    <div class="timer-display" id="timerDisplay">00:00</div>
+                    <div class="timer-buttons">
+                        <button class="timer-btn" onclick="startTimer()">Iniciar</button>
+                        <button class="timer-btn" onclick="pauseTimer()">Pausar</button>
+                        <button class="timer-btn" onclick="resetTimer()">Reset</button>
+                    </div>
+                </div>
+
+                <div class="prospect-info">
+                    <h4>👤 Informações do Prospect</h4>
+                    <input type="text" id="prospectName" placeholder="Nome do contato">
+                    <input type="text" id="prospectCompany" placeholder="Empresa">
+                    <input type="text" id="prospectPhone" placeholder="Telefone">
+                    <input type="text" id="prospectEmail" placeholder="Email">
+                    <input type="text" id="prospectSegment" placeholder="Segmento">
+                </div>
+
+                <div class="call-status">
+                    <button class="status-btn interested" onclick="setCallStatus('interested')">Interessado</button>
+                    <button class="status-btn not-interested" onclick="setCallStatus('not-interested')">Não Interessado</button>
+                    <button class="status-btn follow-up" onclick="setCallStatus('follow-up')">Follow-up</button>
+                </div>
+
+                <div class="quick-notes">
+                    <h4>📝 Notas Rápidas</h4>
+                    <textarea id="quickNotes" placeholder="Anotações da ligação..."></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variáveis globais
+        let timerInterval;
+        let seconds = 0;
+        let isRunning = false;
+        let edit
+</body>
+
+</html>
