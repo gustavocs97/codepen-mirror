@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Gerador de Configurações Traefik</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-cogs"></i> Gerador de Labels Traefik</h1>
+            <p>Configure seus serviços Docker com Traefik de forma automática</p>
+        </div>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h3><i class="fas fa-sliders-h"></i> Configurações do Serviço</h3>
+
+                <div class="form-group">
+                    <label for="serviceName">Nome do Serviço *</label>
+                    <input type="text" id="serviceName" placeholder="Ex: wordpress-1, portainer, traefik" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="domain">Domínio Base *</label>
+                    <input type="text" id="domain" placeholder="Ex: tuamarca.com" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="port">Porta do Serviço *</label>
+                    <input type="number" id="port" placeholder="Ex: 80, 9000, 3000" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="network">Rede Docker</label>
+                    <input type="text" id="network" value="traefik-network" placeholder="traefik-network" />
+                </div>
+
+                <div class="form-group">
+                    <label for="entrypoint">Entrypoint</label>
+                    <select id="entrypoint">
+                        <option value="websecure">websecure (HTTPS)</option>
+                        <option value="web">web (HTTP)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="certresolver">Cert Resolver</label>
+                    <input type="text" id="certresolver" value="letsencrypt" placeholder="letsencrypt" />
+                </div>
+
+                <div class="middleware-section">
+                    <h4><i class="fas fa-shield-alt"></i> Middlewares</h4>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="securityHeaders" checked />
+                        <label for="securityHeaders">security-headers@file</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="cloudflareHeaders" />
+                        <label for="cloudflareHeaders">cloudflare1-headers@file</label>
+                    </div>
+                    <div class="form-group">
+                        <label for="customMiddlewares">Middlewares Personalizados (separados por vírgula)</label>
+                        <input type="text" id="customMiddlewares" placeholder="Ex: auth@file, ratelimit@file" />
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="wildcardSSL" checked />
+                    <label for="wildcardSSL">Usar Wildcard SSL (*)</label>
+                </div>
+
+                <button class="button" onclick="generateConfig()">
+                    <i class="fas fa-magic"></i> Gerar Configuração
+                </button>
+            </div>
+
+            <div class="output-section">
+                <div class="output-header">
+                    <h3><i class="fas fa-code"></i> Labels Geradas</h3>
+                    <button class="copy-btn" onclick="copyToClipboard()">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                </div>
+                <div id="output" class="output-code">
+# Clique em "Gerar Configuração" para ver as labels do Traefik
+# Todas as configurações seguem as boas práticas para Docker Compose
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
