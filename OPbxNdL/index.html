@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <div class="cyber-app-container">
+  
+  <header class="app-header">
+    <div class="logo-area">
+      <span class="pulse-glow"></span>
+      <h1>CalEngine<span>.</span></h1>
+    </div>
+    <p class="subtitle">Gerador de eventos para Google Calendar & Interface de Integração com IA</p>
+  </header>
+
+  <main class="app-workspace">
+    
+    <section class="panel-input card">
+      <div class="tab-control">
+        <button class="tab-btn active" data-tab="form-mode">Formulário Manual</button>
+        <button class="tab-btn" data-tab="json-mode">AI JSON Engine</button>
+      </div>
+
+      <div id="form-mode" class="tab-content active">
+        <form id="calendar-form" autocomplete="off">
+          <div class="input-group">
+            <label for="event-title">Título do Evento</label>
+            <input type="text" id="event-title" placeholder="Ex: Daily Scrum & Alinhamento de IA" required>
+          </div>
+
+          <div class="input-group">
+            <label for="event-desc">Descrição / Detalhes</label>
+            <textarea id="event-desc" rows="3" placeholder="Insira a pauta, links de reuniões ou notas gerais..."></textarea>
+          </div>
+
+          <div class="input-group">
+            <label for="event-location">Localização / Link da Sala</label>
+            <input type="text" id="event-location" placeholder="Ex: Google Meet, Zoom ou Endereço Físico">
+          </div>
+
+          <div class="date-row">
+            <div class="input-group">
+              <label for="event-start">Data/Hora de Início</label>
+              <input type="datetime-local" id="event-start" required>
+            </div>
+            <div class="input-group">
+              <label for="event-end">Data/Hora de Término</label>
+              <input type="datetime-local" id="event-end" required>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div id="json-mode" class="tab-content">
+        <div class="json-header-info">
+          <p>Cole o payload JSON gerado pela sua IA ou copie a estrutura atualizada em tempo real.</p>
+        </div>
+        <div class="input-group text-mono">
+          <label for="json-io">JSON Payload (Estrutura Padronizada)</label>
+          <textarea id="json-io" rows="12" placeholder='{\n  "title": "",\n  "description": "",\n  "location": "",\n  "start": "",\n  "end": ""\n}'></textarea>
+        </div>
+        <div id="json-feedback" class="error-msg"></div>
+      </div>
+      
+
+      
+      
+  <div class="actions-area">
+  <button type="button" id="btn-prefill" class="btn btn-secondary">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px; vertical-align: middle;"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+    Exemplo
+  </button>
+  <button type="button" id="btn-clear" class="btn btn-secondary">Limpar</button>
+  <button type="button" id="btn-generate" class="btn btn-primary">Gerar Links</button>
+</div>    
+      
+      
+    </section>
+
+    <section class="panel-output card">
+      <div class="panel-title-area">
+        <span class="badge">Output</span>
+        <h2>Links Gerados</h2>
+      </div>
+
+      <div class="output-item">
+        <div class="output-header">
+          <label>URL Direta</label>
+          <button class="btn-copy" data-target="url-output">Copiar URL</button>
+        </div>
+        <input type="text" id="url-output" readonly placeholder="Os links gerados aparecerão aqui...">
+      </div>
+
+      <div class="output-item">
+        <div class="output-header">
+          <label>Tag HTML Anchor (`&lt;a&gt;`)</label>
+          <button class="btn-copy" data-target="html-output">Copiar HTML</button>
+        </div>
+        <textarea id="html-output" rows="2" readonly placeholder='<a href="...">Adicionar ao Calendário</a>'></textarea>
+      </div>
+
+      <div class="output-item">
+        <div class="output-header">
+          <label>Link em Markdown (`.md` / Notion)</label>
+          <button class="btn-copy" data-target="markdown-output">Copiar Markdown</button>
+        </div>
+        <input type="text" id="markdown-output" readonly placeholder="[Adicionar ao Google Calendar](url)">
+      </div>
+
+      <a id="live-preview-btn" href="#" target="_blank" class="btn btn-accent disabled">
+        Testar Link no Google Calendar 
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+      </a>
+    </section>
+    
+  </main>
+</div>
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
