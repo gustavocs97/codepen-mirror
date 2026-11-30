@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerador de Comandos TAR</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f8f8;
+      padding: 2rem;
+      color: #333;
+    }
+    h1 {
+      color: #2c3e50;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      padding: 10px 15px;
+      font-size: 1rem;
+      margin-top: 5px;
+      border: none;
+      border-radius: 5px;
+      background-color: #3498db;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #2980b9;
+    }
+    pre {
+      background: #ecf0f1;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      position: relative;
+      font-size: 0.95rem;
+    }
+    .copy-button {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #27ae60;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .copy-button:hover {
+      background: #1e8449;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔧 Gerador de Comandos TAR</h1>
+  <input type="text" id="path" placeholder="Cole o caminho completo da pasta aqui" />
+  <button onclick="gerar()">Gerar comandos</button>
+
+  <h2>📦 Comando para compactar:</h2>
+  <pre><code id="cmd1-text"></code><button class="copy-button" data-target="cmd1-text" onclick="copiar('cmd1-text')">Copiar</button></pre>
+
+  <h2>🗑️ Comando para deletar:</h2>
+  <pre><code id="cmd2-text"></code><button class="copy-button" data-target="cmd2-text" onclick="copiar('cmd2-text')">Copiar</button></pre>
+
+  <script>
+    function gerar() {
+      const inputPath = document.getElementById("path").value.trim().replace(/\/+$/, "");
+      if (!inputPath.startsWith("/")) {
+        alert("Caminho inválido. Use um caminho absoluto começando com '/'");
+        return;
+      }
+
+      const parts = inputPath.split("/");
+      const folderName = parts.pop();
+      const parentPath = parts.join("/");
+      const tarName = `${parentPath}/${folderName}_megacompactado.tar`;
+
+      document.getElementById("cmd1-text").textContent = `sudo tar --preserve-permissions -cvf \"${tarName}\" \"${inputPath}\"`;
+      document.getElementById("cmd2-text").textContent = `sudo rm -rf \"${inputPath}\"`;
+    }
+
+    function copiar(id) {
+      const codeText = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(codeText).then(() => {
+        const btn = document.querySelector(`button[data-target="${id}"]`);
+        btn.textContent = 'Copiado!';
+        setTimeout(() => { btn.textContent = 'Copiar'; }, 1500);
+      });
+    }
+  </script>
+</body>
+</html>
+
+</body>
+
+</html>
