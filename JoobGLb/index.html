@@ -1,0 +1,2626 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Systems Dashboard</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@300;400;500;600;700&display=swap">
+    <!-- Chart.js -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <!-- PapaParse para CSV -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <style id="dashboard-styles">
+        /* Estilos serão adicionados via JS */
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-layer-group"></i>
+                    <span>Enterprise<strong>OS</strong></span>
+                </div>
+                <button id="toggle-sidebar" class="sidebar-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <div class="sidebar-user">
+                <div class="avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="user-info">
+                    <h3 id="user-name">Admin</h3>
+                    <p id="user-role">Gestão de Sistemas</p>
+                </div>
+            </div>
+            <div class="sidebar-search">
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="email-search" placeholder="Buscar por email..." />
+                    <button id="search-button" class="search-button">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="sidebar-menu">
+                <ul>
+                    <li class="active" data-tab="dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </li>
+                    <li data-tab="profile">
+                        <i class="fas fa-user"></i>
+                        <span>Perfil Pessoal</span>
+                    </li>
+                    <li data-tab="hubspot">
+                        <i class="fas fa-chart-line"></i>
+                        <span>HubSpot</span>
+                    </li>
+                    <li data-tab="chatwoot">
+                        <i class="fas fa-comments"></i>
+                        <span>Chatwoot</span>
+                    </li>
+                    <li data-tab="evolution">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>Evolution</span>
+                    </li>
+                    <li data-tab="google">
+                        <i class="fab fa-google"></i>
+                        <span>Google</span>
+                    </li>
+                    <li data-tab="phone">
+                        <i class="fas fa-phone"></i>
+                        <span>Telefones</span>
+                    </li>
+                    <li data-tab="domains">
+                        <i class="fas fa-globe"></i>
+                        <span>Domínios</span>
+                    </li>
+                    <li data-tab="clickup">
+                        <i class="fas fa-tasks"></i>
+                        <span>ClickUp</span>
+                    </li>
+                    <li data-tab="passbolt">
+                        <i class="fas fa-lock"></i>
+                        <span>Passbolt</span>
+                    </li>
+                    <li data-tab="formulas">
+                        <i class="fas fa-calculator"></i>
+                        <span>Fórmulas</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="sidebar-footer">
+                <p>© 2025 Enterprise Systems</p>
+                <p>Dashboard v1.0</p>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="top-bar">
+                <div class="breadcrumb">
+                    <span id="current-page">Dashboard</span>
+                    <span id="loading-indicator" class="hidden">
+                        <i class="fas fa-spinner fa-spin"></i> Carregando...
+                    </span>
+                </div>
+                <div class="actions">
+                    <button id="export-pdf">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Exportar PDF</span>
+                    </button>
+                    <button id="import-csv">
+                        <i class="fas fa-file-csv"></i>
+                        <span>Importar CSV</span>
+                    </button>
+                    <input type="file" id="csv-file-input" accept=".csv" hidden />
+                </div>
+            </div>
+
+            <div class="content-wrapper">
+                <!-- Dashboard Principal -->
+                <div id="dashboard" class="content-section active">
+                    <h1 class="section-title">Visão Geral do Sistema</h1>
+                    <div class="welcome-card">
+                        <div class="welcome-info">
+                            <h2>Bem-vindo ao Enterprise Systems Dashboard</h2>
+                            <p>Um painel completo para gerenciar todos os sistemas e acessos da empresa.</p>
+                            <p>Busque por um email para visualizar todas as informações relacionadas.</p>
+                        </div>
+                        <div class="welcome-stats">
+                            <div class="stat-card">
+                                <i class="fas fa-users"></i>
+                                <div>
+                                    <h3 id="total-users">---</h3>
+                                    <p>Usuários</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-laptop"></i>
+                                <div>
+                                    <h3 id="total-systems">11</h3>
+                                    <p>Sistemas</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-key"></i>
+                                <div>
+                                    <h3 id="total-access">---</h3>
+                                    <p>Acessos</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cards-container">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3>Distribuição de Acessos</h3>
+                                <div class="card-options">
+                                    <button class="refresh-btn"><i class="fas fa-sync-alt"></i></button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="access-distribution-chart" height="250"></canvas>
+                            </div>
+                        </div>
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3>Status dos Sistemas</h3>
+                                <div class="card-options">
+                                    <button class="refresh-btn"><i class="fas fa-sync-alt"></i></button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div id="systems-status" class="systems-status-grid">
+                                    <!-- Sistema status items will be added here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card full-width">
+                        <div class="card-header">
+                            <h3>Registros Recentes</h3>
+                            <div class="card-options">
+                                <span id="records-count">0 registros</span>
+                                <button class="refresh-btn"><i class="fas fa-sync-alt"></i></button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table id="recent-records" class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Nome</th>
+                                            <th>Email</th>
+                                            <th>Cargo</th>
+                                            <th>Sistemas</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Dados da tabela serão adicionados aqui -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Perfil -->
+                <div id="profile" class="content-section">
+                    <h1 class="section-title">Perfil Pessoal</h1>
+                    <div class="profile-container">
+                        <div class="profile-header">
+                            <div class="profile-avatar">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <div class="profile-info">
+                                <h2 id="profile-name">--</h2>
+                                <p id="profile-role">--</p>
+                                <div class="profile-contact">
+                                    <div><i class="fas fa-envelope"></i> <span id="profile-email">--</span></div>
+                                    <div><i class="fab fa-whatsapp"></i> <span id="profile-whatsapp">--</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cards-container">
+                            <div class="dashboard-card">
+                                <div class="card-header">
+                                    <h3>Informações Pessoais</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="info-grid">
+                                        <div class="info-item">
+                                            <strong>Nome Completo:</strong>
+                                            <span id="info-nome-completo">--</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <strong>Email Empresarial:</strong>
+                                            <span id="info-email-empresarial">--</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <strong>Email Pessoal:</strong>
+                                            <span id="info-email-pessoal">--</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <strong>WhatsApp Empresarial:</strong>
+                                            <span id="info-whatsapp-empresarial">--</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <strong>WhatsApp Pessoal:</strong>
+                                            <span id="info-whatsapp-pessoal">--</span>
+                                        </div>
+                                        <div class="info-item">
+                                            <strong>Cargo/Função:</strong>
+                                            <span id="info-cargo-funcao">--</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="dashboard-card">
+                                <div class="card-header">
+                                    <h3>Visão Geral de Sistemas</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div id="systems-overview" class="systems-icons-grid">
+                                        <!-- System icons will be added here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-card full-width">
+                            <div class="card-header">
+                                <h3>Todos os Acessos e Permissões</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="accordion" id="all-access-accordion">
+                                    <!-- Accordion items will be added here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HubSpot -->
+                <div id="hubspot" class="content-section">
+                    <h1 class="section-title">HubSpot</h1>
+                    <div class="system-overview">
+                        <div class="system-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="system-details">
+                            <h2>HubSpot CRM</h2>
+                            <p>Sistema de gestão de relacionamento com clientes</p>
+                        </div>
+                        <div class="system-status">
+                            <span class="status-badge active">Ativo</span>
+                        </div>
+                    </div>
+
+                    <div class="cards-container">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3>Informações de Licença</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="info-grid">
+                                    <div class="info-item">
+                                        <strong>Nome Cadastrado:</strong>
+                                        <span id="hubspot-nome">--</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <strong>Email Cadastrado:</strong>
+                                        <span id="hubspot-email">--</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <strong>Tipo de Licença:</strong>
+                                        <span id="hubspot-licenca">--</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <strong>Equipe Principal:</strong>
+                                        <span id="hubspot-equipe">--</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <strong>Equipes Extras:</strong>
+                                        <span id="hubspot-equipes-extras">--</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <h3>Status de Integração</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="status-grid">
+                                    <div class="status-item">
+                                        <div class="status-icon">
+                                            <i class="fas fa-envelope"></i>
+                                        </div>
+                                        <div class="status-info">
+                                            <h4>Email</h4>
+                                            <p id="hubspot-status-email">--</p>
+                                        </div>
+                                    </div>
+                                    <div class="status-item">
+                                        <div class="status-icon">
+                                            <i class="fas fa-calendar"></i>
+                                        </div>
+                                        <div class="status-info">
+                                            <h4>Calendário</h4>
+                                            <p id="hubspot-status-calendario">--</p>
+                                        </div>
+                                    </div>
+                                    <div class="status-item">
+                                        <div class="status-icon">
+                                            <i class="fas fa-sync"></i>
+                                        </div>
+                                        <div class="status-info">
+                                            <h4>Sincronização</h4>
+                                            <p id="hubspot-sincronizacao">--</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card full-width">
+                        <div class="card-header">
+                            <h3>Permissões e Acessos</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="permissions-grid">
+                                <div id="hubspot-access1" class="permission-item">
+                                    <div class="permission-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div class="permission-details">
+                                        <h4>Acesso 1</h4>
+                                        <p>--</p>
+                                    </div>
+                                </div>
+                                <div id="hubspot-access2" class="permission-item">
+                                    <div class="permission-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div class="permission-details">
+                                        <h4>Acesso 2</h4>
+                                        <p>--</p>
+                                    </div>
+                                </div>
+                                <div id="hubspot-access3" class="permission-item">
+                                    <div class="permission-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div class="permission-details">
+                                        <h4>Acesso 3</h4>
+                                        <p>--</p>
+                                    </div>
+                                </div>
+                                <div id="hubspot-access4" class="permission-item">
+                                    <div class="permission-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div class="permission-details">
+                                        <h4>Acesso 4</h4>
+                                        <p>--</p>
+                                    </div>
+                                </div>
+                                <div id="hubspot-access5" class="permission-item">
+                                    <div class="permission-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div class="permission-details">
+                                        <h4>Acesso 5</h4>
+                                        <p>--</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Outros tabs (Chatwoot, Evolution, etc) seguem estrutura similar -->
+                <div id="chatwoot" class="content-section">
+                    <h1 class="section-title">Chatwoot</h1>
+                    <div class="coming-soon">
+                        <div class="system-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="system-details">
+                            <h2>Chatwoot - Gestão de Comunicação</h2>
+                            <p>Selecione um email para ver detalhes específicos do Chatwoot</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="evolution" class="content-section">
+                    <h1 class="section-title">Evolution</h1>
+                    <div class="coming-soon">
+                        <div class="system-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="system-details">
+                            <h2>Evolution - Gestão de Mensagens</h2>
+                            <p>Selecione um email para ver detalhes específicos do Evolution</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="google" class="content-section">
+                    <h1 class="section-title">Google</h1>
+                    <div class="coming-soon">
+                        <div class="system-icon">
+                            <i class="fab fa-google"></i>
+                        </div>
+                        <div class="system-details">
+                            <h2>Google Workspace</h2>
+                            <p>Selecione um email para ver detalhes específicos das contas Google</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="phone" class="content-section">
+                    <h1 class="section-title">Telefones</h1>
+                    <div class="coming-soon">
+                        <div class="system-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="system-details">
+                            <h2>Gestão de Telefones</h2>
+                            <p>Selecione um email para ver detalhes específicos dos telefones</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="domains" class="content-section">
+                    <h1 class="section-title">Domínios</h1>
+                    <div class="coming-soon">
+                        <div class="system-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="system-details">
+                            <h2>Gestão de Domínios</h2>
+                            <p>Selecione um email para ver detalhes específicos dos domínios</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="clickup" class="content-section">
+                    <h1 class="section-title">ClickUp</h1>
+                    <div class="coming-soon">
+                        <div class="system-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="system-details">
+                            <h2>ClickUp - Gestão de Tarefas</h2>
+                            <p>Selecione um email para ver detalhes específicos do ClickUp</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="passbolt" class="content-section">
+                    <h1 class="section-title">Passbolt</h1>
+                    <div class="coming-soon">
+                        <div class="system-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div class="system-details">
+                            <h2>Passbolt - Gerenciador de Senhas</h2>
+                            <p>Selecione um email para ver detalhes específicos do Passbolt</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="formulas" class="content-section">
+                    <h1 class="section-title">Fórmulas</h1>
+                    <div class="coming-soon">
+                        <div class="system-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <div class="system-details">
+                            <h2>Fórmulas e Cálculos</h2>
+                            <p>Selecione um email para ver detalhes específicos das fórmulas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal para visualização detalhada -->
+        <div id="detail-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modal-title">Detalhes</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body" id="modal-body">
+                    <!-- Conteúdo do modal será adicionado aqui -->
+                </div>
+                <div class="modal-footer">
+                    <button class="modal-btn" id="modal-close">Fechar</button>
+                    <button class="modal-btn primary" id="modal-action">Exportar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notificação de sucesso/erro -->
+        <div id="notification" class="notification">
+            <div class="notification-content">
+                <i id="notification-icon" class="fas fa-check-circle"></i>
+                <span id="notification-message">Operação realizada com sucesso!</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // Configuração dos estilos dinâmicamente
+    document.getElementById('dashboard-styles').textContent = `
+        :root {
+            --primary-color: #2563eb;
+            --primary-light: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --secondary-color: #475569;
+            --accent-color: #f97316;
+            --text-color: #1e293b;
+            --text-light: #64748b;
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --info-color: #3b82f6;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius-sm: 0.25rem;
+            --radius-md: 0.375rem;
+            --radius-lg: 0.5rem;
+            --transition: all 0.3s ease;
+            --sidebar-width: 280px;
+            --sidebar-collapsed: 80px;
+            --header-height: 70px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Dashboard Container */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(to bottom, #1e40af, #3b82f6);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 100;
+            transition: var(--transition);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dashboard-container.collapsed .sidebar {
+            width: var(--sidebar-collapsed);
+        }
+
+        .sidebar-header {
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            font-size: 1.5rem;
+            margin-right: 0.75rem;
+        }
+
+        .sidebar-toggle {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .sidebar-toggle:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-user {
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .avatar {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+
+        .avatar i {
+            font-size: 1.5rem;
+        }
+
+        .user-info h3 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .user-info p {
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+
+        .dashboard-container.collapsed .user-info,
+        .dashboard-container.collapsed .logo span {
+            display: none;
+        }
+
+        .sidebar-search {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .search-container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 1rem;
+        }
+
+        .search-container i {
+            margin-right: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .search-container input {
+            background: transparent;
+            border: none;
+            color: white;
+            flex: 1;
+            padding: 0.25rem 0;
+            font-size: 0.875rem;
+        }
+
+        .search-container input:focus {
+            outline: none;
+        }
+
+        .search-container input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .search-button {
+            background: var(--primary-light);
+            border: none;
+            color: white;
+            border-radius: var(--radius-sm);
+            width: 1.75rem;
+            height: 1.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-button:hover {
+            background: var(--primary-dark);
+        }
+
+        .dashboard-container.collapsed .search-container input,
+        .dashboard-container.collapsed .sidebar-search {
+            display: none;
+        }
+
+        .sidebar-menu {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem 0;
+        }
+
+        .sidebar-menu ul {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .sidebar-menu li:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-menu li.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar-menu li.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: white;
+        }
+
+        .sidebar-menu li i {
+            font-size: 1.25rem;
+            margin-right: 1rem;
+            min-width: 1.5rem;
+            text-align: center;
+        }
+
+        .dashboard-container.collapsed .sidebar-menu li {
+            padding: 0.75rem;
+            justify-content: center;
+        }
+
+        .dashboard-container.collapsed .sidebar-menu li i {
+            margin-right: 0;
+        }
+
+        .dashboard-container.collapsed .sidebar-menu li span {
+            display: none;
+        }
+
+        .sidebar-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.75rem;
+            opacity: 0.8;
+            text-align: center;
+        }
+
+        .dashboard-container.collapsed .sidebar-footer {
+            display: none;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            transition: var(--transition);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dashboard-container.collapsed .main-content {
+            margin-left: var(--sidebar-collapsed);
+        }
+
+        .top-bar {
+            height: var(--header-height);
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 99;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            font-size: 1.25rem;
+            font-weight: 500;
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .actions button {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 0.5rem 1rem;
+            display: flex;
+            align-items: center;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .actions button i {
+            margin-right: 0.5rem;
+        }
+
+        .actions button:hover {
+            background: var(--bg-color);
+        }
+
+        .content-wrapper {
+            flex: 1;
+            padding: 2rem;
+            overflow-x: hidden;
+        }
+
+        /* Sections */
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .section-title {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 0.75rem;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        /* Cards */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .dashboard-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .card-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-header h3 {
+            font-size: 1.125rem;
+            margin-bottom: 0;
+        }
+
+        .card-options {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .card-options button {
+            background: transparent;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .card-options button:hover {
+            background: var(--bg-color);
+            color: var(--primary-color);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        /* Welcome Card */
+        .welcome-card {
+            background: linear-gradient(to right, #1e40af, #3b82f6);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            box-shadow: var(--shadow-md);
+        }
+
+        .welcome-info {
+            max-width: 60%;
+        }
+
+        .welcome-info h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .welcome-info p {
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-stats {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            min-width: 120px;
+            display: flex;
+            align-items: center;
+        }
+
+        .stat-card i {
+            font-size: 1.75rem;
+            margin-right: 1rem;
+        }
+
+        .stat-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-card p {
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+
+        /* System Status */
+        .systems-status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .system-status-item {
+            background: var(--bg-color);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .system-status-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .system-status-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.75rem;
+            color: white;
+        }
+
+        .system-status-icon.active {
+            background: var(--success-color);
+        }
+
+        .system-status-icon.warning {
+            background: var(--warning-color);
+        }
+
+        .system-status-icon.error {
+            background: var(--danger-color);
+        }
+
+        .system-status-icon.inactive {
+            background: var(--secondary-color);
+        }
+
+        .system-status-item h4 {
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .system-status-item p {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        /* Tables */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+        }
+
+        .data-table th {
+            background: var(--bg-color);
+            font-weight: 500;
+            color: var(--text-light);
+            white-space: nowrap;
+        }
+
+        .data-table tr {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .data-table tbody tr:hover {
+            background: rgba(0, 0, 0, 0.01);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .status-badge.active {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success-color);
+        }
+
+        .status-badge.warning {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning-color);
+        }
+
+        .status-badge.inactive {
+            background: rgba(71, 85, 105, 0.1);
+            color: var(--secondary-color);
+        }
+
+        .status-badge.error {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger-color);
+        }
+
+        /* Profile */
+        .profile-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .profile-header {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .profile-avatar {
+            width: 6rem;
+            height: 6rem;
+            background: linear-gradient(to bottom, #1e40af, #3b82f6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 2rem;
+        }
+
+        .profile-avatar i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .profile-info h2 {
+            font-size: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-info p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .profile-contact {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .profile-contact div {
+            display: flex;
+            align-items: center;
+        }
+
+        .profile-contact i {
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+        }
+
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            margin-bottom: 1rem;
+        }
+
+        .info-item strong {
+            display: block;
+            color: var(--text-light);
+            font-size: 0.75rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-item span {
+            font-size: 0.875rem;
+        }
+
+        /* System Overview */
+        .system-overview {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-md);
+        }
+
+        .system-icon {
+            width: 4rem;
+            height: 4rem;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.5rem;
+        }
+
+        .system-icon i {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .system-details {
+            flex: 1;
+        }
+
+        .system-details h2 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .system-details p {
+            color: var(--text-light);
+        }
+
+        /* Status Grid */
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .status-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .status-icon i {
+            color: var(--primary-color);
+            font-size: 1.25rem;
+        }
+
+        .status-info h4 {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-bottom: 0.25rem;
+        }
+
+        .status-info p {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* Permissions Grid */
+        .permissions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .permission-item {
+            background: var(--bg-color);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .permission-icon {
+            width: 2rem;
+            height: 2rem;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+
+        .permission-icon i {
+            color: var(--success-color);
+            font-size: 1rem;
+        }
+
+        .permission-details h4 {
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .permission-details p {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        /* Systems Icons Grid */
+        .systems-icons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+        }
+
+        .system-icon-item {
+            background: var(--bg-color);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .system-icon-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .system-icon-item.active {
+            border: 2px solid var(--success-color);
+        }
+
+        .system-icon-logo {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.75rem;
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .system-icon-logo i {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .system-icon-item h4 {
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .system-icon-item p {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        /* Accordion */
+        .accordion {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .accordion-item {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .accordion-item:last-child {
+            border-bottom: none;
+        }
+
+        .accordion-header {
+            background: var(--bg-color);
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .accordion-header:hover {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        .accordion-title {
+            display: flex;
+            align-items: center;
+        }
+
+        .accordion-title i {
+            margin-right: 1rem;
+            color: var(--primary-color);
+            font-size: 1.25rem;
+        }
+
+        .accordion-toggle {
+            transition: var(--transition);
+        }
+
+        .accordion-item.active .accordion-toggle {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            background: var(--card-bg);
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-content {
+            padding: 1.5rem;
+            max-height: 1000px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-lg);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-header h2 {
+            font-size: 1.25rem;
+            margin-bottom: 0;
+        }
+
+        .close-modal {
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--danger-color);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        .modal-btn {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 0.5rem 1.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .modal-btn:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .modal-btn.primary {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+        }
+
+        .modal-btn.primary:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 1001;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.active {
+            transform: translateX(0);
+        }
+
+        .notification-content {
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.5rem;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+        }
+
+        .notification-content i {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+
+        .notification-content i.fa-check-circle {
+            color: var(--success-color);
+        }
+
+        .notification-content i.fa-exclamation-circle {
+            color: var(--danger-color);
+        }
+
+        /* Loading indicator */
+        .hidden {
+            display: none;
+        }
+
+        #loading-indicator {
+            display: flex;
+            align-items: center;
+            color: var(--primary-color);
+            margin-left: 1rem;
+        }
+
+        /* Coming Soon */
+        .coming-soon {
+            display: flex;
+            align-items: center;
+            padding: 3rem 2rem;
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Responsive Adjustments */
+        @media screen and (max-width: 992px) {
+            .dashboard-container:not(.collapsed) .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .dashboard-container:not(.collapsed) .main-content {
+                margin-left: 0;
+            }
+            
+            .dashboard-container.collapsed .sidebar {
+                transform: translateX(0);
+            }
+            
+            .welcome-card {
+                flex-direction: column;
+            }
+            
+            .welcome-info {
+                max-width: 100%;
+                margin-bottom: 1.5rem;
+            }
+            
+            .welcome-stats {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .welcome-stats {
+                flex-direction: column;
+            }
+            
+            .stat-card {
+                width: 100%;
+            }
+            
+            .top-bar {
+                padding: 0 1rem;
+            }
+            
+            .actions span {
+                display: none;
+            }
+            
+            .content-wrapper {
+                padding: 1.5rem 1rem;
+            }
+        }
+    `;
+    </script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Variáveis globais
+        let csvData = null;
+        let currentEmail = null;
+        let currentUserData = null;
+
+        // Inicialização do Dashboard
+        initializeDashboard();
+
+        // Funções de inicialização
+        function initializeDashboard() {
+            setupEventListeners();
+            loadDummyData();
+            setupCharts();
+            updateSystemsStatus();
+            showNotification('Dashboard inicializado com sucesso!', 'success');
+        }
+
+        // Configurar os listeners de eventos
+        function setupEventListeners() {
+            // Toggle do sidebar
+            document.getElementById('toggle-sidebar').addEventListener('click', function() {
+                document.querySelector('.dashboard-container').classList.toggle('collapsed');
+            });
+
+            // Navegação entre tabs
+            document.querySelectorAll('.sidebar-menu li').forEach(item => {
+                item.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    showTab(tabId);
+                });
+            });
+
+            // Importação de CSV
+            document.getElementById('import-csv').addEventListener('click', function() {
+                document.getElementById('csv-file-input').click();
+            });
+
+            document.getElementById('csv-file-input').addEventListener('change', function(event) {
+                handleCSVUpload(event);
+            });
+
+            // Busca por email
+            document.getElementById('search-button').addEventListener('click', function() {
+                const email = document.getElementById('email-search').value.trim();
+                if (email) {
+                    searchByEmail(email);
+                } else {
+                    showNotification('Por favor, digite um email para buscar.', 'error');
+                }
+            });
+
+            document.getElementById('email-search').addEventListener('keyup', function(event) {
+                if (event.key === 'Enter') {
+                    const email = this.value.trim();
+                    if (email) {
+                        searchByEmail(email);
+                    } else {
+                        showNotification('Por favor, digite um email para buscar.', 'error');
+                    }
+                }
+            });
+
+            // Modal
+            document.querySelector('.close-modal').addEventListener('click', closeModal);
+            document.getElementById('modal-close').addEventListener('click', closeModal);
+
+            // Accordion no perfil
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.accordion-header')) {
+                    const item = e.target.closest('.accordion-item');
+                    toggleAccordion(item);
+                }
+            });
+
+            // Botão de exportar PDF
+            document.getElementById('export-pdf').addEventListener('click', function() {
+                showNotification('Exportação de PDF iniciada...', 'success');
+                setTimeout(() => {
+                    showNotification('Relatório exportado com sucesso!', 'success');
+                }, 2000);
+            });
+        }
+
+        // Carregar dados demo para o dashboard
+        function loadDummyData() {
+            document.getElementById('total-users').textContent = '563';
+            document.getElementById('total-access').textContent = '1287';
+            
+            // Populate recent records table
+            const recordsTableBody = document.querySelector('#recent-records tbody');
+            recordsTableBody.innerHTML = '';
+            
+            for (let i = 1; i <= 5; i++) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>#${i}</td>
+                    <td>Usuário Demo ${i}</td>
+                    <td>usuario${i}@empresa.com</td>
+                    <td>Cargo ${i}</td>
+                    <td>
+                        <div class="badges-container">
+                            <span class="status-badge active">HubSpot</span>
+                            <span class="status-badge active">Chatwoot</span>
+                        </div>
+                    </td>
+                    <td><span class="status-badge active">Ativo</span></td>
+                `;
+                recordsTableBody.appendChild(tr);
+            }
+            
+            document.getElementById('records-count').textContent = '5 registros';
+        }
+
+        // Configurar os gráficos do dashboard
+        function setupCharts() {
+            // Gráfico de distribuição de acessos
+            const accessCtx = document.getElementById('access-distribution-chart').getContext('2d');
+            const accessChart = new Chart(accessCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['HubSpot', 'Chatwoot', 'Evolution', 'Google', 'ClickUp', 'Passbolt', 'Outros'],
+                    datasets: [{
+                        data: [25, 20, 15, 15, 10, 10, 5],
+                        backgroundColor: [
+                            '#3b82f6', // Primary
+                            '#10b981', // Success
+                            '#f97316', // Accent
+                            '#f59e0b', // Warning
+                            '#6366f1', // Indigo
+                            '#8b5cf6', // Violet
+                            '#64748b', // Secondary
+                        ],
+                        borderWidth: 0,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 20
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.formattedValue || '';
+                                    return `${label}: ${value}%`;
+                                }
+                            }
+                        }
+                    },
+                    cutout: '70%'
+                }
+            });
+        }
+
+        // Atualizar o status dos sistemas
+        function updateSystemsStatus() {
+            const systemsContainer = document.getElementById('systems-status');
+            systemsContainer.innerHTML = '';
+            
+            const systems = [
+                { name: 'HubSpot', status: 'active', icon: 'chart-line' },
+                { name: 'Chatwoot', status: 'active', icon: 'comments' },
+                { name: 'Evolution', status: 'active', icon: 'mobile-alt' },
+                { name: 'Google', status: 'active', icon: 'google' },
+                { name: 'Telefones', status: 'warning', icon: 'phone' },
+                { name: 'Domínios', status: 'active', icon: 'globe' },
+                { name: 'ClickUp', status: 'active', icon: 'tasks' },
+                { name: 'Passbolt', status: 'active', icon: 'lock' }
+            ];
+            
+            systems.forEach(system => {
+                const statusText = {
+                    'active': 'Online',
+                    'warning': 'Atenção',
+                    'error': 'Problema',
+                    'inactive': 'Offline'
+                };
+                
+                const div = document.createElement('div');
+                div.className = 'system-status-item';
+                div.innerHTML = `
+                    <div class="system-status-icon ${system.status}">
+                        <i class="fas fa-${system.icon}"></i>
+                    </div>
+                    <h4>${system.name}</h4>
+                    <p>${statusText[system.status]}</p>
+                `;
+                systemsContainer.appendChild(div);
+            });
+        }
+
+        // Mostrar uma aba específica
+        function showTab(tabId) {
+            // Atualizar navegação
+            document.querySelectorAll('.sidebar-menu li').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`.sidebar-menu li[data-tab="${tabId}"]`).classList.add('active');
+            
+            // Atualizar conteúdo
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(tabId).classList.add('active');
+            
+            // Atualizar breadcrumb
+            document.getElementById('current-page').textContent = document.querySelector(`.sidebar-menu li[data-tab="${tabId}"] span`).textContent;
+        }
+
+        // Upload e análise do CSV
+        function handleCSVUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            // Mostrar indicador de carregamento
+            document.getElementById('loading-indicator').classList.remove('hidden');
+            
+            // Ler o arquivo CSV
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const csvContent = e.target.result;
+                
+                // Parse CSV
+                Papa.parse(csvContent, {
+                    header: true,
+                    skipEmptyLines: true,
+                    complete: function(results) {
+                        csvData = results.data;
+                        
+                        // Atualizar informações do dashboard
+                        document.getElementById('total-users').textContent = csvData.length;
+                        
+                        // Preencher a tabela de registros recentes
+                        updateRecentRecords();
+                        
+                        // Esconder indicador de carregamento
+                        document.getElementById('loading-indicator').classList.add('hidden');
+                        
+                        showNotification('CSV importado com sucesso!', 'success');
+                    },
+                    error: function(error) {
+                        console.error('Erro ao processar CSV:', error);
+                        document.getElementById('loading-indicator').classList.add('hidden');
+                        showNotification('Erro ao processar o arquivo CSV', 'error');
+                    }
+                });
+            };
+            reader.readAsText(file);
+        }
+
+        // Atualizar a tabela de registros recentes com dados do CSV
+        function updateRecentRecords() {
+            if (!csvData || csvData.length === 0) return;
+            
+            const recordsTableBody = document.querySelector('#recent-records tbody');
+            recordsTableBody.innerHTML = '';
+            
+            // Pegar apenas os primeiros 10 registros
+            const recentData = csvData.slice(0, 10);
+            
+            recentData.forEach((row, index) => {
+                const email = row['05_roi_emailEmpresarialPrincipal'] || row['10_roi_emailPessoal'] || row['14_hubspot_emailCadastrado'] || '-';
+                const nome = row['09_roi_nomeCompleto'] || row['13_hubspot_nomeCadastrado'] || 'Usuário ' + (index + 1);
+                const cargo = row['12_roi_cargoFuncao'] || '-';
+                
+                // Determinar quais sistemas o usuário tem acesso
+                const sistemas = [];
+                if (row['14_hubspot_emailCadastrado']) sistemas.push('HubSpot');
+                if (row['33_chatwoot_userEmail']) sistemas.push('Chatwoot');
+                if (row['37_evolution_inboxName']) sistemas.push('Evolution');
+                if (row['50_contaGoogle_email']) sistemas.push('Google');
+                if (row['71_clickUp_email']) sistemas.push('ClickUp');
+                if (row['77_passbolt_usuariosUsername']) sistemas.push('Passbolt');
+                
+                const situacao = row['04_pontoSituacao'] === 'Ativo' ? 'active' : 
+                                row['04_pontoSituacao'] === 'Inativo' ? 'inactive' : 
+                                row['04_pontoSituacao'] === 'Pendente' ? 'warning' : 'active';
+                
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>#${index + 1}</td>
+                    <td>${nome}</td>
+                    <td>${email}</td>
+                    <td>${cargo}</td>
+                    <td>
+                        <div class="badges-container">
+                            ${sistemas.slice(0, 3).map(s => `<span class="status-badge active">${s}</span>`).join('')}
+                            ${sistemas.length > 3 ? `<span class="status-badge info">+${sistemas.length - 3}</span>` : ''}
+                        </div>
+                    </td>
+                    <td><span class="status-badge ${situacao}">${row['04_pontoSituacao'] || 'Ativo'}</span></td>
+                `;
+                recordsTableBody.appendChild(tr);
+            });
+            
+            document.getElementById('records-count').textContent = `${recentData.length} de ${csvData.length} registros`;
+        }
+
+        // Buscar por email no CSV
+        function searchByEmail(email) {
+            // Se não tiver dados do CSV, use dados fictícios para demonstração
+            if (!csvData) {
+                if (email.includes('@')) {
+                    showUserDemoData(email);
+                    return;
+                } else {
+                    showNotification('Email inválido. Tente novamente.', 'error');
+                    return;
+                }
+            }
+            
+            // Mostrar indicador de carregamento
+            document.getElementById('loading-indicator').classList.remove('hidden');
+            
+            // Buscar em todos os campos que podem conter emails
+            const emailFields = [
+                '05_roi_emailEmpresarialPrincipal',
+                '10_roi_emailPessoal',
+                '14_hubspot_emailCadastrado',
+                '33_chatwoot_userEmail',
+                '50_contaGoogle_email',
+                '71_clickUp_email',
+                '77_passbolt_usuariosUsername'
+            ];
+            
+            // Filtrar os registros que contêm o email
+            const matchingRows = csvData.filter(row => {
+                return emailFields.some(field => {
+                    return row[field] && row[field].toLowerCase().includes(email.toLowerCase());
+                });
+            });
+            
+            // Esconder indicador de carregamento
+            document.getElementById('loading-indicator').classList.add('hidden');
+            
+            if (matchingRows.length > 0) {
+                currentUserData = matchingRows[0];
+                currentEmail = email;
+                
+                // Atualizar interface com os dados do usuário
+                updateUserInterface(currentUserData);
+                
+                // Mostrar aba de perfil
+                showTab('profile');
+                
+                showNotification(`Encontrado ${matchingRows.length} registro(s) para o email "${email}"`, 'success');
+            } else {
+                showNotification(`Nenhum registro encontrado para o email "${email}"`, 'error');
+            }
+        }
+
+        // Mostra dados demo para uma pesquisa de email
+        function showUserDemoData(email) {
+            // Criar um objeto de dados fictício para demonstração
+            const demoData = {
+                '05_roi_emailEmpresarialPrincipal': email,
+                '06_roi_nomePrimeiro': 'Usuário',
+                '07_roi_sobrenome': 'Demo',
+                '08_roi_whatsappEmpresarial': '+55 11 91234-5678',
+                '09_roi_nomeCompleto': 'Usuário Demo',
+                '10_roi_emailPessoal': email.replace('@empresa', '@gmail') || 'usuariodemo@gmail.com',
+                '11_roi_whatsappPessoal': '+55 11 99876-5432',
+                '12_roi_cargoFuncao': 'Analista de Sistemas',
+                '13_hubspot_nomeCadastrado': 'Usuário Demo',
+                '14_hubspot_emailCadastrado': email,
+                '15_hubspot_licenca': 'Premium',
+                '16_hubspot_acesso1': 'Marketing',
+                '17_hubspot_acesso2': 'Vendas',
+                '18_hubspot_acesso3': 'Serviço',
+                '19_hubspot_acesso4': '',
+                '20_hubspot_acesso5': '',
+                '21_hubspot_equipePrincipal': 'Tecnologia',
+                '22_hubspot_equipesExtras': 'Suporte, Produto',
+                '23_hubspot_statusEmail': 'Ativo',
+                '24_hubspot_statusCalendario': 'Sincronizado',
+                '25_hubspot_sincronizacaoCalendario': 'Automática'
+            };
+            
+            currentUserData = demoData;
+            currentEmail = email;
+            
+            // Atualizar interface com os dados demo
+            updateUserInterface(demoData);
+            
+            // Mostrar aba de perfil
+            showTab('profile');
+            
+            showNotification(`Mostrando dados demo para "${email}"`, 'success');
+        }
+
+        // Atualizar a interface com os dados do usuário
+        function updateUserInterface(userData) {
+            // Atualizar informações gerais
+            document.getElementById('user-name').textContent = userData['09_roi_nomeCompleto'] || userData['13_hubspot_nomeCadastrado'] || 'Usuário';
+            document.getElementById('user-role').textContent = userData['12_roi_cargoFuncao'] || 'Colaborador';
+            
+            // Atualizar informações do perfil
+            document.getElementById('profile-name').textContent = userData['09_roi_nomeCompleto'] || userData['13_hubspot_nomeCadastrado'] || 'Usuário';
+            document.getElementById('profile-role').textContent = userData['12_roi_cargoFuncao'] || 'Colaborador';
+            document.getElementById('profile-email').textContent = userData['05_roi_emailEmpresarialPrincipal'] || userData['14_hubspot_emailCadastrado'] || '-';
+            document.getElementById('profile-whatsapp').textContent = userData['08_roi_whatsappEmpresarial'] || '-';
+            
+            // Atualizar informações detalhadas
+            document.getElementById('info-nome-completo').textContent = userData['09_roi_nomeCompleto'] || '-';
+            document.getElementById('info-email-empresarial').textContent = userData['05_roi_emailEmpresarialPrincipal'] || '-';
+            document.getElementById('info-email-pessoal').textContent = userData['10_roi_emailPessoal'] || '-';
+            document.getElementById('info-whatsapp-empresarial').textContent = userData['08_roi_whatsappEmpresarial'] || '-';
+            document.getElementById('info-whatsapp-pessoal').textContent = userData['11_roi_whatsappPessoal'] || '-';
+            document.getElementById('info-cargo-funcao').textContent = userData['12_roi_cargoFuncao'] || '-';
+            
+            // Atualizar visão geral de sistemas
+            updateSystemsOverview(userData);
+            
+            // Atualizar detalhes de HubSpot
+            updateHubspotDetails(userData);
+            
+            // Criar acordeão de todos os acessos
+            createAccessAccordion(userData);
+        }
+
+        // Atualizar a visão geral dos sistemas do usuário
+        function updateSystemsOverview(userData) {
+            const systemsContainer = document.getElementById('systems-overview');
+            systemsContainer.innerHTML = '';
+            
+            const systemsIcons = [
+                { id: 'hubspot', name: 'HubSpot', icon: 'chart-line', active: !!userData['14_hubspot_emailCadastrado'] },
+                { id: 'chatwoot', name: 'Chatwoot', icon: 'comments', active: !!userData['33_chatwoot_userEmail'] },
+                { id: 'evolution', name: 'Evolution', icon: 'mobile-alt', active: !!userData['37_evolution_inboxName'] },
+                { id: 'google', name: 'Google', icon: 'google', active: !!userData['50_contaGoogle_email'] },
+                { id: 'phone', name: 'Telefones', icon: 'phone', active: !!userData['55_telefones_numeroTelefone'] },
+                { id: 'domains', name: 'Domínios', icon: 'globe', active: !!userData['63_dominios_nomeTdl'] },
+                { id: 'clickup', name: 'ClickUp', icon: 'tasks', active: !!userData['71_clickUp_email'] },
+                { id: 'passbolt', name: 'Passbolt', icon: 'lock', active: !!userData['77_passbolt_usuariosUsername'] }
+            ];
+            
+            systemsIcons.forEach(system => {
+                const div = document.createElement('div');
+                div.className = `system-icon-item ${system.active ? 'active' : ''}`;
+                div.setAttribute('data-system', system.id);
+                div.innerHTML = `
+                    <div class="system-icon-logo">
+                        <i class="fas fa-${system.icon}"></i>
+                    </div>
+                    <h4>${system.name}</h4>
+                    <p>${system.active ? 'Ativo' : 'Inativo'}</p>
+                `;
+                div.addEventListener('click', () => {
+                    showTab(system.id);
+                });
+                systemsContainer.appendChild(div);
+            });
+        }
+
+        // Atualizar detalhes de HubSpot
+        function updateHubspotDetails(userData) {
+            document.getElementById('hubspot-nome').textContent = userData['13_hubspot_nomeCadastrado'] || '-';
+            document.getElementById('hubspot-email').textContent = userData['14_hubspot_emailCadastrado'] || '-';
+            document.getElementById('hubspot-licenca').textContent = userData['15_hubspot_licenca'] || '-';
+            document.getElementById('hubspot-equipe').textContent = userData['21_hubspot_equipePrincipal'] || '-';
+            document.getElementById('hubspot-equipes-extras').textContent = userData['22_hubspot_equipesExtras'] || '-';
+            
+            document.getElementById('hubspot-status-email').textContent = userData['23_hubspot_statusEmail'] || '-';
+            document.getElementById('hubspot-status-calendario').textContent = userData['24_hubspot_statusCalendario'] || '-';
+            document.getElementById('hubspot-sincronizacao').textContent = userData['25_hubspot_sincronizacaoCalendario'] || '-';
+            
+            // Atualizar acessos
+            const acessos = [
+                { id: 'hubspot-access1', title: 'Acesso 1', value: userData['16_hubspot_acesso1'] },
+                { id: 'hubspot-access2', title: 'Acesso 2', value: userData['17_hubspot_acesso2'] },
+                { id: 'hubspot-access3', title: 'Acesso 3', value: userData['18_hubspot_acesso3'] },
+                { id: 'hubspot-access4', title: 'Acesso 4', value: userData['19_hubspot_acesso4'] },
+                { id: 'hubspot-access5', title: 'Acesso 5', value: userData['20_hubspot_acesso5'] }
+            ];
+            
+            acessos.forEach(acesso => {
+                const element = document.getElementById(acesso.id);
+                if (element) {
+                    const hasAccess = acesso.value && acesso.value !== '-';
+                    
+                    const iconElement = element.querySelector('.permission-icon i');
+                    iconElement.className = hasAccess ? 'fas fa-check-circle' : 'fas fa-times-circle';
+                    
+                    const iconContainer = element.querySelector('.permission-icon');
+                    iconContainer.className = hasAccess ? 
+                        'permission-icon' : 
+                        'permission-icon disabled';
+                    
+                    const titleElement = element.querySelector('h4');
+                    titleElement.textContent = acesso.title;
+                    
+                    const valueElement = element.querySelector('p');
+                    valueElement.textContent = acesso.value || 'Não possui';
+                }
+            });
+        }
+
+        // Criar acordeão com todos os acessos
+        function createAccessAccordion(userData) {
+            const accordionContainer = document.getElementById('all-access-accordion');
+            accordionContainer.innerHTML = '';
+            
+            const sections = [
+                { id: 'hubspot', title: 'HubSpot', icon: 'chart-line' },
+                { id: 'chatwoot', title: 'Chatwoot', icon: 'comments' },
+                { id: 'evolution', title: 'Evolution', icon: 'mobile-alt' },
+                { id: 'google', title: 'Google Workspace', icon: 'google' },
+                { id: 'phone', title: 'Telefones', icon: 'phone' },
+                { id: 'domains', title: 'Domínios', icon: 'globe' },
+                { id: 'clickup', title: 'ClickUp', icon: 'tasks' },
+                { id: 'passbolt', title: 'Passbolt', icon: 'lock' },
+                { id: 'formulas', title: 'Fórmulas', icon: 'calculator' }
+            ];
+            
+            sections.forEach(section => {
+                const accordionItem = document.createElement('div');
+                accordionItem.className = 'accordion-item';
+                accordionItem.setAttribute('data-section', section.id);
+                
+                const header = document.createElement('div');
+                header.className = 'accordion-header';
+                header.innerHTML = `
+                    <div class="accordion-title">
+                        <i class="fas fa-${section.icon}"></i>
+                        <h3>${section.title}</h3>
+                    </div>
+                    <i class="fas fa-chevron-down accordion-toggle"></i>
+                `;
+                
+                const content = document.createElement('div');
+                content.className = 'accordion-content';
+                
+                // Gerar conteúdo específico para cada seção
+                content.innerHTML = generateSectionContent(section.id, userData);
+                
+                accordionItem.appendChild(header);
+                accordionItem.appendChild(content);
+                accordionContainer.appendChild(accordionItem);
+            });
+        }
+
+        // Gerar conteúdo para cada seção do acordeão
+        function generateSectionContent(sectionId, userData) {
+            let content = '';
+            
+            switch(sectionId) {
+                case 'hubspot':
+                    if (userData['14_hubspot_emailCadastrado']) {
+                        content = `
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <strong>Nome:</strong>
+                                    <span>${userData['13_hubspot_nomeCadastrado'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Email:</strong>
+                                    <span>${userData['14_hubspot_emailCadastrado'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Licença:</strong>
+                                    <span>${userData['15_hubspot_licenca'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Equipe Principal:</strong>
+                                    <span>${userData['21_hubspot_equipePrincipal'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Acessos:</strong>
+                                    <span>${[
+                                        userData['16_hubspot_acesso1'], 
+                                        userData['17_hubspot_acesso2'], 
+                                        userData['18_hubspot_acesso3'], 
+                                        userData['19_hubspot_acesso4'], 
+                                        userData['20_hubspot_acesso5']
+                                    ].filter(Boolean).join(', ') || 'Nenhum'}</span>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        content = '<p class="empty-state">Usuário não possui conta no Chatwoot.</p>';
+                    }
+                    break;
+                    
+                case 'evolution':
+                    if (userData['37_evolution_inboxName']) {
+                        content = `
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <strong>Nome da Caixa:</strong>
+                                    <span>${userData['37_evolution_inboxName'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Número:</strong>
+                                    <span>${userData['38_evolution_number'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Status da Conexão:</strong>
+                                    <span>${userData['39_evolution_connectionStatus'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Nome do Perfil:</strong>
+                                    <span>${userData['40_evolution_profileName'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Estatísticas:</strong>
+                                    <span>Mensagens: ${userData['41_evolution_messages'] || '0'}, Contatos: ${userData['42_evolution_contacts'] || '0'}, Chats: ${userData['43_evolution_chats'] || '0'}</span>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        content = '<p class="empty-state">Usuário não possui conta no Evolution.</p>';
+                    }
+                    break;
+                    
+                case 'google':
+                    if (userData['50_contaGoogle_email']) {
+                        content = `
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <strong>Email:</strong>
+                                    <span>${userData['50_contaGoogle_email'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Domínio:</strong>
+                                    <span>${userData['51_contaGoogle_dominio'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Tipo:</strong>
+                                    <span>${userData['52_contaGoogle_tipo'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Telefone Vinculado:</strong>
+                                    <span>${userData['53_contaGoogle_telefoneVinculado'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Situação:</strong>
+                                    <span>${userData['54_contaGoogle_situacao'] || '-'}</span>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        content = '<p class="empty-state">Usuário não possui conta Google registrada.</p>';
+                    }
+                    break;
+                    
+                case 'phone':
+                    if (userData['55_telefones_numeroTelefone']) {
+                        content = `
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <strong>Número:</strong>
+                                    <span>${userData['55_telefones_numeroTelefone'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Operadora:</strong>
+                                    <span>${userData['60_telefones_operadora'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Data de Ativação:</strong>
+                                    <span>${userData['57_telefones_dataAtivacao'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Última Recarga:</strong>
+                                    <span>${userData['58_telefones_dataUltimaRecarga'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Próxima Recarga:</strong>
+                                    <span>${userData['59_telefones_dataRecargaPrevista'] || '-'}</span>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        content = '<p class="empty-state">Usuário não possui número de telefone registrado.</p>';
+                    }
+                    break;
+                    
+                case 'domains':
+                    if (userData['63_dominios_nomeTdl']) {
+                        content = `
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <strong>Nome TDL:</strong>
+                                    <span>${userData['63_dominios_nomeTdl'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Onde Comprou:</strong>
+                                    <span>${userData['64_dominios_ondeComprou'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>DNS:</strong>
+                                    <span>${userData['65_dominios_dns'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Hospedagem:</strong>
+                                    <span>${userData['66_dominios_hospedagemSite'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Email Server:</strong>
+                                    <span>${userData['67_dominios_emailServer'] || '-'}</span>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        content = '<p class="empty-state">Usuário não possui domínios registrados.</p>';
+                    }
+                    break;
+                    
+                case 'clickup':
+                    if (userData['71_clickUp_email']) {
+                        content = `
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <strong>Nome/Cargo:</strong>
+                                    <span>${userData['70_clickUp_nameCargo'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Email:</strong>
+                                    <span>${userData['71_clickUp_email'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Função:</strong>
+                                    <span>${userData['72_clickUp_funcao'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Acesso:</strong>
+                                    <span>${userData['73_clickUp_access'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Permissões:</strong>
+                                    <span>${userData['74_clickUp_permissions'] || '-'}</span>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        content = '<p class="empty-state">Usuário não possui conta no ClickUp.</p>';
+                    }
+                    break;
+                    
+                case 'passbolt':
+                    if (userData['77_passbolt_usuariosUsername']) {
+                        content = `
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <strong>Nome:</strong>
+                                    <span>${userData['76_passbolt_usuariosName'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Username:</strong>
+                                    <span>${userData['77_passbolt_usuariosUsername'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Função:</strong>
+                                    <span>${userData['78_passbolt_usuariosRole'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Último Login:</strong>
+                                    <span>${userData['79_passbolt_usuariosLastLoggedIn'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Grupos:</strong>
+                                    <span>${userData['84_passbolt_gruposNames'] || '-'}</span>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        content = '<p class="empty-state">Usuário não possui conta no Passbolt.</p>';
+                    }
+                    break;
+                    
+                case 'formulas':
+                    const formulas = [];
+                    for (let i = 1; i <= 14; i++) {
+                        const key = `${i < 10 ? '0' + i : i}`;
+                        const value = userData[`9${key}_formula${i}`];
+                        if (value) {
+                            formulas.push({key: `Fórmula ${i}`, value});
+                        }
+                    }
+                    
+                    if (formulas.length > 0) {
+                        content = `
+                            <div class="info-grid">
+                                ${formulas.map(f => `
+                                    <div class="info-item">
+                                        <strong>${f.key}:</strong>
+                                        <span>${f.value}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `;
+                    } else {
+                        content = '<p class="empty-state">Sem fórmulas registradas para este usuário.</p>';
+                    }
+                    break;
+                    
+                default:
+                    content = '<p class="empty-state">Informações não disponíveis.</p>';
+            }
+            
+            return content;
+        }
+
+        // Toggle do acordeão
+        function toggleAccordion(item) {
+            const isActive = item.classList.contains('active');
+            
+            // Fechar todos os itens abertos
+            document.querySelectorAll('.accordion-item.active').forEach(activeItem => {
+                if (activeItem !== item) {
+                    activeItem.classList.remove('active');
+                }
+            });
+            
+            // Toggle do item atual
+            if (isActive) {
+                item.classList.remove('active');
+            } else {
+                item.classList.add('active');
+            }
+        }
+
+        // Abrir modal
+        function openModal(title, content) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').innerHTML = content;
+            document.getElementById('detail-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Fechar modal
+        function closeModal() {
+            document.getElementById('detail-modal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Mostrar notificação
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const icon = document.getElementById('notification-icon');
+            const messageElement = document.getElementById('notification-message');
+            
+            // Definir ícone com base no tipo
+            if (type === 'success') {
+                icon.className = 'fas fa-check-circle';
+            } else if (type === 'error') {
+                icon.className = 'fas fa-exclamation-circle';
+            } else if (type === 'warning') {
+                icon.className = 'fas fa-exclamation-triangle';
+            } else if (type === 'info') {
+                icon.className = 'fas fa-info-circle';
+            }
+            
+            // Definir mensagem
+            messageElement.textContent = message;
+            
+            // Mostrar notificação
+            notification.classList.add('active');
+            
+            // Esconder após 3 segundos
+            setTimeout(() => {
+                notification.classList.remove('active');
+            }, 3000);
+        }
+    });
+    </script>
+</body>
+</html> conta no HubSpot.</p>';
+                    }
+                    break;
+                    
+                case 'chatwoot':
+                    if (userData['33_chatwoot_userEmail']) {
+                        content = `
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <strong>Nome de Usuário:</strong>
+                                    <span>${userData['31_chatwoot_userName'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>ID de Usuário:</strong>
+                                    <span>${userData['32_chatwoot_userId'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Email:</strong>
+                                    <span>${userData['33_chatwoot_userEmail'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Tipo de Usuário:</strong>
+                                    <span>${userData['34_chatwoot_userType'] || '-'}</span>
+                                </div>
+                                <div class="info-item">
+                                    <strong>Caixas Principais:</strong>
+                                    <span>${userData['35_chatwoot_userCaixasAssociadasPrincipal'] || '-'}</span>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        content = '<p class="empty-state">Usuário não possui
+</body>
+
+</html>
