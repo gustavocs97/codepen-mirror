@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Bookmarklet Forge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = { darkMode: 'class' }
+    </script>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex items-center justify-center p-4 md:p-8 font-sans">
+    <div class="w-full max-w-4xl backdrop-blur-xl bg-slate-800/60 p-6 md:p-10 rounded-3xl shadow-2xl border border-slate-700">
+        
+        <header class="mb-8">
+            <h1 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400 mb-2">
+                Bookmarklet Forge
+            </h1>
+            <p class="text-slate-400 text-sm">Transforme seus scripts em favoritos executáveis instantaneamente.</p>
+        </header>
+
+        <main class="space-y-6">
+            <!-- Funcionalidade 3: Galeria de Exemplos (Presets) -->
+            <div>
+                <label for="presets" class="block text-sm font-medium text-slate-300 mb-2">Carregar um script de exemplo (Opcional)</label>
+                <select id="presets" class="w-full bg-slate-900 border border-slate-600 text-slate-200 text-sm rounded-xl focus:ring-indigo-500 focus:border-indigo-500 block p-3 outline-none transition">
+                    <option value="">-- Selecione um preset --</option>
+                    <option value="document.designMode = document.designMode === 'on' ? 'off' : 'on'; alert('Modo Edição: ' + document.designMode);">Ativar/Desativar Modo Edição</option>
+                    <option value="document.querySelectorAll('img').forEach(img => img.remove()); alert('Imagens removidas!');">Remover Todas as Imagens</option>
+                    <option value="document.querySelectorAll('input[type=password]').forEach(i => i.type = 'text');">Revelar Senhas Ocultas</option>
+                    <option value="let v = document.querySelector('video'); if(v){ v.playbackRate += 0.25; alert('Velocidade: ' + v.playbackRate + 'x'); }">Aumentar Velocidade do Vídeo (0.25x)</option>
+                </select>
+            </div>
+
+            <!-- Área do Código -->
+            <div class="relative">
+                <label for="code" class="block text-sm font-medium text-slate-300 mb-2">Seu Código JavaScript</label>
+                <textarea id="code" spellcheck="false" class="w-full h-56 bg-slate-950 p-4 rounded-xl border border-slate-600 focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none font-mono text-sm shadow-inner transition" placeholder="// Cole seu código aqui...&#10;// Comentários e quebras de linha serão removidos automaticamente."></textarea>
+                
+                <!-- Funcionalidade 2: Validação em Tempo Real -->
+                <div id="linter-status" class="absolute bottom-3 right-4 text-xs font-medium px-2 py-1 rounded bg-slate-800 border border-slate-700 text-slate-400">
+                    Aguardando código...
+                </div>
+            </div>
+
+            <!-- Ações -->
+            <div class="flex flex-col sm:flex-row gap-4">
+                <button id="convertBtn" class="flex-1 bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white px-6 py-3 rounded-xl font-bold transition shadow-lg shadow-indigo-500/30 transform hover:-translate-y-0.5">
+                    Gerar Bookmarklet
+                </button>
+            </div>
+
+            <!-- Funcionalidade 4: Preview e Output -->
+            <div id="result-area" class="hidden mt-8 p-6 bg-slate-900/80 rounded-2xl border border-indigo-500/30 space-y-6">
+                
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="flex flex-col items-center text-center md:text-left md:items-start md:w-1/2">
+                        <p class="text-sm text-slate-300 mb-3">1. Arraste este botão para a sua Barra de Favoritos:</p>
+                        <a id="bookmarklet" href="#" class="inline-flex items-center justify-center bg-emerald-500 hover:bg-emerald-400 px-6 py-2 rounded-lg font-bold text-slate-900 shadow-lg shadow-emerald-500/20 transition cursor-grab">
+                            <span id="bookmarklet-name">Meu Script</span>
+                        </a>
+                    </div>
+                    
+                    <div class="w-px h-16 bg-slate-700 hidden md:block"></div>
+                    
+                    <!-- Funcionalidade 5: Copiar com 1 Clique -->
+                    <div class="flex flex-col w-full md:w-1/2">
+                        <p class="text-sm text-slate-300 mb-3">2. Ou copie o código gerado manualmente:</p>
+                        <div class="flex gap-2">
+                            <input type="text" id="output-url" readonly class="flex-1 bg-slate-950 border border-slate-700 rounded-lg p-2 font-mono text-xs text-slate-400 focus:outline-none">
+                            <button id="copyBtn" class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg font-semibold text-sm transition">
+                                Copiar
+                            </button>
+                        </div>
+                        <div id="size-warning" class="text-xs mt-2 text-right"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
