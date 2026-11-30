@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Sênior PDF Base64 Viewer</title>
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- PDF.js Lib -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+
+<div id="app">
+    <!-- Header com i18n -->
+    <header class="app-header">
+        <div class="logo">
+            <i class="fa-solid fa-file-pdf"></i> <span data-i18n="appTitle">PDF Processor Pro</span>
+        </div>
+        <div class="header-actions">
+            <button onclick="downloadPDF()" class="btn btn-success" id="downloadBtn" disabled>
+                <i class="fa-solid fa-download"></i> <span data-i18n="download">Download</span>
+            </button>
+            <div class="lang-selector">
+                <select id="langSelect" onchange="changeLanguage(this.value)">
+                    <option value="pt">PT-BR</option>
+                    <option value="en">English</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Painel Esquerdo: Input -->
+        <section class="editor-panel">
+            <div class="panel-header">
+                <h2 data-i18n="inputHeader">Base64 Input</h2>
+                <button class="btn btn-outline" onclick="clearAll()" data-i18n="clear">Limpar</button>
+            </div>
+            <textarea id="base64Input" placeholder="Cole seu código base64 aqui..."></textarea>
+            <button onclick="loadPDF()" class="btn btn-primary btn-block">
+                <i class="fa-solid fa-play"></i> <span data-i18n="renderBtn">Processar e Visualizar</span>
+            </button>
+        </section>
+
+        <!-- Painel Direito: Viewer -->
+        <section class="viewer-panel">
+            <div class="viewer-toolbar">
+                <div class="toolbar-group">
+                    <button class="btn btn-sm" onclick="rotateAll(-90)"><i class="fa-solid fa-rotate-left"></i></button>
+                    <button class="btn btn-sm" onclick="rotateAll(90)"><i class="fa-solid fa-rotate-right"></i></button>
+                    <span data-i18n="rotateAll">Girar Tudo</span>
+                </div>
+                <div class="stats" id="pdfStats">---</div>
+            </div>
+            
+            <div id="pdfRenderContainer" class="pdf-viewport">
+                <div class="placeholder-msg">
+                    <i class="fa-solid fa-file-import"></i>
+                    <p data-i18n="emptyState">Insira um Base64 válido para renderizar</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+</body>
+</html>
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
