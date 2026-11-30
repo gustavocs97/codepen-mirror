@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Traefik Configuration Analyzer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+</head>
+<body class="bg-gray-100 p-6">
+    <div class="max-w-4xl mx-auto bg-white shadow-lg rounded-lg p-6">
+        <h1 class="text-2xl font-bold mb-4">Traefik Configuration Analyzer</h1>
+        
+        <div class="mb-4">
+            <label class="block mb-2 font-semibold" for="configInput">Paste Traefik Configuration</label>
+            <textarea 
+                id="configInput" 
+                rows="10" 
+                class="w-full p-2 border rounded font-mono text-sm"
+                placeholder="Paste your Traefik configuration YAML here..."
+            ></textarea>
+            <button 
+                id="analyzeBtn" 
+                class="mt-2 bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+            >
+                Analyze Configuration
+            </button>
+        </div>
+
+        <div id="analysisResults" class="mt-6 hidden">
+            <div class="mb-4">
+                <h2 class="text-xl font-semibold mb-2">Visualization Options</h2>
+                <div class="flex space-x-2">
+                    <button 
+                        id="routersBtn" 
+                        class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+                    >
+                        Routers Summary
+                    </button>
+                    <button 
+                        id="servicesBtn" 
+                        class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"
+                    >
+                        Services Overview
+                    </button>
+                    <button 
+                        id="middlewaresBtn" 
+                        class="bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-600"
+                    >
+                        Middlewares Analysis
+                    </button>
+                </div>
+            </div>
+
+            <div id="resultContainer" class="mt-4 border rounded p-4 overflow-x-auto">
+                <table id="resultTable" class="w-full text-sm"></table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('analyzeBtn').addEventListener('click', function() {
+            const yamlContent = document.getElementById('configInput').value;
+            try {
+                const config = jsyaml.load(yamlContent);
+                document.getElementById('analysisResults').classList.remove('hidden');
+                analyzeConfig(config);
+            } catch (error) {
+                alert('Error parsing configuration: ' + error.message);
+            }
+        });
+
+        function analyzeRouters(config) {
+            const table = document.getElementById('resultTable');
+            table.innerHTML = `
+                <thead>
+                    <tr class="bg-gray-200">
+                        <th class="p-2 border">Router Name</th>
+                        <th class="p-2 border">Host</th>
+                        <th class="p-2 border">Service</th>
+                        <th class="p-2 border">Entry Points</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${Object.entries(config.http?.routers || {})
+                        .map(([name, router]) => `
+                            <tr>
+                                <td class="p-2 border">${name}</td>
+                                <td class="p-2 border">${extractHost(router.rule)}</td>
+                                <td class="p-2 border">${router.service || 'N/A'}</td>
+                                <td class="p-2 border">${(router.entryPoints || []).join(', ')}</td>
+                            </tr>
+                        `).join('')}
+                </tbody>
+            `;
+        }
+
+        function analyzeServices(config) {
+            const table = document.getElementById('resultTable');
+            table.innerHTML = `
+                <thead>
+                    <tr class="bg-gray-200">
+                        <th class="p-2 border">Service Name</th>
+                        <th class="p-2 border">Backend Servers</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${Object.entries(config.http?.services || {})
+                        .map(([name, service]) => `
+                            <tr>
+                                <td class="p-2 border">${name}</td>
+                                <td class="p-2 border">
+                                    ${service.loadBalancer?.servers
+                                        ?.map(server => server.url || server.address)
+                                        .join('<br>') || 'No servers'}
+                                </td>
+                            </tr>
+                        `).join('')}
+                </tbody>
+            `;
+        }
+
+        function analyzeMiddlewares(config) {
+            const table = document.getElementById('resultTable');
+            table.innerHTML = `
+                <thead>
+                    <tr class="bg-gray-200">
+                        <th class="p-2 border">Middleware Name</th>
+                        <th class="p-2 border">Type</th>
+                        <th class="p-2 border">Configuration</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${Object.entries(config.http?.middlewares || {})
+                        .map(([name, middleware]) => `
+                            <tr>
+                                <td class="p-2 border">${name}</td>
+                                <td class="p-2 border">${Object.keys(middleware)[0]}</td>
+                                <td class="p-2 border">
+                                    ${JSON.stringify(Object.values(middleware)[0], null, 2)}
+                                </td>
+                            </tr>
+                        `).join('')}
+                </tbody>
+            `;
+        }
+
+        function extractHost(rule) {
+            const hostMatch = rule?.match(/Host\(`([^`]+)`\)/);
+            return hostMatch ? hostMatch[1] : 'N/A';
+        }
+
+        document.getElementById('routersBtn').addEventListener('click', () => analyzeRouters(window.currentConfig));
+        document.getElementById('servicesBtn').addEventListener('click', () => analyzeServices(window.currentConfig));
+        document.getElementById('middlewaresBtn').addEventListener('click', () => analyzeMiddlewares(window.currentConfig));
+
+        function analyzeConfig(config) {
+            window.currentConfig = config;
+            analyzeRouters(config);
+        }
+    </script>
+</body>
+</html>
+</body>
+
+</html>
