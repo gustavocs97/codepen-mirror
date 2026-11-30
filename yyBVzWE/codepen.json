@@ -1,0 +1,19 @@
+{
+  "id": "yyBVzWE",
+  "title": "comando grep para procurar arquivos e ver quais precisam ser modificados",
+  "description": null,
+  "tags": [],
+  "editor": "Classic",
+  "access": "Public",
+  "created_at": "2024-12-14T08:12:37.944445Z",
+  "updated_at": "2024-12-14T16:47:53.0672Z",
+  "url": "https://codepen.io/gustavocs97/pen/yyBVzWE",
+  "preview": "https://cdpn.io/username/fullcpgrid/yyBVzWE/",
+  "screenshot": "https://shots.codepen.io/username/pen/yyBVzWE-800.jpg?version=1734194873",
+  "files": [
+    "index.html",
+    "style.css",
+    "script.js"
+  ],
+  "skipped_binary": []
+}
