@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homoglyph Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Homoglyph Finder</h1>
+    <input type="text" id="textInput" placeholder="Enter a letter or word" />
+    <button onclick="findHomoglyphs()">Find Homoglyphs</button>
+
+    <table id="resultTable">
+        <thead>
+            <tr>
+                <th>Original Letter</th>
+                <th>Homoglyph</th>
+                <th>Alphabet</th>
+                <th>Unicode</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <!-- Link to the confusables.js script -->
+    <script src="https://cdn.jsdelivr.net/npm/confusables@1.0.0/dist/confusables.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+  <script src="https://cdn.jsdelivr.net/npm/homoglyphs@1.2.2/dist/homoglyphs.min.js"></script>
+  <script src="./script.js" crossorigin></script>
+</body>
+
+</html>
