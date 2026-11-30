@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang='en' class=''>
+
+<head>
+
+  <meta charset='UTF-8'>
+  <title>CodePen Demo</title>
+
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" id="INLINE_PEN_STYLESHEET_ID" href="./style.css">
+</head>
+
+<body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login com Facebook</title>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></script>
+</head>
+<body>
+    <div id="fb-root"></div>
+    <script>
+        window.fbAsyncInit = function() {
+            FB.init({
+                appId      : 'YOUR_APP_ID', // Substitua com seu App ID
+                cookie     : true,
+                xfbml      : true,
+                version    : 'v12.0'
+            });
+
+            FB.AppEvents.logPageView();
+
+            FB.getLoginStatus(function(response) {
+                statusChangeCallback(response);
+            });
+        };
+
+        function statusChangeCallback(response) {
+            console.log('Facebook login status changed.');
+            console.log(response);
+            if (response.status === 'connected') {
+                console.log('Successfully connected to Facebook');
+                // Envia o token para o webhook
+                sendTokenToWebhook(response.authResponse.accessToken);
+            }
+        }
+
+        function checkLoginState() {
+            FB.getLoginStatus(function(response) {
+                statusChangeCallback(response);
+            });
+        }
+
+        function sendTokenToWebhook(accessToken) {
+            var xhr = new XMLHttpRequest();
+            xhr.open("POST", "https://webhookn8n.tuamarca.com/webhook/iniciarcadastrodewhatsappautomatico", true);
+            xhr.setRequestHeader('Content-Type', 'application/json');
+            xhr.send(JSON.stringify({
+                accessToken: accessToken
+            }));
+        }
+    </script>
+
+    <fb:login-button scope="public_profile,email" onlogin="checkLoginState();">
+        Log In with Facebook
+    </fb:login-button>
+
+</body>
+</html>
+
+</body>
+
+</html>
